@@ -774,6 +774,50 @@ svg {
   font-weight: 600;
 }
 
+.case-photo-grid {
+  width: min(100%, 56rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin: 0 auto;
+}
+
+.case-photo-grid figure {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.case-photo-grid .case-photo-portrait {
+  max-width: 22rem;
+  justify-self: center;
+}
+
+.case-photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-photo-grid figcaption {
+  padding: 0.8rem 1rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .case-photo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-photo-grid .case-photo-portrait {
+    max-width: none;
+  }
+}
+
 .project-empty {
   width: min(100%, 1140px);
   margin: 0 auto;
@@ -953,6 +997,7 @@ svg {
 
 .about-preview-layout img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1.25;
   object-fit: cover;
 }

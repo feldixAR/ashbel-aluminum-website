@@ -3,6 +3,26 @@ export const galleryIntro = {
   "text": "דוגמאות מהשטח: חלונות, ויטרינות, תריסים ופרטי גמר."
 }
 
+const petahTikvaFolder = 'media/projects/petah-tikva'
+
+export const petahTikvaProject = {
+  title: 'בית פרטי בפתח תקווה',
+  text: 'חלונות עם מסגרות כהות והצללה בסלון, במטבח ובחלל המדרגות.',
+  photos: [
+    ['living-dining', 1184, 848, 'חלונות בסלון ובפינת האוכל', 'סלון, פינת אוכל ומטבח בחלל פתוח עם חלונות בעלי מסגרות כהות'],
+    ['kitchen', 1151, 896, 'חלונות המטבח', 'חלונות עם מסגרות כהות מעל משטח העבודה במטבח'],
+    ['double-height-living', 927, 1120, 'חלונות בגבהים שונים בסלון', 'חלון גבוה ופתחים עם מסגרות כהות בסלון עם תקרה גבוהה'],
+    ['stairwell', 891, 1152, 'חלון גבוה בחלל המדרגות', 'חלון צר וגבוה עם מסגרת כהה ליד גרם המדרגות'],
+  ].map(([name, width, height, title, alt]) => ({
+    image: `${petahTikvaFolder}/${name}.webp`,
+    mediumImage: `${petahTikvaFolder}/${name}-640.webp`,
+    width,
+    height,
+    title,
+    alt,
+  })),
+}
+
 export const galleryItems = [
   {
     "image": "media/projects/hero-wide-openings.webp",

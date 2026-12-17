@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react'
 import { articles, articleRoute, getArticle } from './content/articles'
-import { galleryItems } from './content/gallery'
+import { galleryItems, petahTikvaProject } from './content/gallery'
 import { contactContent, homeAbout, homeContent, pages, sharedCta } from './content/pages'
 import { processIntro, processSteps, solutions, solutionsIntro, trustItems } from './content/solutions'
 import {
@@ -366,7 +366,7 @@ function AboutPreview() {
   return (
     <section className="section about-preview-section">
       <div className="about-preview-layout">
-        <img src={asset(pages[routes.about].image.src)} alt={pages[routes.about].image.alt} loading="lazy" />
+        <ProjectPhoto item={petahTikvaProject.photos[0]} sizes="(max-width: 900px) calc(100vw - 2rem), 360px" />
         <div>
           <SectionTitle title={homeAbout.title} align="start" />
           <p>{homeAbout.text}</p>
@@ -606,6 +606,22 @@ function ProjectsPage() {
   return (
     <>
       <PageHero page={pages[routes.projects]} />
+      <section className="section section-light">
+        <SectionTitle title={petahTikvaProject.title} text={petahTikvaProject.text} />
+        <div className="case-photo-grid">
+          {petahTikvaProject.photos.map((photo) => (
+            <figure key={photo.image} className={photo.height > photo.width ? 'case-photo-portrait' : undefined}>
+              <ProjectPhoto
+                item={photo}
+                sizes={photo.height > photo.width
+                  ? '(max-width: 700px) calc(100vw - 2rem), 352px'
+                  : '(max-width: 700px) calc(100vw - 2rem), (max-width: 960px) 46vw, 448px'}
+              />
+              <figcaption>{photo.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
       {featuredProject.length ? (
         <section className="section section-light">
           <SectionTitle
@@ -650,6 +666,20 @@ function ProjectGrid({ items }) {
         </figure>
       ))}
     </div>
+  )
+}
+
+function ProjectPhoto({ item, sizes }) {
+  return (
+    <img
+      src={asset(item.image)}
+      srcSet={item.mediumImage ? `${asset(item.mediumImage)} 640w, ${asset(item.image)} ${item.width}w` : undefined}
+      sizes={item.mediumImage ? sizes : undefined}
+      width={item.width}
+      height={item.height}
+      alt={item.alt}
+      loading="lazy"
+    />
   )
 }
 
