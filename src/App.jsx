@@ -586,7 +586,7 @@ const renovationImageFolder = 'media/projects/herzliya-pituach/'
 const featuredProjectPhotos = [
   ['herzliya-pituach-exterior-renovation-01.jpg', 'ויטרינות ותריסים בחזית'],
   ['herzliya-pituach-interior-vitrine-02.jpg', 'ויטרינה מתוך הבית'],
-  ['herzliya-pituach-shutter-front-04.jpg', 'תריס אלומיניום בתקריב'],
+  ['herzliya-pituach-shutter-front-04.jpg', 'ויטרינה עם ארגז תריס חיצוני'],
 ]
 
 function ProjectsPage() {
@@ -608,7 +608,7 @@ function ProjectsPage() {
         <section className="section section-light">
           <SectionTitle
             title="ויטרינות ותריסים בבית בשיפוץ"
-            text="אפשר לראות את הפתחים מבחוץ ומבפנים, ואת התריס בתקריב."
+            text="התמונות מציגות את הפתחים מבחוץ ומבפנים."
           />
           <ProjectGrid items={featuredProject} />
         </section>
