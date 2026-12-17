@@ -833,6 +833,10 @@ svg {
   object-position: center center;
 }
 
+.knowledge-page-hero img {
+  object-position: center 64%;
+}
+
 .page-hero::after {
   content: "";
   position: absolute;

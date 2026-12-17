@@ -275,9 +275,7 @@ function productRoute(solution) {
 
 function Hero({ page }) {
   const primaryHref = resolveCtaHref(page.hero.primaryCtaTarget || homeContent.heroPrimaryCtaTarget)
-  const secondaryHref = resolveCtaHref(page.hero.secondaryCtaTarget || sharedCta.shortSecondaryTarget || homeContent.heroSecondaryCtaTarget)
   const primaryLabel = page.hero.primaryCtaLabel || sharedCta.shortPrimaryLabel || homeContent.heroPrimaryCtaLabel
-  const secondaryLabel = page.hero.secondaryCtaLabel || sharedCta.shortSecondaryLabel || homeContent.heroSecondaryCtaLabel
 
   return (
     <section className="hero-section">
@@ -289,9 +287,6 @@ function Hero({ page }) {
         <div className="hero-actions">
           <a className="button button-primary" href={primaryHref}>
             {primaryLabel}
-          </a>
-          <a className="button button-ghost" href={secondaryHref}>
-            {secondaryLabel}
           </a>
         </div>
       </div>
@@ -313,7 +308,7 @@ function PageHero({ page }) {
   const isContactPage = page.route === routes.contact
 
   return (
-    <section className={`page-hero${isContactPage ? ' contact-page-hero' : ''}`}>
+    <section className={`page-hero${isContactPage ? ' contact-page-hero' : ''}${page.route === routes.knowledge ? ' knowledge-page-hero' : ''}`}>
       <img src={asset(page.hero.image)} alt={page.hero.alt} />
       <div>
         <h1>{page.hero.title}</h1>

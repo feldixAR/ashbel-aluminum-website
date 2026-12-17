@@ -194,8 +194,8 @@ export const pages = {
     "hero": {
       "title": "מרכז ידע",
       "subtitle": "דברים שכדאי לדעת לפני שסוגרים אלומיניום לבית או לפרויקט - מתוך עבודה עם תוכניות, פתחים, ייצור והתקנות.",
-      "image": "media/projects/pergola-slats.webp",
-      "alt": "פרגולת אלומיניום עם סרגלי הצללה"
+      "image": "media/projects/knowledge-brick-aluminum.webp",
+      "alt": "שני פתחים גבוהים עם מסגרות אלומיניום שחורות בקיר לבנים"
     }
   },
   "/צור-קשר": {
