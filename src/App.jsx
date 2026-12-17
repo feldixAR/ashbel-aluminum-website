@@ -918,7 +918,7 @@ function ContactForm() {
           {sharedCta.emailButton}
         </a>
       </div>
-      <p>הפרטים לא נשמרים באתר. אחרי פתיחת WhatsApp או טיוטת המייל אפשר לצרף תוכניות, מפרט או תמונות.</p>
+      <p>הפרטים לא נשמרים באתר. אפשר לצרף את תוכנית האלומיניום בוואטסאפ או במייל.</p>
     </form>
   )
 }
@@ -957,7 +957,7 @@ function Footer({ compact = false }) {
       <footer className="site-footer product-footer">
         <a className="product-footer-link" href={href(routes.contact)}>
           <ArrowLeft aria-hidden="true" />
-          {sharedCta.shortPrimaryLabel}
+          {pages[routes.contact].title}
         </a>
         <div className="product-footer-contact" aria-label="פרטי קשר">
           <a href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
