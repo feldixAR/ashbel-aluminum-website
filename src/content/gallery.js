@@ -7,7 +7,7 @@ export const galleryItems = [
   {
     "image": "media/projects/hero-wide-openings.webp",
     "alt": "ויטרינות אלומיניום כהות במפתח רחב בבית פרטי",
-    "title": "מפתחים רחבים וויטרינות",
+    "title": "ויטרינות אלומיניום במפתחים רחבים",
     "category": "מודרני",
     "order": 1,
     "featured": true,
@@ -16,7 +16,7 @@ export const galleryItems = [
   {
     "image": "media/projects/large-sliding-vitrine.webp",
     "alt": "ויטרינה לבנה רחבה בחלל מגורים",
-    "title": "מערכות הזזה לבית פרטי",
+    "title": "ויטרינת הזזה לבנה",
     "category": "מודרני",
     "order": 2,
     "featured": true,
@@ -25,7 +25,7 @@ export const galleryItems = [
   {
     "image": "media/projects/sliding-vitrine-balcony.webp",
     "alt": "ויטרינת הזזה כהה ביציאה למרפסת",
-    "title": "יציאה למרפסת ולחוץ",
+    "title": "ויטרינת הזזה ביציאה למרפסת",
     "category": "מודרני",
     "order": 3,
     "featured": true,
@@ -34,7 +34,7 @@ export const galleryItems = [
   {
     "image": "media/projects/ribbed-glass-door.webp",
     "alt": "דלת אלומיניום שחורה עם זכוכית מחוספסת",
-    "title": "דלתות ופתחים מיוחדים",
+    "title": "דלת אלומיניום עם זכוכית מחוספסת",
     "category": "כפרי / בלגי",
     "order": 5,
     "featured": false,
@@ -43,7 +43,7 @@ export const galleryItems = [
   {
     "image": "media/projects/belgian-partition.webp",
     "alt": "מחיצת אלומיניום שחורה בסגנון בלגי",
-    "title": "מראה בלגי ומחיצות",
+    "title": "מחיצת אלומיניום בסגנון בלגי",
     "category": "כפרי / בלגי",
     "order": 6,
     "featured": false,
@@ -52,7 +52,7 @@ export const galleryItems = [
   {
     "image": "media/projects/exterior-shutters.webp",
     "alt": "תריסים כהים בחזית אבן בהירה",
-    "title": "תריסים וחזיתות",
+    "title": "תריסים בחזית אבן",
     "category": "הצללה",
     "order": 7,
     "featured": false,
@@ -61,7 +61,7 @@ export const galleryItems = [
   {
     "image": "media/projects/narrow-window-stone.webp",
     "alt": "חלון אלומיניום צר בגוון אנתרציט בקיר אבן",
-    "title": "חלונות לפי מידה",
+    "title": "חלון צר בקיר אבן",
     "category": "פתרונות היקפיים",
     "order": 8,
     "featured": false,

@@ -56,7 +56,7 @@ export const navItems = [
     "route": "/מוצרים"
   },
   {
-    "label": "פרויקטים",
+    "label": "תיק עבודות",
     "route": "/פרויקטים"
   },
   {
@@ -83,7 +83,7 @@ export const footerNavItems = [
     "route": "/מוצרים"
   },
   {
-    "label": "פרויקטים",
+    "label": "תיק עבודות",
     "route": "/פרויקטים"
   },
   {

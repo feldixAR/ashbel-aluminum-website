@@ -581,23 +581,24 @@ function ProductPage({ solution }) {
   )
 }
 
+const renovationImageFolder = 'media/projects/herzliya-pituach/'
+
 const featuredProjectPhotos = [
   ['herzliya-pituach-exterior-renovation-01.jpg', 'ויטרינות ותריסים בחזית'],
   ['herzliya-pituach-interior-vitrine-02.jpg', 'ויטרינה מתוך הבית'],
-  ['herzliya-pituach-shutter-front-04.jpg', 'תקריב של תריס הגלילה'],
+  ['herzliya-pituach-shutter-front-04.jpg', 'תריס אלומיניום בתקריב'],
 ]
 
 function ProjectsPage() {
   const [category, setCategory] = useState('הכל')
-  const categories = ['הכל', 'מודרני', 'כפרי / בלגי', 'הצללה', 'פתרונות היקפיים', 'ביצוע / מפעל']
   const featuredProject = featuredProjectPhotos.flatMap(([filename, title]) => {
     const photo = galleryItems.find((item) => item.image.endsWith('/' + filename))
     return photo ? [{ ...photo, title }] : []
   })
-  const featuredImages = new Set(featuredProject.map((item) => item.image))
   const taggedItems = sortByOrder(galleryItems)
-    .filter((item) => !featuredImages.has(item.image))
+    .filter((item) => !item.image.startsWith(renovationImageFolder))
     .map((item) => ({ ...item, category: item.category || 'מודרני' }))
+  const categories = ['הכל', ...new Set(taggedItems.map((item) => item.category))]
   const items = category === 'הכל' ? taggedItems : taggedItems.filter((item) => item.category === category)
 
   return (
@@ -613,8 +614,8 @@ function ProjectsPage() {
         </section>
       ) : null}
       <section className="section section-light">
-        <SectionTitle title="עוד פרטים מעבודות אלומיניום" />
-        <div className="project-filters" aria-label="סינון פרויקטים">
+        <SectionTitle title="דוגמאות לעבודות אלומיניום" />
+        <div className="project-filters" aria-label="סינון תמונות לפי סוג עבודה">
           {categories.map((item) => (
             <button
               type="button"
@@ -1049,7 +1050,14 @@ function getPrimaryImage(item) {
 }
 
 function homeProjects() {
-  return sortByOrder(galleryItems).filter((item) => item.showOnHome !== false).slice(0, 6)
+  const usedImages = new Set([
+    pages[routes.home].hero.image,
+    ...processSteps.map((step) => (homeProcessImages[step.order] || getPrimaryImage(step)).image),
+  ])
+
+  return sortByOrder(galleryItems)
+    .filter((item) => item.showOnHome !== false && !usedImages.has(item.image))
+    .slice(0, 6)
 }
 
 function homeArticles() {

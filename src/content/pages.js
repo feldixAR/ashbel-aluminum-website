@@ -21,9 +21,9 @@ export const homeContent = {
   "heroSecondaryCtaLabel": "צפייה בפרויקטים",
   "heroSecondaryCtaTarget": "/פרויקטים",
   "processPreviewLinkLabel": "לפירוט התהליך",
-  "projectsPreviewTitle": "תיק עבודות",
-  "projectsPreviewText": "דוגמאות לחלונות, ויטרינות ותריסים כפי שהם נראים בשטח.",
-  "projectsPreviewLinkLabel": "לכל הפרויקטים",
+  "projectsPreviewTitle": "דוגמאות לעבודות אלומיניום",
+  "projectsPreviewText": "ויטרינות, דלתות ומחיצות כפי שהן נראות בשטח.",
+  "projectsPreviewLinkLabel": "לתיק העבודות",
   "fieldNotesPreviewTitle": "מרכז ידע",
   "fieldNotesPreviewText": "איך קוראים מפרט ומה בודקים לפני שמזמינים חלונות, זכוכית ותריסים.",
   "fieldNotesPreviewLinkLabel": "לכל המאמרים",
@@ -78,12 +78,12 @@ export const pages = {
   },
   "/פרויקטים": {
     "route": "/פרויקטים",
-    "title": "פרויקטים",
-    "seoTitle": "עבודות אלומיניום לבתים פרטיים | פרויקטים | אשבל",
+    "title": "תיק עבודות",
+    "seoTitle": "תיק עבודות אלומיניום | אשבל",
     "description": "תמונות מהשטח של חלונות, ויטרינות, פרופיל בלגי, תריסים ופתרונות אלומיניום לבתים פרטיים. כך נראים הפרטים וההתקנה בפועל.",
     "hero": {
       "title": "תיק עבודות",
-      "subtitle": "חלונות, ויטרינות ותריסים, מתמונות בשלב העבודה ועד פרטים של הגמר.",
+      "subtitle": "בית פרטי בשיפוץ ולצדו דוגמאות לחלונות, ויטרינות, דלתות ותריסים.",
       "image": "media/projects/modern-facade-black-aluminum.webp",
       "alt": "חזית בית עם עבודות אלומיניום שחורות"
     }
