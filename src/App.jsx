@@ -380,6 +380,11 @@ function AboutPreview() {
   )
 }
 
+const homeProcessImages = {
+  3: { image: 'media/projects/home-step-03-shell.webp', alt: 'חלל בבנייה עם תקרת בטון חשופה ופתחי אלומיניום' },
+  4: { image: 'media/projects/home-step-04-tilt-window.webp', alt: 'חלון קיפ פתוח עם מסגרת אלומיניום שחורה וזכוכית חלבית' },
+}
+
 function ProcessSection({ preview = false }) {
   const orderedSteps = sortByOrder(processSteps)
 
@@ -388,7 +393,7 @@ function ProcessSection({ preview = false }) {
       <SectionTitle title={processIntro.title} text={processIntro.subtitle} />
       <div className="process-timeline">
         {orderedSteps.map((step, index) => {
-          const image = getPrimaryImage(step)
+          const image = (preview ? homeProcessImages[step.order] : null) || getPrimaryImage(step)
           return (
           <article className="process-card" key={step.title}>
             <img src={asset(image.image)} alt={image.alt} loading="lazy" />
