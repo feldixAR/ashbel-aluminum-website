@@ -157,8 +157,8 @@ export const solutions = [
       {
         "title": "רפפות",
         "text": "שליטה באור, אוורור ופרטיות עם מראה נקי ומתוכנן.",
-        "image": "media/projects/pergola-slats.webp",
-        "alt": "רפפות אלומיניום ופרטי הצללה",
+        "image": "media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg",
+        "alt": "תקריב של שלבי רפפה מאלומיניום",
         "order": 2
       },
       {
@@ -200,54 +200,6 @@ export const solutions = [
     ]
   },
   {
-    "id": "pergolas",
-    "slug": "פרגולות-וגדרות-אלומיניום",
-    "title": "פרגולות וגדרות אלומיניום",
-    "displayTitle": "פרגולות",
-    "text": "פרגולות, גדרות ואלמנטים חיצוניים לפי מידה.",
-    "image": "media/projects/pergola-slats.webp",
-    "alt": "פרגולת אלומיניום עם סרגלי הצללה",
-    "includes": [
-      "פרגולות אלומיניום",
-      "גדרות ושערים",
-      "אלמנטים חיצוניים",
-      "פתרונות לפי מידה"
-    ],
-    "checks": [
-      "כיוון שמש",
-      "קיבועים וניקוז",
-      "גובה ומפתח",
-      "הכנות תאורה או חשמל"
-    ],
-    "options": [
-      {
-        "title": "פרגולות אלומיניום",
-        "text": "הצללה נקייה לחצר, מרפסת או אזור ישיבה לפי מידה.",
-        "image": "media/projects/pergola-slats.webp",
-        "alt": "פרגולת אלומיניום עם סרגלי הצללה",
-        "order": 1
-      },
-      {
-        "title": "גדרות ושערים",
-        "text": "אלמנטים חיצוניים מאלומיניום בתיאום עם חזית הבית.",
-        "image": "media/projects/modern-facade-black-aluminum.webp",
-        "alt": "חזית בית עם עבודות אלומיניום שחורות",
-        "order": 2
-      },
-      {
-        "title": "פתרונות חוץ לפי מידה",
-        "text": "פרטים משלימים לחוץ הבית לפי מפרט, גמר וצבע.",
-        "image": "media/projects/pergola-slats.webp",
-        "alt": "פרטי אלומיניום חיצוניים להצללה",
-        "order": 3
-      }
-    ],
-    "order": 4,
-    "showOnHome": true,
-    "legacySlugs": [],
-    "gallery": []
-  },
-  {
     "id": "envelope",
     "slug": "פתרונות-היקפיים-מאלומיניום",
     "title": "פתרונות היקפיים מאלומיניום",
@@ -259,6 +211,7 @@ export const solutions = [
       "חיפויי קירות",
       "מסתורים ותשתיות חוץ",
       "סגירות ומעקות",
+      "גדרות ושערים",
       "פרטי אלומיניום משלימים"
     ],
     "checks": [

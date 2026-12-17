@@ -1,5 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/מוצרים/פרגולות-וגדרות-אלומיניום",
+      "destination": "/מוצרים/",
+      "permanent": true
+    },
+    {
+      "source": "/מהשטח/פרגולות-אלומיניום-מתקדמות-מדריך-בחירה-לבנייה-פרטית",
+      "destination": "/מהשטח/",
+      "permanent": true
+    },
+    {
+      "source": "/מהשטח/כך-תשביחו-את-הנכס-שלכם-היתרונות-הכלכליים-של-פרגולות-וסגירות-אלומיניום-בבנייה-פרטית",
+      "destination": "/מהשטח/טעויות-לפני-ייצור-חלונות/",
+      "permanent": true
+    },
+    {
+      "source": "/knowledge/aluminum-pergolas",
+      "destination": "/מהשטח/",
+      "permanent": true
+    }
+  ]
 }

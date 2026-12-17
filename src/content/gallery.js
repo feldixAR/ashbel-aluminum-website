@@ -1,6 +1,6 @@
 export const galleryIntro = {
   "title": "תיק עבודות מהשטח",
-  "text": "מבחר עבודות אלומיניום שבוצעו בבתים, פרויקטים פרטיים ועבודות לפי מידה."
+  "text": "דוגמאות מהשטח: חלונות, ויטרינות, תריסים ופרטי גמר."
 }
 
 export const galleryItems = [
@@ -28,15 +28,6 @@ export const galleryItems = [
     "title": "יציאה למרפסת ולחוץ",
     "category": "מודרני",
     "order": 3,
-    "featured": true,
-    "showOnHome": true
-  },
-  {
-    "image": "media/projects/pergola-slats.webp",
-    "alt": "פרגולת אלומיניום עם סרגלי הצללה",
-    "title": "פרגולות והצללה",
-    "category": "פרגולות",
-    "order": 4,
     "featured": true,
     "showOnHome": true
   },
@@ -97,7 +88,7 @@ export const galleryItems = [
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-exterior-renovation-01.jpg",
     "alt": "חזית בית פרטי בשיפוץ עם ויטרינות ותריסי אלומיניום כהים, תמונה 3",
-    "title": "פרויקט בביצוע בהרצליה פיתוח",
+    "title": "ויטרינות ותריסים בבית בשיפוץ",
     "category": "ביצוע / מפעל",
     "order": 9,
     "featured": true,

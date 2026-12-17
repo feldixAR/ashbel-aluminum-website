@@ -18,7 +18,7 @@ const editorSections = [
   ['publish', 'בדיקה ופרסום'],
 ]
 
-const projectCategories = ['הכל', 'מודרני', 'כפרי / בלגי', 'הצללה', 'פרגולות', 'פתרונות היקפיים', 'ביצוע / מפעל']
+const projectCategories = ['הכל', 'מודרני', 'כפרי / בלגי', 'הצללה', 'פתרונות היקפיים', 'ביצוע / מפעל']
 function ContentEditor() {
   const [activeSection, setActiveSection] = useState('home')
   const [content, setContent] = useState(() => buildInitialContent())
@@ -595,7 +595,6 @@ function folderForProduct(id) {
     modern: 'modern',
     belgian: 'belgian',
     shading: 'shading',
-    pergolas: 'pergolas-fences',
     envelope: 'exterior-solutions',
     factory: 'factory-services',
   }[id] || 'modern'

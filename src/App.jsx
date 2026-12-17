@@ -37,12 +37,12 @@ const legacyAliases = {
   '/solutions': routes.systems,
   '/מערכות': routes.systems,
   '/projects': routes.projects,
-  '/knowledge/aluminum-pergolas': articleRoute(articles[0]),
-  '/knowledge/profiles-and-openings': articleRoute(articles[6]),
-  '/knowledge/after-architect': articleRoute(articles[4]),
-  '/knowledge/one-supplier': articleRoute(articles[5]),
-  '/knowledge/glass-choice': articleRoute(articles[3]),
-  '/knowledge/technical-consultation': articleRoute(articles[2]),
+  '/knowledge/aluminum-pergolas': routes.knowledge,
+  '/knowledge/profiles-and-openings': `${routes.knowledge}/סוגי-פרופילים-ופתחים-המדריך-המלא-לבחירה-חכמה-בבית-הפרטי`,
+  '/knowledge/after-architect': `${routes.knowledge}/אחרי-שהתכנון-מוכן-כך-תוודאו-שהתכניות-שלכם-מתורגמות-לביצוע-אלומיניום-מדויק-ומקצועי`,
+  '/knowledge/one-supplier': `${routes.knowledge}/בונים-בית-פרטי-כך-תשלבו-את-כל-פתרונות-האלומיניום-בחבילה-אחת-וחסכונית`,
+  '/knowledge/glass-choice': `${routes.knowledge}/מדריך-מקצועי-לבחירה-מדויקת-של-זכוכית-לכל-חלון-ופתח`,
+  '/knowledge/technical-consultation': `${routes.knowledge}/איך-לבחור-קבלן-אלומיניום-לבית-הפרטי-שלכם`,
 }
 
 function normalizeRoute() {
@@ -581,19 +581,39 @@ function ProductPage({ solution }) {
   )
 }
 
+const featuredProjectPhotos = [
+  ['herzliya-pituach-exterior-renovation-01.jpg', 'ויטרינות ותריסים בחזית'],
+  ['herzliya-pituach-interior-vitrine-02.jpg', 'ויטרינה מתוך הבית'],
+  ['herzliya-pituach-shutter-front-04.jpg', 'תקריב של תריס הגלילה'],
+]
+
 function ProjectsPage() {
   const [category, setCategory] = useState('הכל')
-  const categories = ['הכל', 'מודרני', 'כפרי / בלגי', 'הצללה', 'פרגולות', 'פתרונות היקפיים', 'ביצוע / מפעל']
-  const taggedItems = sortByOrder(galleryItems).map((item) => ({
-    ...item,
-    category: item.category || 'מודרני',
-  }))
+  const categories = ['הכל', 'מודרני', 'כפרי / בלגי', 'הצללה', 'פתרונות היקפיים', 'ביצוע / מפעל']
+  const featuredProject = featuredProjectPhotos.flatMap(([filename, title]) => {
+    const photo = galleryItems.find((item) => item.image.endsWith('/' + filename))
+    return photo ? [{ ...photo, title }] : []
+  })
+  const featuredImages = new Set(featuredProject.map((item) => item.image))
+  const taggedItems = sortByOrder(galleryItems)
+    .filter((item) => !featuredImages.has(item.image))
+    .map((item) => ({ ...item, category: item.category || 'מודרני' }))
   const items = category === 'הכל' ? taggedItems : taggedItems.filter((item) => item.category === category)
 
   return (
     <>
       <PageHero page={pages[routes.projects]} />
+      {featuredProject.length ? (
+        <section className="section section-light">
+          <SectionTitle
+            title="ויטרינות ותריסים בבית בשיפוץ"
+            text="אפשר לראות את הפתחים מבחוץ ומבפנים, ואת התריס בתקריב."
+          />
+          <ProjectGrid items={featuredProject} />
+        </section>
+      ) : null}
       <section className="section section-light">
+        <SectionTitle title="עוד פרטים מעבודות אלומיניום" />
         <div className="project-filters" aria-label="סינון פרויקטים">
           {categories.map((item) => (
             <button
