@@ -455,12 +455,14 @@ function KnowledgePreview() {
 }
 
 function SystemsPage() {
+  const { title, subtitle } = pages[routes.systems].hero
+
   return (
     <div className="products-reference-page">
       <section className="section section-light systems-intro">
         <div className="section-title">
-          <h1>עבודות אלומיניום לבית פרטי</h1>
-          <p>חלונות, ויטרינות, דלתות, תריסים ופתרונות נוספים. בחרו תחום כדי לראות אפשרויות, פרטים ותמונות מהשטח.</p>
+          <h1>{title}</h1>
+          <p>{subtitle}</p>
         </div>
       </section>
       <section className="products-reference-hero" aria-label="עולמות מוצר">
@@ -542,7 +544,7 @@ function ProductPage({ solution }) {
         <div className="product-check-layout">
           <div>
             <h2>מה חשוב לסגור לפני ביצוע</h2>
-            <p>כדי לתמחר ולבצע נכון, כדאי לשלוח תוכנית, תמונות או מפרט ולסגור את הפרטים המרכזיים לפני ייצור.</p>
+            <p>שלחו תוכנית אלומיניום או מפרט כדי שנוכל לבדוק את הפתחים ולתמחר.</p>
           </div>
           <div className="product-check-grid">
             {solution.checks.map((item, index) => (
@@ -555,7 +557,7 @@ function ProductPage({ solution }) {
         </div>
       </section>
       <section className="section section-light product-includes-section">
-        <SectionTitle title="מה זה כולל" text="התחומים המרכזיים שמרכיבים את עולם המוצר הזה." />
+        <SectionTitle title="מה זה כולל" />
         <div className="product-includes-row">
           {solution.includes.map((item) => <span key={item}>{item}</span>)}
         </div>
