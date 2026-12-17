@@ -808,6 +808,12 @@ svg {
   font-weight: 600;
 }
 
+@media (min-width: 901px) {
+  .case-photo-grid.case-photo-grid-compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 700px) {
   .case-photo-grid {
     grid-template-columns: minmax(0, 1fr);

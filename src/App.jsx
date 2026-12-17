@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react'
 import { articles, articleRoute, getArticle } from './content/articles'
-import { galleryItems, petahTikvaProject } from './content/gallery'
+import { galleryItems, herzliyaRenovationProject, petahTikvaProject } from './content/gallery'
 import { contactContent, homeAbout, homeContent, pages, sharedCta } from './content/pages'
 import { processIntro, processSteps, solutions, solutionsIntro, trustItems } from './content/solutions'
 import {
@@ -585,18 +585,8 @@ function ProductPage({ solution }) {
 
 const renovationImageFolder = 'media/projects/herzliya-pituach/'
 
-const featuredProjectPhotos = [
-  ['herzliya-pituach-exterior-renovation-01.jpg', 'ויטרינות ותריסים בחזית'],
-  ['herzliya-pituach-interior-vitrine-02.jpg', 'ויטרינה מתוך הבית'],
-  ['herzliya-pituach-shutter-front-04.jpg', 'ויטרינה עם ארגז תריס חיצוני'],
-]
-
 function ProjectsPage() {
   const [category, setCategory] = useState('הכל')
-  const featuredProject = featuredProjectPhotos.flatMap(([filename, title]) => {
-    const photo = galleryItems.find((item) => item.image.endsWith('/' + filename))
-    return photo ? [{ ...photo, title }] : []
-  })
   const taggedItems = sortByOrder(galleryItems)
     .filter((item) => !item.image.startsWith(renovationImageFolder))
     .map((item) => ({ ...item, category: item.category || 'מודרני' }))
@@ -606,31 +596,8 @@ function ProjectsPage() {
   return (
     <>
       <PageHero page={pages[routes.projects]} />
-      <section className="section section-light">
-        <SectionTitle title={petahTikvaProject.title} text={petahTikvaProject.text} />
-        <div className="case-photo-grid">
-          {petahTikvaProject.photos.map((photo) => (
-            <figure key={photo.image} className={photo.height > photo.width ? 'case-photo-portrait' : undefined}>
-              <ProjectPhoto
-                item={photo}
-                sizes={photo.height > photo.width
-                  ? '(max-width: 700px) calc(100vw - 2rem), 352px'
-                  : '(max-width: 700px) calc(100vw - 2rem), (max-width: 960px) 46vw, 448px'}
-              />
-              <figcaption>{photo.title}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-      {featuredProject.length ? (
-        <section className="section section-light">
-          <SectionTitle
-            title="ויטרינות ותריסים בבית בשיפוץ"
-            text="התמונות מציגות את הפתחים מבחוץ ומבפנים."
-          />
-          <ProjectGrid items={featuredProject} />
-        </section>
-      ) : null}
+      <ProjectCase project={petahTikvaProject} />
+      <ProjectCase project={herzliyaRenovationProject} compact />
       <section className="section section-light">
         <SectionTitle title="דוגמאות לעבודות אלומיניום" />
         <div className="project-filters" aria-label="סינון תמונות לפי סוג עבודה">
@@ -649,6 +616,30 @@ function ProjectsPage() {
       </section>
       <ContactCta />
     </>
+  )
+}
+
+function ProjectCase({ project, compact = false }) {
+  return (
+    <section className="section section-light">
+      <SectionTitle title={project.title} text={project.text} />
+      <div className={compact ? 'case-photo-grid case-photo-grid-compact' : 'case-photo-grid'}>
+        {project.photos.map((photo) => {
+          const portrait = photo.height > photo.width
+          const sizes = compact
+            ? '(max-width: 700px) calc(100vw - 2rem), (max-width: 900px) 46vw, 288px'
+            : portrait
+              ? '(max-width: 700px) calc(100vw - 2rem), 352px'
+              : '(max-width: 700px) calc(100vw - 2rem), (max-width: 960px) 46vw, 448px'
+          return (
+            <figure key={photo.image} className={portrait ? 'case-photo-portrait' : undefined}>
+              <ProjectPhoto item={photo} sizes={sizes} />
+              <figcaption>{photo.title}</figcaption>
+            </figure>
+          )
+        })}
+      </div>
+    </section>
   )
 }
 
