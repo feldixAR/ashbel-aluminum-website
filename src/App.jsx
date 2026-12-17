@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react'
 import { articles, articleRoute, getArticle } from './content/articles'
-import { galleryItems, herzliyaRenovationProject, petahTikvaProject } from './content/gallery'
+import { courtyardHomeProject, galleryItems, herzliyaRenovationProject, petahTikvaProject } from './content/gallery'
 import { contactContent, homeAbout, homeContent, pages, sharedCta } from './content/pages'
 import { processIntro, processSteps, solutions, solutionsIntro, trustItems } from './content/solutions'
 import {
@@ -597,6 +597,7 @@ function ProjectsPage() {
     <>
       <PageHero page={pages[routes.projects]} />
       <ProjectCase project={petahTikvaProject} />
+      <ProjectCase project={courtyardHomeProject} />
       <ProjectCase project={herzliyaRenovationProject} compact />
       <section className="section section-light">
         <SectionTitle title="דוגמאות לעבודות אלומיניום" />
