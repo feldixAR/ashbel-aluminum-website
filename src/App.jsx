@@ -130,12 +130,14 @@ function App() {
     setMeta(page.meta)
   }, [page.meta])
 
+  const hasDirectContact = route === routes.home || route === routes.contact
+
   return (
     <div className="site-shell">
       {page.isEditor ? null : <Header route={route} />}
       <main>{page.node}</main>
-      {page.isEditor ? null : <MobileActions />}
-      {page.isEditor ? null : <Footer />}
+      {page.isEditor || hasDirectContact ? null : <MobileActions />}
+      {page.isEditor ? null : <Footer hideContactActions={hasDirectContact} />}
     </div>
   )
 }
@@ -277,7 +279,7 @@ function HomePage() {
       <Hero page={pages[routes.home]} />
       <div className="mobile-home-content">
         <section className="mh-section mh-work">
-          <h2>עבודות שביצענו</h2>
+          <h2>עבודות לדוגמה</h2>
           <div className="mh-projects">
             {projectCases.map((project) => (
               <a href={`${href(routes.projects)}#${project.id}`} key={project.id}>
@@ -289,7 +291,7 @@ function HomePage() {
           <a className="text-link" href={href(routes.projects)}>לכל העבודות <ArrowLeft aria-hidden="true" /></a>
         </section>
         <section className="mh-section mh-products">
-          <h2>איזה פתח אתם מתכננים?</h2>
+          <h2>מוצרים ופתרונות</h2>
           <div className="mh-product-links">
             {getProductFinder().map((group) => (
               <a key={group.id} href={`${href(routes.systems)}#${group.id}`}>
@@ -300,13 +302,13 @@ function HomePage() {
           <a className="text-link" href={href(routes.systems)}>לכל המוצרים <ArrowLeft aria-hidden="true" /></a>
         </section>
         <section className="mh-section mh-process">
-          <h2>מהתוכנית להתקנה</h2>
+          <h2>שלבי העבודה</h2>
           <ol>{sortByOrder(processSteps).map((step) => <li key={step.title}>{step.title}</li>)}</ol>
           <a className="text-link" href={href(routes.process)}>מה עושים בכל שלב <ArrowLeft aria-hidden="true" /></a>
         </section>
         <section className="mh-section mh-help">
-          <h2>מתכננים בית או בניין?</h2>
-          <p>אנחנו עובדים עם בונים פרטיים, קבלנים ויזמים. אפשר להתחיל מתוכנית או מפרט גם לפני שהפתחים מוכנים למדידה.</p>
+          <h2>לבונים פרטיים, לקבלנים וליזמים</h2>
+          <p>אנחנו מבצעים עבודות אלומיניום לבתים פרטיים ולבנייני מגורים. אפשר לפנות עם תוכנית או מפרט גם לפני שהפתחים מוכנים למדידה.</p>
           <a href={href(routes.about)}>על אשבל</a>
           <a href={href(articleRoute(articles[0]))}>מה בודקים בתוכנית לפני הצעת מחיר?</a>
         </section>
@@ -340,8 +342,8 @@ function Hero({ page }) {
         <strong>{page.hero.subtitle}</strong>
         <p>{page.hero.text || page.hero.subtitle}</p>
         <div className="hero-actions">
-          <a className="button button-primary" href={primaryHref}>
-            {primaryLabel}
+          <a className="button button-primary hero-whatsapp" href={primaryHref}>
+            <MessageCircle aria-hidden="true" />{primaryLabel}
           </a>
         </div>
       </div>
@@ -861,9 +863,9 @@ function ContactPage() {
   return (
     <section className="contact-direct section">
       <div>
-        <h1>שליחת תוכנית אלומיניום או תיאום שיחה</h1>
-        <p>יש לכם תוכנית או מפרט? פתחו וואטסאפ וצרפו אותם להודעה. אם אתם עדיין בשלב התכנון, אפשר לתאם שיחה גם בלי תוכנית.</p>
-        <a className="button button-primary whatsapp-button" href={whatsappHref()}><MessageCircle aria-hidden="true" />פתיחת וואטסאפ</a>
+        <h1>הצעת מחיר או פגישת ייעוץ</h1>
+        <p>יש לכם תוכנית אלומיניום או מפרט? שלחו אותם בוואטסאפ לקבלת הצעת מחיר. אין עדיין תוכנית? אפשר לתאם פגישת ייעוץ.</p>
+        <a className="button button-primary whatsapp-button" href={whatsappHref()}><MessageCircle aria-hidden="true" />{sharedCta.primaryButton}</a>
         <p className="contact-direct-note">הכפתור פותח שיחה. ההודעה לא נשלחת עד שלוחצים על שליחה בוואטסאפ.</p>
       </div>
       <aside>
@@ -907,7 +909,7 @@ function CtaActions({ className = 'contact-cta-actions' }) {
   )
 }
 
-function Footer({ compact = false }) {
+function Footer({ compact = false, hideContactActions = false }) {
   if (compact) {
     return (
       <footer className="site-footer product-footer">
@@ -942,19 +944,13 @@ function Footer({ compact = false }) {
           <a key={item.route} href={href(item.route)}>{item.label}</a>
         ))}
       </nav>
-      <div className="footer-contact">
-        <a href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
-        <a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a>
-        <a href={whatsappHref(whatsappMessages.details)}>{sharedCta.primaryButton}</a>
-      </div>
-      <div className="footer-cta">
-        <strong>{sharedCta.title}</strong>
-        <div className="footer-cta-actions">
-          <a className="text-link" href={whatsappHref()}>{sharedCta.primaryButton}</a>
-          <a className="text-link" href={`tel:${siteInfo.phone}`}>{sharedCta.phoneButton}</a>
-          <a className="text-link" href={`mailto:${siteInfo.email}`}>{sharedCta.emailButton}</a>
+      {hideContactActions ? null : (
+        <div className="footer-contact">
+          <a href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
+          <a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a>
+          <a href={whatsappHref(whatsappMessages.details)}>{sharedCta.primaryButton}</a>
         </div>
-      </div>
+      )}
       <small>{siteInfo.copyright}</small>
     </footer>
   )

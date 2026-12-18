@@ -2232,13 +2232,21 @@ svg {
 @media (max-width: 760px) {
   .desktop-home-content { display: none; }
   .mobile-home-content { display: block; }
-  .hero-section { min-height: 0; }
-  .hero-content { padding: 3rem max(1rem, 4vw) 2.6rem; max-width: 34rem; }
-  .hero-section::after { background: linear-gradient(270deg,rgba(11,23,34,.88),rgba(11,23,34,.48)); }
+  .hero-section {
+    min-height: clamp(23rem, 54svh, 26rem);
+    align-items: stretch;
+    padding: 1.35rem 1rem 1rem;
+  }
+  .hero-content { display: flex; flex-direction: column; padding: clamp(2.8rem, 8svh, 4.5rem) .15rem 0; max-width: 34rem; }
+  .hero-section::after {
+    background: linear-gradient(270deg, rgba(7, 18, 29, .61), rgba(7, 18, 29, .27)),
+      linear-gradient(180deg, rgba(7, 18, 29, .08), transparent 60%, rgba(7, 18, 29, .23));
+  }
+  .hero-content h1, .hero-content strong { text-shadow: 0 1px 5px rgba(5, 14, 22, .9), 0 0 16px rgba(5, 14, 22, .53); }
   .hero-content h1 { font-size: clamp(1.75rem, 6.9vw, 2.5rem); line-height: 1.13; max-width: 20ch; margin-bottom: .6rem; }
   .hero-content strong { font-size: 1rem; line-height: 1.45; max-width: 28ch; }
   .hero-content p { display: none; }
-  .hero-actions { margin-top: 1.1rem; }
+  .hero-actions { margin-top: auto; padding-top: 1.3rem; }
   .hero-actions .button { min-height: 2.8rem; }
   .mh-section { padding: 1.3rem 1rem; }
   .mh-section h2 { margin: 0 0 .65rem; font-size: 1.28rem; line-height: 1.24; }
@@ -2295,4 +2303,16 @@ svg {
   .desktop-home-content .process-steps img { width: min(100%, 8rem); }
   .desktop-home-content .process-number { width: 2.4rem; min-height: 2.4rem; }
   .desktop-home-content .process-steps h2 { font-size: 1.13rem; }
+}
+
+.button.hero-whatsapp, .button.whatsapp-button {
+  border-color: #25d366;
+  background: #25d366;
+  color: #082b18;
+  font-weight: 700;
+}
+.button.hero-whatsapp:hover, .button.whatsapp-button:hover {
+  border-color: #43e680;
+  background: #43e680;
+  color: #082b18;
 }

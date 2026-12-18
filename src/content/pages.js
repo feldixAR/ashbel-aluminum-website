@@ -5,35 +5,35 @@ export const homeAbout = {
 }
 
 export const sharedCta = {
-  "title": "יש לכם תוכנית אלומיניום?",
-  "text": "שלחו תוכנית או מפרט בוואטסאפ. עדיין אין תוכנית? אפשר לתאם שיחה.",
-  "primaryButton": "פתיחת וואטסאפ",
+  "title": "הצעת מחיר או פגישת ייעוץ",
+  "text": "יש לכם תוכנית אלומיניום או מפרט? שלחו אותם לקבלת הצעת מחיר. אין עדיין תוכנית? אפשר לתאם פגישת ייעוץ.",
+  "primaryButton": "וואטסאפ",
   "phoneButton": "התקשרות",
   "emailButton": "שליחת מייל",
-  "shortPrimaryLabel": "פתיחת וואטסאפ",
+  "shortPrimaryLabel": "וואטסאפ",
   "shortSecondaryLabel": "צפייה בפרויקטים",
   "shortSecondaryTarget": "/פרויקטים"
 }
 
 export const homeContent = {
-  "heroPrimaryCtaLabel": "פתיחת וואטסאפ",
+  "heroPrimaryCtaLabel": "וואטסאפ",
   "heroPrimaryCtaTarget": "whatsapp",
   "heroSecondaryCtaLabel": "צפייה בפרויקטים",
   "heroSecondaryCtaTarget": "/פרויקטים",
   "processPreviewLinkLabel": "לפירוט התהליך",
-  "projectsPreviewTitle": "דוגמאות לעבודות אלומיניום",
+  "projectsPreviewTitle": "עבודות לדוגמה",
   "projectsPreviewText": "ויטרינות, דלתות ומחיצות כפי שהן נראות בשטח.",
   "projectsPreviewLinkLabel": "לתיק העבודות",
   "fieldNotesPreviewTitle": "מרכז ידע",
   "fieldNotesPreviewText": "איך קוראים מפרט ומה בודקים לפני שמזמינים חלונות, זכוכית ותריסים.",
   "fieldNotesPreviewLinkLabel": "לכל המאמרים",
-  "contactCtaTitle": "יש לכם תוכנית אלומיניום?",
-  "contactCtaText": "יש לכם תוכנית אלומיניום או מפרט? שלחו לנו בוואטסאפ. אם אתם מעדיפים לדבר קודם, אפשר לתאם פגישה."
+  "contactCtaTitle": "הצעת מחיר או פגישת ייעוץ",
+  "contactCtaText": "יש לכם תוכנית אלומיניום או מפרט? שלחו אותם לקבלת הצעת מחיר. אין עדיין תוכנית? אפשר לתאם פגישת ייעוץ."
 }
 
 export const contactContent = {
-  "panelTitle": "יש לכם תוכנית אלומיניום?",
-  "panelText": "יש לכם תוכנית אלומיניום או מפרט? שלחו לנו בוואטסאפ. אם אתם מעדיפים לדבר קודם, אפשר לתאם פגישה.",
+  "panelTitle": "הצעת מחיר או פגישת ייעוץ",
+  "panelText": "יש לכם תוכנית אלומיניום או מפרט? שלחו אותם לקבלת הצעת מחיר. אין עדיין תוכנית? אפשר לתאם פגישת ייעוץ.",
   "inquiryTypes": [
     "בית / שיפוץ",
     "אדריכל",
@@ -58,7 +58,7 @@ export const pages = {
     "hero": {
       "title": "מערכות אלומיניום לבתים פרטיים ולבנייני מגורים",
       "subtitle": "חלונות, ויטרינות, דלתות ותריסים. מבדיקת התוכניות ועד ההתקנה.",
-      "text": "יש לכם תוכנית אלומיניום או מפרט? שלחו לנו בוואטסאפ. אם אתם מעדיפים לדבר קודם, אפשר לתאם פגישה.",
+      "text": "יש לכם תוכנית אלומיניום או מפרט? שלחו אותם לקבלת הצעת מחיר. אין עדיין תוכנית? אפשר לתאם פגישת ייעוץ.",
       "image": "media/projects/hero-wide-openings.webp",
       "alt": "ויטרינות אלומיניום רחבות בבית פרטי"
     }
