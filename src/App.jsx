@@ -278,7 +278,7 @@ const editorialNav = [
   { label: 'תיק עבודות', route: routes.projects },
   { label: 'מוצרים', route: routes.systems },
   { label: 'מרכז ידע', route: routes.knowledge },
-  { label: 'על אשבל', route: routes.about },
+  { label: 'אודותינו', route: routes.about },
 ]
 
 function Header({ route, immersive }) {
@@ -363,10 +363,10 @@ function HomePage() {
       </section>
       <section className="ed-information" id="about">
         <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) 100vw, 55vw" />
-        <div className="ed-info"><span className="ed-kicker">על אשבל</span>
+        <div className="ed-info"><span className="ed-kicker">אודותינו</span>
           <h2>אנשי מקצוע עם ניסיון בשטח</h2>
           <p>הצוות שלנו מלווה את העבודה מבדיקת התוכניות ועד ההתקנה. אנחנו בודקים מה מתאים לכל פתח, מודדים באתר לפני הייצור ובודקים את הפתיחה והגמר במסירה.</p>
-          <div className="ed-info-links"><a className="ed-line" href={href(routes.about)}>על החברה</a><a className="ed-line" href={href(routes.process)}>שלבי העבודה</a></div>
+          <div className="ed-info-links"><a className="ed-line" href={href(routes.about)}>אודותינו</a><a className="ed-line" href={href(routes.process)}>שלבי העבודה</a></div>
         </div>
       </section>
     </>
@@ -653,21 +653,21 @@ function AboutPage() {
     <>
       <section className="editorial-intro about-direct">
         <div>
-          <h1>על אשבל מערכות אלומיניום</h1>
+          <h1>אודותינו</h1>
           <p>אנחנו מביאים ותק וניסיון בייצור ובהתקנה של מערכות אלומיניום לבתים פרטיים ולבנייני מגורים.</p>
-          <p>אנחנו מתחילים בבדיקת התוכניות, ואם צריך גם נותנים ייעוץ. משם אנחנו ממשיכים למדידה בשטח, לייצור, להתקנה ולמסירה.</p>
+          <p>אנחנו מתחילים בבדיקת התוכניות, ואם צריך גם נותנים ייעוץ. עוד לפני שמייצרים, אנחנו מודדים בשטח ועוברים איתכם על מה שכלול בהצעה. אם משהו בתוכנית לא מתאים למה שיש בשטח, אנחנו מסבירים מה אפשר לעשות אחרת לפני שמתקדמים.</p>
         </div>
         <figure>
           <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 44vw" />
-          <figcaption>התקנת ויטרינות בבית בשיפוץ בהרצליה</figcaption>
+          <figcaption>כאן אנחנו מתקינים ויטרינות בבית בשיפוץ בהרצליה. <a href={caseHref(projectCases[2])}>לפרויקט בהרצליה</a></figcaption>
         </figure>
       </section>
       <section className="section decision-section">
         <h2>איך אנחנו עובדים</h2>
         <div className="decision-list">
-          <article><h3>עוברים על התוכניות</h3><p>אנחנו בודקים אילו חלונות, דלתות ותריסים מתאימים לכל פתח. אם יש שאלה או משהו שלא מסתדר, מדברים על זה לפני שסוגרים את המפרט.</p></article>
-          <article><h3>מודדים בשטח</h3><p>אנחנו מודדים את הפתחים באתר ומתאמים עם בעלי המקצוע מה צריך להכין לפני הייצור.</p></article>
-          <article><h3>מייצרים, מתקינים ומוסרים</h3><p>אנחנו עובדים לפי המידות והמפרט שסיכמנו. לפני המסירה אנחנו בודקים שהכול נפתח ונסגר כמו שצריך ועוברים על הגמר.</p></article>
+          <article><h3>בוחרים מה מתאים לכל פתח</h3><p>אם יש לכם תוכנית, נעבור עליה יחד. אם עוד אין תוכנית, אפשר להתחיל בשיחה על מה שצריך בבית או בבניין.</p></article>
+          <article><h3>מודדים ומתאמים</h3><p>אנחנו מודדים את הפתחים באתר ומתאמים עם בעלי המקצוע מה צריך להכין לפני הייצור.</p></article>
+          <article><h3>מייצרים, מתקינים ומוסרים</h3><p>אנחנו עובדים לפי המידות והמפרט שסיכמנו. במסירה אנחנו עוברים איתכם על הפתיחה, הסגירה והגמר.</p></article>
         </div>
         <a className="text-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
       </section>

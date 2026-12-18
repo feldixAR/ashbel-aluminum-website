@@ -100,7 +100,7 @@ export const footerNavItems = [
     "route": "/צור-קשר"
   },
   {
-    "label": "על החברה",
+    "label": "אודותינו",
     "route": "/על-החברה"
   }
 ]
