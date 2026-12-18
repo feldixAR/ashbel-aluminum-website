@@ -24,7 +24,7 @@ export const siteInfo = {
   "location": "אזור תעשיה לב הארץ",
   "serviceArea": "ישראל",
   "phone": "+972552523454",
-  "whatsapp": "+972559607033",
+  "whatsapp": "+972552523454",
   "phoneDisplay": "055-252-3454",
   "phoneLabel": "055-252-3454 - עמית",
   "email": "ashbeloffice@gmail.com",
