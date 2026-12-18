@@ -120,7 +120,7 @@ export function validateContent(content) {
     ;(product.options || []).forEach((option, optionIndex) => {
       requiredText(option.title, `כותרת תת־אפשרות במוצר ${product.title}`, `${pathBase}.options.${optionIndex}.title`)
       requiredText(option.text, `טקסט תת־אפשרות במוצר ${product.title}`, `${pathBase}.options.${optionIndex}.text`)
-      validateImage(option.image, option.alt, `תמונת תת־אפשרות במוצר ${product.title}`, `${pathBase}.options.${optionIndex}`)
+      if (option.image) validateImage(option.image, option.alt, `תמונת תת־אפשרות במוצר ${product.title}`, `${pathBase}.options.${optionIndex}`)
       validateNumber(option.order, `סדר תת־אפשרות במוצר ${product.title}`, `${pathBase}.options.${optionIndex}.order`, addWarning)
     })
     if (product.slug) {

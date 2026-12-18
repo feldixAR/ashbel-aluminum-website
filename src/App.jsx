@@ -10,8 +10,8 @@ import {
 } from 'lucide-react'
 import { articles, articleRoute, getArticle } from './content/articles'
 import { courtyardHomeProject, galleryItems, herzliyaRenovationProject, petahTikvaProject } from './content/gallery'
-import { contactContent, homeAbout, homeContent, pages, sharedCta } from './content/pages'
-import { processIntro, processSteps, solutions, solutionsIntro, trustItems } from './content/solutions'
+import { homeAbout, homeContent, pages, sharedCta } from './content/pages'
+import * as catalog from './content/solutions'
 import {
   asset,
   defaultSeo,
@@ -24,6 +24,8 @@ import {
   whatsappMessages,
 } from './content/siteInfo'
 import './App.css'
+
+const { processIntro, processSteps, solutions, solutionsIntro, trustItems } = catalog
 
 const ContentEditor = import.meta.env.DEV ? lazy(() => import('./ContentEditor')) : null
 
@@ -77,6 +79,14 @@ function useRoute() {
   }, [])
 
   useEffect(() => {
+    const hash = decodeURIComponent(window.location.hash.slice(1))
+    if (hash && !hash.startsWith('/')) {
+      const target = document.getElementById(hash)
+      if (target) {
+        target.scrollIntoView({ block: 'start' })
+        return
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [route])
 
@@ -122,10 +132,10 @@ function App() {
 
   return (
     <div className="site-shell">
-      {page.isEditor ? null : <Header route={route} immersive={route === routes.systems} />}
+      {page.isEditor ? null : <Header route={route} />}
       <main>{page.node}</main>
-      {page.isEditor || route === routes.systems ? null : <MobileActions />}
-      {page.isEditor ? null : <Footer compact={route === routes.systems} />}
+      {page.isEditor ? null : <MobileActions />}
+      {page.isEditor ? null : <Footer />}
     </div>
   )
 }
@@ -155,7 +165,7 @@ function resolvePage(route) {
       return {
         meta: {
           route: productRoute(solution),
-          seoTitle: `${solution.title} | אלומיניום לבית פרטי | אשבל`,
+          seoTitle: `${solution.title} | אשבל אלומיניום`,
           description: solution.text,
           image: solution.image,
         },
@@ -254,16 +264,61 @@ function Header({ route, immersive = false }) {
   )
 }
 
+
+const projectCases = [
+  { ...petahTikvaProject, id: 'petah-tikva' },
+  { ...courtyardHomeProject, id: 'belgian-home' },
+  { ...herzliyaRenovationProject, id: 'herzliya' },
+]
+
 function HomePage() {
   return (
     <>
       <Hero page={pages[routes.home]} />
-      <TrustStrip />
-      <SolutionsSection />
-      <ProcessSection preview />
-      <ProjectsPreview />
-      <AboutPreview />
-      <KnowledgePreview />
+      <div className="mobile-home-content">
+        <section className="mh-section mh-work">
+          <h2>עבודות שביצענו</h2>
+          <div className="mh-projects">
+            {projectCases.map((project) => (
+              <a href={`${href(routes.projects)}#${project.id}`} key={project.id}>
+                <ProjectPhoto item={project.photos[0]} sizes={project.id === 'petah-tikva' ? 'calc(100vw - 2rem)' : '46vw'} />
+                <span>{project.title}</span>
+              </a>
+            ))}
+          </div>
+          <a className="text-link" href={href(routes.projects)}>לכל העבודות <ArrowLeft aria-hidden="true" /></a>
+        </section>
+        <section className="mh-section mh-products">
+          <h2>איזה פתח אתם מתכננים?</h2>
+          <div className="mh-product-links">
+            {getProductFinder().map((group) => (
+              <a key={group.id} href={`${href(routes.systems)}#${group.id}`}>
+                <span>{group.title}</span><ArrowLeft aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+          <a className="text-link" href={href(routes.systems)}>לכל המוצרים <ArrowLeft aria-hidden="true" /></a>
+        </section>
+        <section className="mh-section mh-process">
+          <h2>מהתוכנית להתקנה</h2>
+          <ol>{sortByOrder(processSteps).map((step) => <li key={step.title}>{step.title}</li>)}</ol>
+          <a className="text-link" href={href(routes.process)}>מה עושים בכל שלב <ArrowLeft aria-hidden="true" /></a>
+        </section>
+        <section className="mh-section mh-help">
+          <h2>מתכננים בית או בניין?</h2>
+          <p>אנחנו עובדים עם בונים פרטיים, קבלנים ויזמים. אפשר להתחיל מתוכנית או מפרט גם לפני שהפתחים מוכנים למדידה.</p>
+          <a href={href(routes.about)}>על אשבל</a>
+          <a href={href(articleRoute(articles[0]))}>מה בודקים בתוכנית לפני הצעת מחיר?</a>
+        </section>
+      </div>
+      <div className="desktop-home-content">
+        <TrustStrip />
+        <SolutionsSection />
+        <ProcessSection preview />
+        <ProjectsPreview />
+        <AboutPreview />
+        <KnowledgePreview />
+      </div>
       <ContactCta />
     </>
   )
@@ -279,7 +334,7 @@ function Hero({ page }) {
 
   return (
     <section className="hero-section">
-      <img className="hero-image" src={asset(page.hero.image)} alt={page.hero.alt} />
+      <img className="hero-image" src={asset(page.hero.image)} alt={page.hero.alt} fetchPriority="high" />
       <div className="hero-content">
         <h1>{page.hero.title}</h1>
         <strong>{page.hero.subtitle}</strong>
@@ -304,19 +359,7 @@ function TrustStrip() {
   )
 }
 
-function PageHero({ page }) {
-  const isContactPage = page.route === routes.contact
 
-  return (
-    <section className={`page-hero${isContactPage ? ' contact-page-hero' : ''}${page.route === routes.knowledge ? ' knowledge-page-hero' : ''}`}>
-      <img src={asset(page.hero.image)} alt={page.hero.alt} />
-      <div>
-        <h1>{page.hero.title}</h1>
-        <p>{page.hero.subtitle}</p>
-      </div>
-    </section>
-  )
-}
 
 function SectionTitle({ title, text, align = 'center' }) {
   return (
@@ -385,35 +428,27 @@ const homeProcessImages = {
   4: { image: 'media/projects/home-step-04-tilt-window.webp', alt: 'חלון קיפ פתוח עם מסגרת אלומיניום שחורה וזכוכית חלבית' },
 }
 
-function ProcessSection({ preview = false }) {
-  const orderedSteps = sortByOrder(processSteps)
 
+function ProcessSection({ preview = false }) {
   return (
-    <section className="section section-muted">
-      <SectionTitle title={processIntro.title} text={processIntro.subtitle} />
-      <div className="process-timeline">
-        {orderedSteps.map((step, index) => {
-          const image = (preview ? homeProcessImages[step.order] : null) || getPrimaryImage(step)
+    <section className="section process-layout">
+      {preview ? <SectionTitle title={processIntro.title} text={processIntro.subtitle} /> : null}
+      <ol className="process-steps">
+        {sortByOrder(processSteps).map((step, index) => {
+          const photo = homeProcessImages[step.order]
           return (
-          <article className="process-card" key={step.title}>
-            <img src={asset(image.image)} alt={image.alt} loading="lazy" />
-            <div>
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          </article>
+            <li key={step.title}>
+              <span className="process-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h2>{step.title}</h2>
+                <p>{step.text}</p>
+              </div>
+              {photo ? <img src={asset(photo.image)} alt={photo.alt} loading="lazy" /> : null}
+            </li>
           )
         })}
-      </div>
-      {preview ? (
-        <div className="section-action">
-          <a className="text-link" href={href(routes.process)}>
-            {homeContent.processPreviewLinkLabel}
-            <ArrowLeft aria-hidden="true" />
-          </a>
-        </div>
-      ) : null}
+      </ol>
+      {preview ? <a className="text-link" href={href(routes.process)}>{homeContent.processPreviewLinkLabel}<ArrowLeft aria-hidden="true" /></a> : null}
     </section>
   )
 }
@@ -454,130 +489,109 @@ function KnowledgePreview() {
   )
 }
 
-function SystemsPage() {
-  const { title, subtitle } = pages[routes.systems].hero
 
-  return (
-    <div className="products-reference-page">
-      <section className="section section-light systems-intro">
-        <div className="section-title">
-          <h1>{title}</h1>
-          <p>{subtitle}</p>
-        </div>
-      </section>
-      <section className="products-reference-hero" aria-label="עולמות מוצר">
-        <div className="product-worlds product-worlds-fullscreen">
-          {sortByOrder(solutions).map((solution) => <ProductWorldCard solution={solution} eager key={solution.id} />)}
-        </div>
-      </section>
-    </div>
-  )
+const fallbackFinder = [
+  { id: 'windows', title: 'חלונות', links: [{ slug: 'סגנון-מודרני', title: 'חלונות בקווים נקיים' }, { slug: 'סגנון-כפרי-בלגי', title: 'חלונות בלגיים' }] },
+  { id: 'vitrines', title: 'ויטרינות והזזה', links: [{ slug: 'סגנון-מודרני', title: 'ויטרינות רחבות' }] },
+  { id: 'doors', title: 'דלתות', links: [{ slug: 'סגנון-כפרי-בלגי', title: 'דלתות אלומיניום' }] },
+  { id: 'shading', title: 'תריסים והצללה', links: [{ slug: 'תריסים-ופתרונות-הצללה', title: 'תריסים ופתרונות הצללה' }] },
+  { id: 'outdoors', title: 'מסתורי כביסה ופתרונות חוץ', links: [{ slug: 'פתרונות-היקפיים-מאלומיניום', title: 'מסתורי כביסה ופתרונות חוץ' }] },
+]
+
+function getProductFinder() {
+  return catalog.productFinder || fallbackFinder
 }
 
-function ProductOptionsPreview({ solution }) {
-  const options = sortByOrder(solution.options || [])
-  if (!options.length) return null
+function ProductLink({ entry }) {
+  const target = `${href(`${routes.systems}/${entry.slug}`)}${entry.anchor ? `#${entry.anchor.replace(/^#/, '')}` : ''}`
+  return <a href={target}>{entry.title} <ArrowLeft aria-hidden="true" /></a>
+}
 
+function SystemsPage() {
+  const groups = getProductFinder()
+  const factory = catalog.factoryLink || solutions.find((item) => item.id === 'factory')
   return (
-    <div className="product-options-preview">
-      {options.map((option) => (
-        <span key={option.title}>{option.title}</span>
-      ))}
-    </div>
+    <>
+      <section className="editorial-intro">
+        <h1>מוצרי אלומיניום לפי סוג הפתח</h1>
+        <p>התחילו ממה שאתם צריכים. בכל עמוד תמצאו מה אפשר לבחור ומה בודקים לפני שמזמינים.</p>
+      </section>
+      <section className="section product-finder" aria-label="מוצרים לפי שימוש">
+        {groups.map((group) => (
+          <div key={group.id} id={group.id} className="product-finder-row">
+            <h2>{group.title}</h2>
+            <div>
+              {group.text ? <p>{group.text}</p> : null}
+              <div className="inline-links">{group.links.map((entry) => <ProductLink key={entry.title} entry={entry} />)}</div>
+            </div>
+          </div>
+        ))}
+        {factory ? (
+          <div className="product-finder-row" id="factory">
+            <h2>שירותי מפעל</h2>
+            <div><p>{factory.text}</p><div className="inline-links"><ProductLink entry={factory} /></div></div>
+          </div>
+        ) : null}
+      </section>
+      <ContactCta />
+    </>
   )
 }
 
 function ProductPage({ solution }) {
   const options = sortByOrder(solution.options || [])
-  const leadOption = options[0]
-  const secondaryOptions = options.slice(1, 3)
-  const otherProducts = sortByOrder(solutions).filter((item) => item.id !== solution.id).slice(0, 5)
-
+  const relatedArticles = articles.filter((article) => article.productSlugs?.includes(solution.slug)).slice(0, 3)
+  const dedupedGallery = sortByOrder(solution.gallery || []).filter((item, index, all) =>
+    item.image !== solution.image && all.findIndex((entry) => entry.image === item.image) === index,
+  )
   return (
     <>
-      <section className="product-hero">
-        <img src={asset(solution.image)} alt={solution.alt} />
+      <section className={`editorial-intro product-intro${solution.showHeroImage === false ? " product-intro-text" : ""}`}>
         <div>
-          <a className="product-back-link" href={href(routes.systems)}>
-            <ArrowLeft aria-hidden="true" />
-            חזרה למוצרים
-          </a>
-          <h1>{solution.displayTitle || solution.title}</h1>
+          <a className="text-link" href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a>
+          <h1>{solution.title}</h1>
           <p>{solution.text}</p>
-          <div className="product-hero-actions">
-            <a className="button button-primary" href={whatsappHref(solution.id === 'factory' ? whatsappMessages.b2b : whatsappMessages.plans)}>
-              {sharedCta.shortPrimaryLabel}
-            </a>
-            <a className="button button-outline" href={href(routes.projects)}>
-              {sharedCta.shortSecondaryLabel}
-            </a>
-          </div>
+          <a className="button button-primary" href={whatsappHref(solution.id === 'factory' ? whatsappMessages.b2b : whatsappMessages.plans)}>{sharedCta.shortPrimaryLabel}</a>
         </div>
+        {solution.image && solution.showHeroImage !== false ? <figure><img src={asset(solution.image)} alt={solution.alt} />{solution.imageCaption ? <figcaption>{solution.imageCaption}</figcaption> : null}</figure> : null}
       </section>
-      {leadOption ? (
-        <section className="section section-light product-showcase">
-          <div className="product-showcase-grid">
-            <img src={asset(leadOption.image)} alt={leadOption.alt} loading="lazy" />
-            <div>
-              <span>{solution.displayTitle || solution.title}</span>
-              <h2>{leadOption.title}</h2>
-              <p>{leadOption.text}</p>
-              <ProductOptionsPreview solution={solution} />
-            </div>
-          </div>
-        </section>
-      ) : null}
-      {secondaryOptions.length ? (
-        <section className="product-option-strip" aria-label="אפשרויות מוצר">
-          {secondaryOptions.map((option) => (
-            <article key={option.title}>
-              <img src={asset(option.image)} alt={option.alt} loading="lazy" />
-              <div>
-                <h2>{option.title}</h2>
-                <p>{option.text}</p>
-              </div>
+      <section className="section decision-section">
+        <h2>{solution.id === 'factory' ? 'מה אפשר להזמין?' : 'מה מתאים לפתח שלכם?'}</h2>
+        <div className="decision-list">
+          {options.map((option) => (
+            <article id={option.id} key={option.id || option.title}>
+              <h3>{option.title}</h3>
+              <p>{option.text}</p>
             </article>
           ))}
+        </div>
+      </section>
+      {solution.seriesGuide?.length ? (
+        <section className="section decision-section series-section">
+          <h2>סדרות שכדאי להכיר</h2>
+          <p>{solution.seriesNote || "מספר הסדרה הוא נקודת התחלה. ההתאמה נקבעת לפי מידות הפתח, אופן הפתיחה והזיגוג בפועל."}</p>
+          <div className="decision-list">{solution.seriesGuide.map((entry) => (
+            <article key={entry.title}>
+              <h3>{entry.title}</h3>
+              <p>{entry.text}</p>
+              {entry.url ? <a href={entry.url}>מפרט היצרן <ArrowLeft aria-hidden="true" /></a> : null}
+            </article>
+          ))}</div>
         </section>
       ) : null}
-      <section className="section section-muted product-detail-section">
-        <div className="product-check-layout">
-          <div>
-            <h2>מה חשוב לסגור לפני ביצוע</h2>
-            <p>שלחו תוכנית אלומיניום או מפרט כדי שנוכל לבדוק את הפתחים ולתמחר.</p>
-          </div>
-          <div className="product-check-grid">
-            {solution.checks.map((item, index) => (
-              <article key={item}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <p>{item}</p>
-              </article>
-            ))}
-          </div>
-        </div>
+      <section className="section decision-section">
+        <h2>מה בודקים לפני ביצוע</h2>
+        <ul className="plain-checks">{solution.checks.map((item) => <li key={item}>{item}</li>)}</ul>
+        {solution.includes?.length ? <p className="decision-includes">פרטים לתיאום: {solution.includes.join(' · ')}</p> : null}
       </section>
-      <section className="section section-light product-includes-section">
-        <SectionTitle title="מה זה כולל" />
-        <div className="product-includes-row">
-          {solution.includes.map((item) => <span key={item}>{item}</span>)}
-        </div>
-      </section>
-      {solution.gallery?.length ? (
-        <section className="section section-light product-gallery-section">
-          <ProjectGrid items={sortByOrder(solution.gallery).map((item) => ({ ...item, title: item.title || solution.title }))} />
+      {dedupedGallery.length ? (
+        <section className="section product-examples">
+          <h2>דוגמאות לעבודות אלומיניום</h2>
+          <ProjectGrid items={dedupedGallery} showCaptions={false} />
+          <a className="text-link" href={href(routes.projects)}>לתיק העבודות <ArrowLeft aria-hidden="true" /></a>
         </section>
       ) : null}
-      <section className="product-page-nav" aria-label="עולמות מוצר נוספים">
-        <a className="text-link" href={href(routes.systems)}>
-          כל המוצרים
-          <ArrowLeft aria-hidden="true" />
-        </a>
-        <div>
-          {otherProducts.map((item) => (
-            <a key={item.id} href={href(productRoute(item))}>{item.displayTitle || item.title}</a>
-          ))}
-        </div>
-      </section>
+      {relatedArticles.length ? <ArticleLinks items={relatedArticles} title="כדאי לבדוק לפני שמזמינים" /> : null}
       <ContactCta />
     </>
   )
@@ -588,17 +602,20 @@ const renovationImageFolder = 'media/projects/herzliya-pituach/'
 function ProjectsPage() {
   const [category, setCategory] = useState('הכל')
   const taggedItems = sortByOrder(galleryItems)
-    .filter((item) => !item.image.startsWith(renovationImageFolder))
+    .filter((item) => !item.image.startsWith(renovationImageFolder) && item.image !== pages[routes.home].hero.image)
     .map((item) => ({ ...item, category: item.category || 'מודרני' }))
   const categories = ['הכל', ...new Set(taggedItems.map((item) => item.category))]
   const items = category === 'הכל' ? taggedItems : taggedItems.filter((item) => item.category === category)
 
   return (
     <>
-      <PageHero page={pages[routes.projects]} />
-      <ProjectCase project={petahTikvaProject} />
-      <ProjectCase project={courtyardHomeProject} />
-      <ProjectCase project={herzliyaRenovationProject} compact />
+      <section className="editorial-intro">
+        <h1>תיק עבודות</h1>
+        <p>בתים שביצענו בהם עבודות אלומיניום. בחרו פרויקט כדי לראות את התמונות המלאות.</p>
+      </section>
+      <div className="section portfolio-cases">
+        {projectCases.map((project) => <ProjectCase project={project} key={project.id} />)}
+      </div>
       <section className="section section-light">
         <SectionTitle title="דוגמאות לעבודות אלומיניום" />
         <div className="project-filters" aria-label="סינון תמונות לפי סוג עבודה">
@@ -620,26 +637,36 @@ function ProjectsPage() {
   )
 }
 
-function ProjectCase({ project, compact = false }) {
+
+function ProjectCase({ project }) {
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    function openFromHash() {
+      if (window.location.hash === `#${project.id}`) setOpen(true)
+    }
+    openFromHash()
+    window.addEventListener('hashchange', openFromHash)
+    return () => window.removeEventListener('hashchange', openFromHash)
+  }, [project.id])
+  const [first, ...rest] = project.photos
   return (
-    <section className="section section-light">
-      <SectionTitle title={project.title} text={project.text} />
-      <div className={compact ? 'case-photo-grid case-photo-grid-compact' : 'case-photo-grid'}>
-        {project.photos.map((photo) => {
-          const portrait = photo.height > photo.width
-          const sizes = compact
-            ? '(max-width: 700px) calc(100vw - 2rem), (max-width: 900px) 46vw, 288px'
-            : portrait
-              ? '(max-width: 700px) calc(100vw - 2rem), 352px'
-              : '(max-width: 700px) calc(100vw - 2rem), (max-width: 960px) 46vw, 448px'
-          return (
-            <figure key={photo.image} className={portrait ? 'case-photo-portrait' : undefined}>
-              <ProjectPhoto item={photo} sizes={sizes} />
-            </figure>
-          )
-        })}
+    <details className="portfolio-case" id={project.id} open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary>
+        <ProjectPhoto item={first} sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 45vw, 360px" />
+        <div>
+          <h2>{project.title}</h2>
+          <p>{project.text}</p>
+          <span className="portfolio-expand"><span className="portfolio-open-label">לכל תמונות הפרויקט</span><span className="portfolio-close-label">סגירת האלבום</span><ArrowLeft aria-hidden="true" /></span>
+        </div>
+      </summary>
+      <div className="case-photo-grid portfolio-photos">
+        {rest.map((photo) => (
+          <figure key={photo.image} className={photo.height > photo.width ? 'case-photo-portrait' : undefined}>
+            <ProjectPhoto item={photo} sizes="(max-width: 700px) calc(100vw - 2rem), 46vw" />
+          </figure>
+        ))}
       </div>
-    </section>
+    </details>
   )
 }
 
@@ -674,23 +701,25 @@ function ProjectPhoto({ item, sizes }) {
   )
 }
 
-function AboutPage() {
-  const page = pages[routes.about]
 
+function AboutPage() {
   return (
     <>
-      <PageHero page={page} />
-      <section className="section section-light about-page-section">
-        <div className="about-page-layout">
-          <div className="about-media">
-            <img src={asset(page.image.src)} alt={page.image.alt} loading="lazy" />
-          </div>
-          <div className="narrative-stack">
-            {page.sections.map((section) => (
-              <NarrativeBlock section={section} key={section.title} />
-            ))}
-          </div>
+      <section className="editorial-intro about-direct">
+        <div>
+          <h1>על אשבל</h1>
+          <p>אני עמית רגב, הכתובת שלכם לעבודות האלומיניום מבדיקת התוכנית ועד להתקנה. אנחנו עובדים בבתים פרטיים ובבנייני מגורים, מול הלקוח ואנשי המקצוע באתר.</p>
         </div>
+        <ProjectPhoto item={petahTikvaProject.photos[1]} sizes="(max-width: 760px) calc(100vw - 2rem), 44vw" />
+      </section>
+      <section className="section decision-section">
+        <h2>מה אנחנו עושים לאורך הפרויקט</h2>
+        <div className="decision-list">
+          <article><h3>בודקים מה צריך בכל פתח</h3><p>עוברים על הפתחים, כיווני הפתיחה, הזיגוג וההצללה לפני שסוגרים מפרט.</p></article>
+          <article><h3>מתאמים את המידות וההכנות</h3><p>בודקים מה צריך לסגור מול השלד, הטיח, הריצוף והחשמל לפני הייצור.</p></article>
+          <article><h3>מייצרים, מתקינים ובודקים</h3><p>עובדים לפי המידות והמפרט שאושרו ובודקים באתר את הפתיחה, הסגירה והגמר.</p></article>
+        </div>
+        <a className="text-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
       </section>
       <ContactCta />
     </>
@@ -698,49 +727,56 @@ function AboutPage() {
 }
 
 function ProcessPage() {
-  const page = pages[routes.process]
-
   return (
     <>
-      <PageHero page={page} />
-      <ProcessSection />
-      <section className="section section-light narrative-section">
-        {page.sections.map((section) => (
-          <NarrativeBlock section={section} key={section.title} />
-        ))}
+      <section className="editorial-intro">
+        <h1>תהליך העבודה</h1>
+        <p>מה אתם שולחים, מה אנחנו בודקים, ומתי אפשר לעבור לייצור ולהתקנה.</p>
       </section>
+      <ProcessSection />
+      <ArticleLinks items={articles.slice(0, 2)} title="לפני ששולחים תוכניות" />
       <ContactCta />
     </>
   )
 }
 
-function NarrativeBlock({ section }) {
+
+function KnowledgePage() {
+  const [featured, ...guides] = articles
+  const page = pages[routes.knowledge]
   return (
-    <article className="narrative-block">
-      <h2>{section.title}</h2>
-      {section.body?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      {section.items ? (
-        <div className="info-list">
-          {section.items.map((item) => (
-            <div key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
+    <>
+      <section className="editorial-intro knowledge-direct">
+        <div><h1>מרכז ידע</h1><p>מה לבדוק בתוכנית, איך להשוות הצעות ואיך לבחור חלונות, זכוכית ותריסים בלי ללכת לאיבוד במפרט.</p></div>
+        <img src={asset(page.hero.image)} alt={page.hero.alt} />
+      </section>
+      <section className="section knowledge-index">
+        <a className="knowledge-feature" href={href(articleRoute(featured))}>
+          <span>מתחילים כאן</span><h2>{featured.title}</h2><p>{featured.description}</p>
+        </a>
+        <h2>מדריכים לפי שאלה</h2>
+        <ul className="knowledge-list">
+          {guides.map((article) => (
+            <li key={article.slug}><a href={href(articleRoute(article))}>
+              <div><h3>{article.title}</h3><p>{article.description}</p></div><ArrowLeft aria-hidden="true" />
+            </a></li>
           ))}
-        </div>
-      ) : null}
-    </article>
+        </ul>
+      </section>
+    </>
   )
 }
 
-function KnowledgePage() {
+function ArticleLinks({ items, title = 'מדריכים קשורים', products = [] }) {
+  if (!items.length && !products.length) return null
   return (
-    <>
-      <PageHero page={pages[routes.knowledge]} />
-      <section className="section section-light">
-        <ArticleGrid articlesToShow={articles} />
-      </section>
-    </>
+    <section className="section related-content">
+      <h2>{title}</h2>
+      <ul>
+        {items.map((article) => <li key={article.slug}><a href={href(articleRoute(article))}>{article.title}<ArrowLeft aria-hidden="true" /></a></li>)}
+        {products.map((product) => <li key={product.slug}><a href={href(productRoute(product))}>{product.title}<ArrowLeft aria-hidden="true" /></a></li>)}
+      </ul>
+    </section>
   )
 }
 
@@ -762,6 +798,8 @@ function ArticleGrid({ articlesToShow }) {
 }
 
 function ArticlePage({ article }) {
+  const related = (article.related || []).map(getArticle).filter(Boolean)
+  const products = (article.productSlugs || []).map((slug) => solutions.find((item) => item.slug === slug)).filter(Boolean)
   return (
     <>
       <section className="article-hero">
@@ -785,6 +823,13 @@ function ArticlePage({ article }) {
           </section>
         ))}
       </article>
+      {article.sources?.length ? (
+        <section className="section related-content article-sources">
+          <h2>קישורים למפרטי היצרן</h2>
+          <ul>{article.sources.map((source) => <li key={source.href}><a href={source.href}>{source.label}<ArrowLeft aria-hidden="true" /></a></li>)}</ul>
+        </section>
+      ) : null}
+      <ArticleLinks items={related} products={products} />
       <ArticleCta />
     </>
   )
@@ -811,159 +856,26 @@ function ArticleCta() {
   )
 }
 
+
 function ContactPage() {
   return (
-    <>
-      <PageHero page={pages[routes.contact]} />
-      <ContactSection />
-    </>
-  )
-}
-
-function ContactSection({ compact = false }) {
-  return (
-    <section className={`section contact-section ${compact ? 'compact-contact' : ''}`}>
-      <div className="contact-layout">
-        <div className="contact-details-card">
-          <img className="contact-media" src={asset(pages[routes.contact].hero.image)} alt={pages[routes.contact].hero.alt} loading="lazy" />
-          <SectionTitle
-            title={sharedCta.title || contactContent.panelTitle}
-            text={sharedCta.text || contactContent.panelText}
-            align="start"
-          />
-          <div className="contact-buttons">
-            <a className="button button-primary whatsapp-button" href={whatsappHref()}>
-              <MessageCircle aria-hidden="true" />
-              {sharedCta.primaryButton}
-            </a>
-            <a className="button button-outline" href={`tel:${siteInfo.phone}`}>
-              <Phone aria-hidden="true" />
-              {sharedCta.phoneButton}
-            </a>
-            <a className="button button-outline" href={`mailto:${siteInfo.email}`}>
-              <Mail aria-hidden="true" />
-              {sharedCta.emailButton}
-            </a>
-          </div>
-          <ul className="contact-list">
-            <li>
-              <MapPin aria-hidden="true" />
-              {siteInfo.location}
-            </li>
-            <li>{siteInfo.hours}</li>
-            <li>
-              <Phone aria-hidden="true" />
-              <a href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
-            </li>
-            <li>
-              <Mail aria-hidden="true" />
-              <a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a>
-            </li>
-          </ul>
-          <WhatToSend />
-        </div>
-        <ContactForm />
+    <section className="contact-direct section">
+      <div>
+        <h1>שליחת תוכנית אלומיניום או תיאום שיחה</h1>
+        <p>יש לכם תוכנית או מפרט? פתחו וואטסאפ וצרפו אותם להודעה. אם אתם עדיין בשלב התכנון, אפשר לתאם שיחה גם בלי תוכנית.</p>
+        <a className="button button-primary whatsapp-button" href={whatsappHref()}><MessageCircle aria-hidden="true" />פתיחת וואטסאפ</a>
+        <p className="contact-direct-note">הכפתור פותח שיחה. ההודעה לא נשלחת עד שלוחצים על שליחה בוואטסאפ.</p>
       </div>
+      <aside>
+        <h2>פרטי קשר</h2>
+        <ul>
+          <li><Phone aria-hidden="true" /><a href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a></li>
+          <li><Mail aria-hidden="true" /><a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a></li>
+          <li><MapPin aria-hidden="true" /><span>{siteInfo.location}</span></li>
+          <li><span>{siteInfo.hours}</span></li>
+        </ul>
+      </aside>
     </section>
-  )
-}
-
-function WhatToSend() {
-  return (
-    <div className="what-to-send">
-      <h3>מה כדאי לשלוח</h3>
-      <ul>
-        {contactContent.whatToSend.map((item) => <li key={item}>{item}</li>)}
-      </ul>
-    </div>
-  )
-}
-
-function ContactForm() {
-  const [form, setForm] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    projectArea: '',
-    projectStage: '',
-    inquiryType: contactContent.inquiryTypes[0] || '',
-    message: '',
-  })
-  const updateField = (field) => (event) => setForm((current) => ({ ...current, [field]: event.target.value }))
-  const message = [
-    form.name.trim() ? `שם: ${form.name.trim()}` : '',
-    form.phone ? `טלפון: ${form.phone}` : '',
-    form.email ? `מייל: ${form.email}` : '',
-    form.projectArea ? `יישוב / אזור הפרויקט: ${form.projectArea}` : '',
-    form.projectStage ? `שלב הפרויקט: ${form.projectStage}` : '',
-    form.inquiryType ? `סוג פנייה: ${form.inquiryType}` : '',
-    form.message ? `פרטים: ${form.message}` : '',
-  ].filter(Boolean).join('\n')
-
-  const openWhatsApp = (event) => {
-    event.preventDefault()
-    if (!event.currentTarget.reportValidity()) return
-    window.location.href = whatsappHref(message || whatsappMessages.details)
-  }
-
-  const validateEmailLink = (event) => {
-    if (!event.currentTarget.closest('form')?.reportValidity()) event.preventDefault()
-  }
-
-  return (
-    <form className="contact-form" onSubmit={openWhatsApp}>
-      <h2>שליחת פרטים</h2>
-      <label>
-        שם*
-        <input name="name" required value={form.name} onChange={updateField('name')} autoComplete="name" />
-      </label>
-      <label>
-        טלפון
-        <input name="phone" value={form.phone} onChange={updateField('phone')} autoComplete="tel" inputMode="tel" />
-      </label>
-      <label>
-        כתובת דואר אלקטרוני
-        <input name="email" type="email" value={form.email} onChange={updateField('email')} autoComplete="email" inputMode="email" />
-      </label>
-      <label>
-        יישוב / אזור הפרויקט
-        <input name="projectArea" value={form.projectArea} onChange={updateField('projectArea')} autoComplete="address-level2" />
-      </label>
-      <label>
-        שלב הפרויקט
-        <select name="projectStage" value={form.projectStage} onChange={updateField('projectStage')}>
-          <option value="">בחירה אם ידוע</option>
-          <option>בתכנון</option>
-          <option>בשלב השלד</option>
-          <option>לפני התקנת האלומיניום</option>
-          <option>שיפוץ או החלפת חלונות</option>
-          <option>שלב אחר</option>
-        </select>
-      </label>
-      <label>
-        סוג פנייה
-        <select name="inquiryType" value={form.inquiryType} onChange={updateField('inquiryType')}>
-          {contactContent.inquiryTypes.map((type) => <option key={type}>{type}</option>)}
-        </select>
-      </label>
-      <label>
-        מה תרצו שנבדוק?
-        <textarea name="message" value={form.message} onChange={updateField('message')} rows="5" />
-      </label>
-      <div className="form-actions">
-        <button className="button button-primary whatsapp-button" type="submit">
-          {sharedCta.primaryButton}
-        </button>
-        <a
-          className="button button-outline"
-          href={`mailto:${siteInfo.email}?subject=${encodeURIComponent('פנייה מאתר אשבל מערכות אלומיניום')}&body=${encodeURIComponent(message)}`}
-          onClick={validateEmailLink}
-        >
-          {sharedCta.emailButton}
-        </a>
-      </div>
-      <p>הפרטים לא נשמרים באתר. אפשר לצרף את תוכנית האלומיניום בוואטסאפ או במייל.</p>
-    </form>
   )
 }
 
@@ -1067,20 +979,17 @@ function sortByOrder(items = []) {
   return [...items].sort((a, b) => Number(a.order || 0) - Number(b.order || 0))
 }
 
-function getPrimaryImage(item) {
-  const images = item.images?.length ? sortByOrder(item.images) : [{ image: item.image, alt: item.alt }]
-  return images.find((image) => image.primary) || images[0]
-}
+
 
 function homeProjects() {
   const usedImages = new Set([
     pages[routes.home].hero.image,
-    ...processSteps.map((step) => (homeProcessImages[step.order] || getPrimaryImage(step)).image),
+    ...Object.values(homeProcessImages).map((photo) => photo.image),
   ])
 
   return sortByOrder(galleryItems)
     .filter((item) => item.showOnHome !== false && !usedImages.has(item.image))
-    .slice(0, 6)
+    .slice(0, 3)
 }
 
 function homeArticles() {

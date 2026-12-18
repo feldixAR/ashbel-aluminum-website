@@ -58,7 +58,7 @@ function pageMetadata(route, pages, solutions, articles, articleRoute, siteInfo)
   const solution = solutions.find((item) => `${siteInfo.routes.systems}/${item.slug}` === route)
   if (solution) {
     return {
-      title: `${solution.title} | אלומיניום לבית פרטי | אשבל`,
+      title: `${solution.title} | אשבל אלומיניום`,
       description: solution.text,
       image: solution.image,
     }
