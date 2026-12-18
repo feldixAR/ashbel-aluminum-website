@@ -1,19 +1,19 @@
-@import url("https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&display=swap");
+@font-face { font-family: Heebo; src: url("/fonts/Heebo.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
 
 :root {
-  --ink: #0f172a;
-  --copy: #425166;
-  --muted-copy: #64748b;
-  --line: #dce4ed;
-  --line-strong: #b7c3d0;
-  --surface-muted: #f6f8fb;
-  --cta: #1598c8;
+  --ink: #20221f;
+  --copy: #464940;
+  --muted-copy: #555950;
+  --line: #d3cfc5;
+  --line-strong: #aaa69b;
+  --surface-muted: #eeebe3;
+  --cta: #315e48;
   --shadow-sm: 0 14px 32px rgba(15, 23, 42, 0.08);
   --shadow-md: 0 18px 44px rgba(15, 23, 42, 0.13);
   --shadow-lg: 0 28px 70px rgba(15, 23, 42, 0.18);
-  font-family: "Assistant", Arial, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: Heebo, Arial, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
-  background: #ffffff;
+  background: #f4f1eb;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -33,7 +33,7 @@ body {
   min-width: 320px;
   margin: 0;
   direction: rtl;
-  background: #ffffff;
+  background: #f4f1eb;
 }
 
 button,

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   Blinds,
@@ -18,13 +18,12 @@ import {
   Wrench,
   MapPin,
   Menu,
-  MessageCircle,
   Phone,
   X,
 } from 'lucide-react'
 import { articles, articleRoute, getArticle } from './content/articles'
 import { courtyardHomeProject, galleryItems, herzliyaRenovationProject, petahTikvaProject } from './content/gallery'
-import { homeAbout, homeContent, pages, sharedCta } from './content/pages'
+import { homeContent, pages, sharedCta } from './content/pages'
 import * as catalog from './content/solutions'
 import {
   asset,
@@ -38,8 +37,9 @@ import {
   whatsappMessages,
 } from './content/siteInfo'
 import './App.css'
+import './Editorial.css'
 
-const { processIntro, processSteps, solutions, solutionsIntro, trustItems } = catalog
+const { processIntro, processSteps, solutions } = catalog
 
 const topicIcons = {
   windows: PanelTop,
@@ -186,14 +186,13 @@ function App() {
     setMeta(page.meta)
   }, [page.meta])
 
-  const hasDirectContact = route === routes.home || route === routes.contact
+  const immersive = route === routes.home || solutions.some((item) => route === productRoute(item) && item.image && item.showHeroImage !== false)
 
   return (
     <div className="site-shell">
-      {page.isEditor ? null : <Header route={route} />}
+      {page.isEditor ? null : <Header route={route} immersive={immersive} />}
       <main>{page.node}</main>
-      {page.isEditor || hasDirectContact ? null : <MobileActions />}
-      {page.isEditor ? null : <Footer hideContactActions={hasDirectContact} />}
+      {page.isEditor ? null : <Footer contactInPage={route !== routes.home && route !== routes.knowledge} />}
     </div>
   )
 }
@@ -260,128 +259,117 @@ function resolvePage(route) {
   return { meta: pages[routes.home], node: <HomePage /> }
 }
 
-function Header({ route, immersive = false }) {
-  const [open, setOpen] = useState(false)
-  const isActive = (itemRoute) =>
-    itemRoute === routes.home ? route === routes.home : route.startsWith(itemRoute)
-
+function WhatsAppLink({ message, label = 'שלחו לנו הודעה בוואטסאפ', onClick }) {
   return (
-    <header className={`site-header${immersive ? ' immersive-header' : ''}`}>
-      <a className="brand" href={href(routes.home)} aria-label="אשבל מערכות אלומיניום - ראשי" onClick={() => setOpen(false)}>
-        <img src={asset(siteInfo.logo)} alt={siteInfo.logoAlt} />
-        <strong>
-          <span className="brand-full">{siteInfo.name}</span>
-          <span className="brand-short">{siteInfo.shortName}</span>
-        </strong>
-      </a>
-
-      <nav className="desktop-nav" aria-label="ניווט ראשי">
-        {navItems.map((item) => (
-          <a key={item.route} href={href(item.route)} aria-current={isActive(item.route) ? 'page' : undefined}>
-            {item.label}
-          </a>
-        ))}
-      </nav>
-
-      <div className="header-actions" aria-label="פעולות יצירת קשר">
-        <a className="action-link whatsapp-action" href={whatsappHref()} aria-label="שליחה בוואטסאפ" title="שליחה בוואטסאפ">
-          <MessageCircle aria-hidden="true" />
-          <span className="visually-hidden">{sharedCta.primaryButton}</span>
-        </a>
-        <a className="action-link phone-action" href={`tel:${siteInfo.phone}`} aria-label="התקשרות" title="התקשרות">
-          <Phone aria-hidden="true" />
-        </a>
-        <a className="action-link mail-action" href={`mailto:${siteInfo.email}`} aria-label="שליחת מייל" title="שליחת מייל">
-          <Mail aria-hidden="true" />
-        </a>
-      </div>
-
-      <button
-        className="mobile-menu-button"
-        type="button"
-        aria-label={open ? 'סגירת תפריט' : 'פתיחת תפריט'}
-        aria-expanded={open}
-        onClick={() => setOpen((current) => !current)}
-      >
-        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-      </button>
-
-      {open ? (
-        <nav className="mobile-nav" aria-label="תפריט מובייל">
-          {navItems.map((item) => (
-            <a key={item.route} href={href(item.route)} onClick={() => setOpen(false)}>
-              {item.label}
-            </a>
-          ))}
-          <div className="mobile-contact-row">
-            <a href={whatsappHref()} onClick={() => setOpen(false)}>{sharedCta.primaryButton}</a>
-            <a href={`tel:${siteInfo.phone}`} onClick={() => setOpen(false)}>טלפון</a>
-            <a href={`mailto:${siteInfo.email}`} onClick={() => setOpen(false)}>מייל</a>
-          </div>
-        </nav>
-      ) : null}
-    </header>
+    <a className="wa-icon-link" href={whatsappHref(message)} aria-label={label} title={label} onClick={onClick}>
+      <img src={asset('media/site/whatsapp.svg')} alt="" width="40" height="40" />
+    </a>
   )
 }
 
+function Brand({ onClick }) {
+  return <a className="ed-brand" href={href(routes.home)} aria-label={siteInfo.name} onClick={onClick}>
+    <img src={asset(siteInfo.logo)} alt="" width="37" height="37" />
+    <span>אשבל<small>מערכות אלומיניום</small></span>
+  </a>
+}
+
+const editorialNav = [
+  { label: 'תיק עבודות', route: routes.projects },
+  { label: 'מוצרים', route: routes.systems },
+  { label: 'מרכז ידע', route: routes.knowledge },
+  { label: 'על אשבל', route: routes.about },
+]
+
+function Header({ route, immersive }) {
+  const dialog = useRef(null)
+  const trigger = useRef(null)
+  const [open, setOpen] = useState(false)
+  const close = () => dialog.current?.close()
+  const links = (items, mobile = false) => items.map((item) => (
+    <a key={item.route} href={href(item.route)} onClick={mobile ? close : undefined} aria-current={route === item.route ? 'page' : undefined}>{item.label}</a>
+  ))
+
+  return (
+    <header className={`ed-head${immersive ? ' ed-overlay' : ''}`}>
+      <Brand />
+      <nav className="ed-desktop-nav" aria-label="ניווט ראשי">{links(editorialNav)}</nav>
+      <a className="ed-headcontact" dir="ltr" href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
+      <button ref={trigger} type="button" className="ed-menu-btn" aria-label="פתיחת תפריט" aria-controls="ed-menu" aria-expanded={open}
+        onClick={() => { dialog.current.showModal(); setOpen(true) }}><Menu aria-hidden="true" /></button>
+      <dialog ref={dialog} className="ed-drawer" id="ed-menu" aria-label="תפריט"
+        onClose={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }) }}>
+        <div className="ed-drawer-head"><Brand onClick={close} /><button type="button" aria-label="סגירת תפריט" onClick={close}><X aria-hidden="true" /></button></div>
+        <nav aria-label="תפריט מובייל">{links([...editorialNav, ...navItems.filter((item) => [routes.process, routes.contact].includes(item.route))], true)}</nav>
+        <WhatsAppLink onClick={close} />
+      </dialog>
+    </header>
+  )
+}
 
 const projectCases = [
   { ...petahTikvaProject, id: 'petah-tikva' },
   { ...courtyardHomeProject, id: 'belgian-home' },
   { ...herzliyaRenovationProject, id: 'herzliya' },
 ]
+const featuredCases = [projectCases[1], projectCases[2], projectCases[0]]
+const caseHref = (project) => `${href(routes.projects)}#${project.id}`
 
 function HomePage() {
+  const [selected, setSelected] = useState(0)
+  const project = featuredCases[selected]
+  const [wide] = petahTikvaProject.photos
+  const mobile = petahTikvaProject.photos[4]
+
   return (
     <>
-      <Hero page={pages[routes.home]} />
-      <div className="mobile-home-content">
-        <section className="mh-section mh-work">
+      <section className="ed-hero">
+        <picture>
+          <source media="(max-width: 760px)" srcSet={`${asset(mobile.mediumImage)} 640w, ${asset(mobile.image)} ${mobile.width}w`} sizes="100vw" />
+          <img src={asset(wide.image)} alt={wide.alt} fetchPriority="high" />
+        </picture>
+        <div className="ed-hero-inner">
+          <h1>מערכות אלומיניום <small>לבתים פרטיים ולבנייני מגורים</small></h1>
+          <div className="ed-hero-actions">
+            <a className="ed-hero-note" href={caseHref(projectCases[0])}>בית פרטי בפתח תקווה <span aria-hidden="true">↗</span></a>
+            <WhatsAppLink />
+          </div>
+        </div>
+      </section>
+      <section className="ed-chapter" id="works">
+        <div className="ed-rail">
+          <span className="ed-kicker">תיק עבודות</span>
           <h2>עבודות לדוגמה</h2>
-          <div className="mh-projects">
-            {projectCases.map((project) => (
-              <a href={`${href(routes.projects)}#${project.id}`} key={project.id}>
-                <ProjectPhoto item={project.photos[0]} sizes={project.id === 'petah-tikva' ? 'calc(100vw - 2rem)' : '46vw'} />
-                <span>{project.title}</span>
-              </a>
-            ))}
-          </div>
-          <a className="text-link" href={href(routes.projects)}>לכל העבודות <ArrowLeft aria-hidden="true" /></a>
-        </section>
-        <section className="mh-section mh-products">
-          <h2>מוצרים ופתרונות</h2>
-          <div className="mh-product-links">
-            {getProductFinder().map((group) => (
-              <a key={group.id} href={`${href(routes.systems)}#${group.id}`}>
-                <TopicIcon kind={group.id} /><span>{group.title}</span><ArrowLeft aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-          <a className="text-link" href={href(routes.systems)}>לכל המוצרים <ArrowLeft aria-hidden="true" /></a>
-        </section>
-        <section className="mh-section mh-process">
-          <h2>שלבי העבודה</h2>
-          <ol>{sortByOrder(processSteps).map((step, index) => (
-            <li key={step.title}><TopicIcon kind={['plans', 'checklist', 'measure', 'finish', 'handover'][index]} />{step.title}</li>
+          <ol>{featuredCases.map((item, index) => (
+            <li key={item.id}><button type="button" aria-pressed={selected === index} aria-controls="ed-feature" onClick={() => setSelected(index)}>
+              <span aria-hidden="true">0{index + 1}</span><strong>{item.title}</strong>
+            </button></li>
           ))}</ol>
-          <a className="text-link" href={href(routes.process)}>מה עושים בכל שלב <ArrowLeft aria-hidden="true" /></a>
-        </section>
-        <section className="mh-section mh-help">
-          <h2>{homeAbout.title}</h2>
-          <p>{homeAbout.text}</p>
-          <a href={href(routes.about)}>{homeAbout.linkLabel}</a>
-          <a href={href(articleRoute(articles[0]))}>מה בודקים בתוכנית לפני הצעת מחיר?</a>
-        </section>
-      </div>
-      <div className="desktop-home-content">
-        <TrustStrip />
-        <SolutionsSection />
-        <ProcessSection preview />
-        <ProjectsPreview />
-        <AboutPreview />
-        <KnowledgePreview />
-      </div>
-      <ContactCta />
+          <a className="ed-all" href={href(routes.projects)}>לתיק העבודות המלא <span aria-hidden="true">↗</span></a>
+        </div>
+        <a className="ed-feature" id="ed-feature" href={caseHref(project)}>
+          <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) 100vw, 66vw" />
+          <span aria-live="polite">{project.title} <span aria-hidden="true">↗</span></span>
+        </a>
+      </section>
+      <section className="ed-items ed-wrap" id="products">
+        <div><span className="ed-kicker">מוצרים</span><h2>מערכות ופתרונות</h2></div>
+        <ul className="ed-list">
+          {getProductFinder().map((group) => {
+            const entry = group.links[0]
+            return <li key={group.id}><a href={`${href(`${routes.systems}/${entry.slug}`)}${entry.anchor ? `#${entry.anchor.replace(/^#/, '')}` : ''}`}>{group.id === 'outdoors' ? 'מסתורי כביסה' : group.title}<span aria-hidden="true">↗</span></a></li>
+          })}
+          <li><a href={href(routes.systems)}>לכל הפתרונות <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+      <section className="ed-information" id="about">
+        <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) 100vw, 55vw" />
+        <div className="ed-info"><span className="ed-kicker">על אשבל</span>
+          <h2>אנשי מקצוע עם ניסיון בשטח</h2>
+          <p>הצוות שלנו מלווה את העבודה מבדיקת התוכניות ועד ההתקנה. אנחנו בודקים מה מתאים לכל פתח, מודדים באתר לפני הייצור ובודקים את הפתיחה והגמר במסירה.</p>
+          <a className="ed-line" href={href(routes.about)}>על החברה ↗</a> · <a className="ed-line" href={href(routes.process)}>שלבי העבודה ↗</a>
+        </div>
+      </section>
     </>
   )
 }
@@ -390,98 +378,12 @@ function productRoute(solution) {
   return `${routes.systems}/${solution.slug}`
 }
 
-function Hero({ page }) {
-  const primaryHref = resolveCtaHref(page.hero.primaryCtaTarget || homeContent.heroPrimaryCtaTarget)
-  const primaryLabel = page.hero.primaryCtaLabel || sharedCta.shortPrimaryLabel || homeContent.heroPrimaryCtaLabel
-
-  return (
-    <section className="hero-section">
-      <img className="hero-image" src={asset(page.hero.image)} alt={page.hero.alt} fetchPriority="high" />
-      <div className="hero-content">
-        <h1>{page.hero.title}</h1>
-        <strong>{page.hero.subtitle}</strong>
-        <p>{page.hero.text || page.hero.subtitle}</p>
-        <div className="hero-actions">
-          <a className="button button-primary hero-whatsapp" href={primaryHref}>
-            <MessageCircle aria-hidden="true" />{primaryLabel}
-          </a>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function TrustStrip() {
-  return (
-    <section className="trust-strip" aria-label="עיקרי עבודה">
-      {trustItems.map((item) => (
-        <span key={item}>{item}</span>
-      ))}
-    </section>
-  )
-}
-
-
-
 function SectionTitle({ title, text, align = 'center' }) {
   return (
     <div className={`section-title align-${align}`}>
       <h2>{title}</h2>
       {text ? <p>{text}</p> : null}
     </div>
-  )
-}
-
-function SolutionsSection({ compact = false }) {
-  const visibleSolutions = sortByOrder(solutions).filter((solution) => solution.showOnHome !== false)
-
-  return (
-    <section className={`section section-light product-worlds-section${compact ? ' compact-product-worlds-section' : ''}`}>
-      <SectionTitle title={solutionsIntro.title} text={solutionsIntro.subtitle} />
-      <div className={compact ? 'product-worlds compact-product-worlds' : 'product-worlds'}>
-        {visibleSolutions.map((solution) => (
-          <ProductWorldCard solution={solution} key={solution.id} />
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function ProductWorldCard({ solution, eager = false }) {
-  const options = sortByOrder(solution.options || []).slice(0, 3)
-
-  return (
-    <a className="product-world-card" href={href(productRoute(solution))}>
-      <img src={asset(solution.image)} alt={solution.alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} />
-      <div className="product-world-content">
-        <span>{String(solution.order || '').padStart(2, '0')}</span>
-        <h3>{solution.displayTitle || solution.title}</h3>
-        <p>{solution.text}</p>
-        {options.length ? (
-          <ul>
-            {options.map((option) => <li key={option.title}>{option.title}</li>)}
-          </ul>
-        ) : null}
-      </div>
-    </a>
-  )
-}
-
-function AboutPreview() {
-  return (
-    <section className="section about-preview-section">
-      <div className="about-preview-layout">
-        <ProjectPhoto item={petahTikvaProject.photos[0]} sizes="(max-width: 900px) calc(100vw - 2rem), 360px" />
-        <div>
-          <SectionTitle title={homeAbout.title} align="start" />
-          <p>{homeAbout.text}</p>
-          <a className="text-link" href={href(routes.about)}>
-            {homeAbout.linkLabel}
-            <ArrowLeft aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-    </section>
   )
 }
 
@@ -516,43 +418,6 @@ function ProcessSection({ preview = false }) {
     </section>
   )
 }
-
-function ProjectsPreview() {
-  return (
-    <section className="section section-light">
-      <SectionTitle
-        title={homeContent.projectsPreviewTitle}
-        text={homeContent.projectsPreviewText}
-      />
-      <ProjectGrid items={homeProjects()} showCaptions={false} />
-      <div className="section-action">
-        <a className="text-link" href={href(routes.projects)}>
-          {homeContent.projectsPreviewLinkLabel}
-          <ArrowLeft aria-hidden="true" />
-        </a>
-      </div>
-    </section>
-  )
-}
-
-function KnowledgePreview() {
-  return (
-    <section className="section section-muted">
-      <SectionTitle
-        title={homeContent.fieldNotesPreviewTitle}
-        text={homeContent.fieldNotesPreviewText}
-      />
-      <ArticleGrid articlesToShow={homeArticles()} />
-      <div className="section-action">
-        <a className="text-link" href={href(routes.knowledge)}>
-          {homeContent.fieldNotesPreviewLinkLabel}
-          <ArrowLeft aria-hidden="true" />
-        </a>
-      </div>
-    </section>
-  )
-}
-
 
 const fallbackFinder = [
   { id: 'windows', title: 'חלונות', links: [{ slug: 'סגנון-מודרני', title: 'חלונות בקווים נקיים' }, { slug: 'סגנון-כפרי-בלגי', title: 'חלונות בלגיים' }] },
@@ -603,6 +468,7 @@ function SystemsPage() {
 }
 
 function ProductPage({ solution }) {
+  const shutterPhoto = solution.id === 'shading' ? herzliyaRenovationProject.photos[1] : null
   const options = sortByOrder(solution.options || [])
   const relatedArticles = articles.filter((article) => article.productSlugs?.includes(solution.slug)).slice(0, 3)
   const dedupedGallery = sortByOrder(solution.gallery || []).filter((item, index, all) =>
@@ -610,17 +476,32 @@ function ProductPage({ solution }) {
   )
   return (
     <>
-      <section className={`editorial-intro product-intro${solution.showHeroImage === false ? " product-intro-text" : ""}`}>
-        <div>
+      {solution.image && solution.showHeroImage !== false ? (
+        <>
+          <section className="ed-hero ed-internal">
+            <img className="ed-heroimage" src={asset(shutterPhoto?.image || solution.image)} alt={shutterPhoto?.alt || solution.alt} fetchPriority="high" />
+            <div className="ed-hero-inner"><h1>{shutterPhoto ? 'תריסים והצללה' : solution.title}{shutterPhoto ? <small>תריסי גלילה חשמליים עם ארגז סמוי או חיצוני</small> : null}</h1><WhatsAppLink message={whatsappMessages.plans} /></div>
+          </section>
+          <div className="ed-product-caption ed-wrap"><a className="ed-line" href={href(routes.systems)}>למוצרים ←</a>{shutterPhoto ? <span>ויטרינה עם ארגז תריס חיצוני, הרצליה</span> : solution.imageCaption ? <span>{solution.imageCaption}</span> : null}</div>
+          {shutterPhoto ? <section className="ed-product-copy ed-wrap">
+            <h2>מה נכנס בפתח?</h2>
+            <div>
+              <details open><summary>מה ההבדל בין ארגז סמוי לחיצוני?</summary><p>ארגז סמוי משתלב בגמר מעל הפתח, וצריך לתכנן לו מקום וגישה לתחזוקה. ארגז חיצוני נשאר גלוי ועשוי להתאים כשאין הכנה לסמוי.</p></details>
+              <details><summary>מה קובע את גודל הארגז?</summary><p>גובה הפתח וסוג השלבים משפיעים על נפח הגלילה. בודקים את רוחב התריס ואת העומק הפנוי לפי המערכת שנבחרה, לא לפי עובי הקיר לבדו.</p></details>
+              <details><summary>מה נכלל בהצעה?</summary><p>מפרטים את הארגז, התריס, המסילות, המנוע וההתקנה לפי הפתרון. את ההכנה ואת חיבור החשמל מתאמים בנפרד עם החשמלאי.</p></details>
+            </div>
+          </section> : <div className="ed-product-opening ed-wrap"><p>{solution.text}</p></div>}
+
+        </>
+      ) : (
+        <section className="editorial-intro product-intro product-intro-text">
           <a className="text-link" href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a>
-          <h1>{solution.title}</h1>
-          <p>{solution.text}</p>
-          <a className="button button-primary" href={whatsappHref(solution.id === 'factory' ? whatsappMessages.b2b : whatsappMessages.plans)}>{sharedCta.shortPrimaryLabel}</a>
-        </div>
-        {solution.image && solution.showHeroImage !== false ? <figure><img src={asset(solution.image)} alt={solution.alt} />{solution.imageCaption ? <figcaption>{solution.imageCaption}</figcaption> : null}</figure> : null}
-      </section>
+          <h1>{solution.title}</h1><p>{solution.text}</p>
+          <WhatsAppLink message={solution.id === 'factory' ? whatsappMessages.b2b : whatsappMessages.plans} />
+        </section>
+      )}
       <section className="section decision-section">
-        <h2>{solution.id === 'factory' ? 'מה אפשר להזמין?' : 'מה מתאים לפתח שלכם?'}</h2>
+        <h2>{solution.id === 'factory' ? 'מה אפשר להזמין?' : shutterPhoto ? 'אפשרויות הצללה' : 'מה נכנס בפתח?'}</h2>
         <div className="decision-list">
           {options.map((option) => (
             <article id={option.id} key={option.id || option.title} className="product-option-row">
@@ -774,6 +655,7 @@ function AboutPage() {
       <section className="editorial-intro about-direct">
         <div>
           <h1>על אשבל מערכות אלומיניום</h1>
+          <p className="ed-experience">אנשי המקצוע שלנו מביאים ותק וניסיון בייצור ובהתקנת מערכות אלומיניום. מהבדיקה הראשונה של התוכנית ועד בדיקת הגמר, הצוות שלנו אחראי לביצוע.</p>
           <p>אשבל מבצעת עבודות אלומיניום לבתים פרטיים ולבנייני מגורים. אנחנו עובדים עם בעלי בתים, קבלנים ויזמים, מבדיקת התוכניות והמפרט ועד להתקנה ולמסירה.</p>
           <p>אנחנו מתאמים את העבודה עם אנשי המקצוע באתר: מה צריך להכין, מה מודדים בשטח ומה מאשרים לפני שמתחילים לייצר.</p>
         </div>
@@ -850,23 +732,6 @@ function ArticleLinks({ items, title = 'מדריכים קשורים', products =
   )
 }
 
-function ArticleGrid({ articlesToShow }) {
-  return (
-    <div className="article-grid">
-      {articlesToShow.map((article) => (
-        <article className="article-card" key={article.slug}>
-          <a href={href(articleRoute(article))}>
-            <img src={asset(article.image)} alt={article.alt} loading="lazy" />
-            <h2>{article.title}</h2>
-            <p>{article.description}</p>
-            <small>קרא עוד</small>
-          </a>
-        </article>
-      ))}
-    </div>
-  )
-}
-
 function ArticlePage({ article }) {
   const related = (article.related || []).map(getArticle).filter(Boolean)
   const products = (article.productSlugs || []).map((slug) => solutions.find((item) => item.slug === slug)).filter(Boolean)
@@ -933,7 +798,7 @@ function ContactPage() {
       <div>
         <h1>הצעת מחיר או פגישת ייעוץ</h1>
         <p>יש לכם תוכנית אלומיניום או מפרט? שלחו אותם בוואטסאפ לקבלת הצעת מחיר. אין עדיין תוכנית? אפשר לתאם פגישת ייעוץ.</p>
-        <a className="button button-primary whatsapp-button" href={whatsappHref()}><MessageCircle aria-hidden="true" />{sharedCta.primaryButton}</a>
+        <WhatsAppLink />
         <p className="contact-direct-note">הכפתור פותח שיחה. ההודעה לא נשלחת עד שלוחצים על שליחה בוואטסאפ.</p>
       </div>
       <aside>
@@ -964,9 +829,7 @@ function ContactCta() {
 function CtaActions({ className = 'contact-cta-actions' }) {
   return (
     <div className={className}>
-      <a className="button button-primary whatsapp-button" href={whatsappHref()}>
-        {sharedCta.primaryButton}
-      </a>
+      <WhatsAppLink />
       <a className="button button-outline" href={`tel:${siteInfo.phone}`}>
         {sharedCta.phoneButton}
       </a>
@@ -977,66 +840,20 @@ function CtaActions({ className = 'contact-cta-actions' }) {
   )
 }
 
-function Footer({ compact = false, hideContactActions = false }) {
-  if (compact) {
-    return (
-      <footer className="site-footer product-footer">
-        <a className="product-footer-link" href={href(routes.contact)}>
-          <ArrowLeft aria-hidden="true" />
-          {pages[routes.contact].title}
-        </a>
-        <div className="product-footer-contact" aria-label="פרטי קשר">
-          <a href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
-          <a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a>
-          <a className="product-footer-whatsapp" href={whatsappHref()}>
-            <MessageCircle aria-hidden="true" />
-            {sharedCta.primaryButton}
-          </a>
-        </div>
-        <a className="product-footer-brand" href={href(routes.home)} aria-label={`${siteInfo.name} - ראשי`}>
-          <strong>{siteInfo.name}</strong>
-          <img src={asset(siteInfo.logo)} alt={siteInfo.logoAlt} />
-        </a>
-      </footer>
-    )
-  }
-
-  return (
-    <footer className="site-footer">
-        <div>
-          <strong>{siteInfo.name}</strong>
-          <p>{siteInfo.location} | {siteInfo.hours}</p>
-        </div>
-      <nav aria-label="קישורי תחתית">
-        {footerNavItems.map((item) => (
-          <a key={item.route} href={href(item.route)}>{item.label}</a>
-        ))}
-      </nav>
-      {hideContactActions ? null : (
-        <div className="footer-contact">
-          <a href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
-          <a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a>
-          <a href={whatsappHref(whatsappMessages.details)}>{sharedCta.primaryButton}</a>
-        </div>
-      )}
-      <small>{siteInfo.copyright}</small>
-    </footer>
-  )
-}
-
-function MobileActions() {
-  return (
-    <div className="mobile-actions" aria-label="פעולות מהירות">
-      <a className="whatsapp-mobile-action" href={whatsappHref()}>
-        <MessageCircle aria-hidden="true" />
-        {sharedCta.primaryButton}
-      </a>
-      <a href={`tel:${siteInfo.phone}`}>
-        <Phone aria-hidden="true" />
-        התקשרות
-      </a>
+function Footer({ contactInPage }) {
+  return <footer className="ed-foot">
+    <div><Brand /><p>{siteInfo.location}</p></div>
+    <nav aria-label="קישורי תחתית">{footerNavItems.filter((item) => item.route !== routes.home).map((item) => (
+      <a key={item.route} href={href(item.route)}>{item.label}</a>
+    ))}</nav>
+    <div className="ed-foot-contact">
+      {contactInPage ? null : <p>יש תוכנית? שלחו אותה להצעת מחיר או תאמו פגישת ייעוץ.</p>}
+      <div>{contactInPage ? null : <WhatsAppLink />}
+        <a dir="ltr" href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
+        <a href={`mailto:${siteInfo.email}`}>מייל</a>
+      </div>
     </div>
-  )
+  </footer>
 }
 
 function sortByOrder(items = []) {
@@ -1044,28 +861,5 @@ function sortByOrder(items = []) {
 }
 
 
-
-function homeProjects() {
-  const usedImages = new Set([
-    pages[routes.home].hero.image,
-    ...Object.values(homeProcessImages).map((photo) => photo.image),
-  ])
-
-  return sortByOrder(galleryItems)
-    .filter((item) => item.showOnHome !== false && !usedImages.has(item.image))
-    .slice(0, 3)
-}
-
-function homeArticles() {
-  return sortByOrder(articles).filter((article) => article.featured !== false).slice(0, 3)
-}
-
-function resolveCtaHref(target) {
-  if (!target || target === 'whatsapp') return whatsappHref()
-  if (target === 'phone') return `tel:${siteInfo.phone}`
-  if (target === 'email') return `mailto:${siteInfo.email}`
-  if (target.startsWith('http') || target.startsWith('mailto:') || target.startsWith('tel:')) return target
-  return href(target)
-}
 
 export default App
