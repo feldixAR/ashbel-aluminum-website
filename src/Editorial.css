@@ -42,3 +42,25 @@
 .contact-cta .button-outline:hover,.article-cta .button-outline:hover { background: transparent; border-color: var(--ink); }
 @media(max-width:760px) { .ed-hero.ed-internal .ed-hero-inner { gap: 12px; } .ed-foot nav { column-gap: 12px; row-gap: 8px; } }
 @media(prefers-reduced-motion:reduce){.wa-icon-link:hover{transform:none}}
+
+/* Home: one visual axis for captions and a clear, separate contact target. */
+.ed-home-hero .ed-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: end; column-gap: 16px; row-gap: 10px; }
+.ed-home-hero h1 { grid-column: 1 / -1; }
+.ed-home-hero .ed-hero-actions { display: contents; }
+.ed-home-hero .ed-hero-note { justify-self: start; margin: 0; white-space: normal; }
+.ed-home-hero .wa-icon-link { justify-self: end; align-self: end; width: 52px; height: 52px; }
+.ed-home-hero .wa-icon-link img { width: 44px; height: 44px; }
+.ed-home-hero picture img { object-position: 50% 49%; }
+.ed-feature img { object-position: 50% 49%; }
+.ed-feature[data-project="herzliya"] img { object-position: 50% 43%; }
+.ed-feature > span { padding-inline: var(--margin); }
+.ed-information img { object-position: center; }
+.ed-info-links { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+.ed-list a { justify-content: flex-start; }
+.ed-list a:hover, .ed-list a:focus-visible { text-decoration: underline; text-underline-offset: .22em; }
+@media (max-width: 760px) {
+  .ed-home-hero .ed-hero-inner { bottom: 19px; }
+  .ed-home-hero picture img { object-position: 50% 43%; }
+  .ed-feature { height: auto; aspect-ratio: 4 / 3; }
+  .ed-information img { height: auto; aspect-ratio: 5 / 3; }
+}

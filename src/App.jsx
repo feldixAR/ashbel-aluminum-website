@@ -323,7 +323,7 @@ function HomePage() {
 
   return (
     <>
-      <section className="ed-hero">
+      <section className="ed-hero ed-home-hero">
         <picture>
           <source media="(max-width: 760px)" srcSet={`${asset(mobile.mediumImage)} 640w, ${asset(mobile.image)} ${mobile.width}w`} sizes="100vw" />
           <img src={asset(wide.image)} alt={wide.alt} fetchPriority="high" />
@@ -331,7 +331,7 @@ function HomePage() {
         <div className="ed-hero-inner">
           <h1>מערכות אלומיניום <small>לבתים פרטיים ולבנייני מגורים</small></h1>
           <div className="ed-hero-actions">
-            <a className="ed-hero-note" href={caseHref(projectCases[0])}>בית פרטי בפתח תקווה <span aria-hidden="true">↗</span></a>
+            <a className="ed-hero-note" href={caseHref(projectCases[0])}>בית פרטי בפתח תקווה</a>
             <WhatsAppLink />
           </div>
         </div>
@@ -345,11 +345,11 @@ function HomePage() {
               <span aria-hidden="true">0{index + 1}</span><strong>{item.title}</strong>
             </button></li>
           ))}</ol>
-          <a className="ed-all" href={href(routes.projects)}>לתיק העבודות המלא <span aria-hidden="true">↗</span></a>
+          <a className="ed-all" href={href(routes.projects)}>לתיק העבודות המלא</a>
         </div>
-        <a className="ed-feature" id="ed-feature" href={caseHref(project)}>
+        <a className="ed-feature" id="ed-feature" data-project={project.id} href={caseHref(project)}>
           <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) 100vw, 66vw" />
-          <span aria-live="polite">{project.title} <span aria-hidden="true">↗</span></span>
+          <span aria-live="polite">{project.title}</span>
         </a>
       </section>
       <section className="ed-items ed-wrap" id="products">
@@ -357,9 +357,9 @@ function HomePage() {
         <ul className="ed-list">
           {getProductFinder().map((group) => {
             const entry = group.links[0]
-            return <li key={group.id}><a href={`${href(`${routes.systems}/${entry.slug}`)}${entry.anchor ? `#${entry.anchor.replace(/^#/, '')}` : ''}`}>{group.id === 'outdoors' ? 'מסתורי כביסה' : group.title}<span aria-hidden="true">↗</span></a></li>
+            return <li key={group.id}><a href={`${href(`${routes.systems}/${entry.slug}`)}${entry.anchor ? `#${entry.anchor.replace(/^#/, '')}` : ''}`}>{group.id === 'outdoors' ? 'מסתורי כביסה' : group.title}</a></li>
           })}
-          <li><a href={href(routes.systems)}>לכל הפתרונות <span aria-hidden="true">↗</span></a></li>
+          <li><a href={href(routes.systems)}>לכל הפתרונות</a></li>
         </ul>
       </section>
       <section className="ed-information" id="about">
@@ -367,7 +367,7 @@ function HomePage() {
         <div className="ed-info"><span className="ed-kicker">על אשבל</span>
           <h2>אנשי מקצוע עם ניסיון בשטח</h2>
           <p>הצוות שלנו מלווה את העבודה מבדיקת התוכניות ועד ההתקנה. אנחנו בודקים מה מתאים לכל פתח, מודדים באתר לפני הייצור ובודקים את הפתיחה והגמר במסירה.</p>
-          <a className="ed-line" href={href(routes.about)}>על החברה ↗</a> · <a className="ed-line" href={href(routes.process)}>שלבי העבודה ↗</a>
+          <div className="ed-info-links"><a className="ed-line" href={href(routes.about)}>על החברה</a><a className="ed-line" href={href(routes.process)}>שלבי העבודה</a></div>
         </div>
       </section>
     </>
@@ -655,9 +655,8 @@ function AboutPage() {
       <section className="editorial-intro about-direct">
         <div>
           <h1>על אשבל מערכות אלומיניום</h1>
-          <p className="ed-experience">אנשי המקצוע שלנו מביאים ותק וניסיון בייצור ובהתקנת מערכות אלומיניום. מהבדיקה הראשונה של התוכנית ועד בדיקת הגמר, הצוות שלנו אחראי לביצוע.</p>
-          <p>אשבל מבצעת עבודות אלומיניום לבתים פרטיים ולבנייני מגורים. אנחנו עובדים עם בעלי בתים, קבלנים ויזמים, מבדיקת התוכניות והמפרט ועד להתקנה ולמסירה.</p>
-          <p>אנחנו מתאמים את העבודה עם אנשי המקצוע באתר: מה צריך להכין, מה מודדים בשטח ומה מאשרים לפני שמתחילים לייצר.</p>
+          <p>אנחנו מביאים ותק וניסיון בייצור ובהתקנה של מערכות אלומיניום לבתים פרטיים ולבנייני מגורים.</p>
+          <p>אנחנו מתחילים בבדיקת התוכניות, ואם צריך גם נותנים ייעוץ. משם אנחנו ממשיכים למדידה בשטח, לייצור, להתקנה ולמסירה.</p>
         </div>
         <figure>
           <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 44vw" />
@@ -665,11 +664,11 @@ function AboutPage() {
         </figure>
       </section>
       <section className="section decision-section">
-        <h2>מה אנחנו עושים לאורך הפרויקט</h2>
+        <h2>איך אנחנו עובדים</h2>
         <div className="decision-list">
-          <article><h3>בודקים מה צריך בכל פתח</h3><p>עוברים על הפתחים, כיווני הפתיחה, הזיגוג וההצללה לפני שסוגרים מפרט.</p></article>
-          <article><h3>מתאמים את המידות וההכנות</h3><p>בודקים מה צריך לסגור מול השלד, הטיח, הריצוף והחשמל לפני הייצור.</p></article>
-          <article><h3>מתאמים את הייצור ומבצעים את ההתקנה</h3><p>הייצור מתבצע לפי המידות והמפרט שאושרו. בהתקנה בודקים את הפתיחה, הסגירה והגמר לפני המסירה.</p></article>
+          <article><h3>עוברים על התוכניות</h3><p>אנחנו בודקים אילו חלונות, דלתות ותריסים מתאימים לכל פתח. אם יש שאלה או משהו שלא מסתדר, מדברים על זה לפני שסוגרים את המפרט.</p></article>
+          <article><h3>מודדים בשטח</h3><p>אנחנו מודדים את הפתחים באתר ומתאמים עם בעלי המקצוע מה צריך להכין לפני הייצור.</p></article>
+          <article><h3>מייצרים, מתקינים ומוסרים</h3><p>אנחנו עובדים לפי המידות והמפרט שסיכמנו. לפני המסירה אנחנו בודקים שהכול נפתח ונסגר כמו שצריך ועוברים על הגמר.</p></article>
         </div>
         <a className="text-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
       </section>
