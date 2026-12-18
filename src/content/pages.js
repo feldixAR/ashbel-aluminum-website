@@ -1,7 +1,7 @@
 export const homeAbout = {
   "title": "על אשבל",
-  "text": "אנחנו מבצעים עבודות אלומיניום לבתים פרטיים ולבנייני מגורים. עובדים עם בעלי בתים, אדריכלים, קבלנים ויזמים, מבדיקת התוכניות ועד ההתקנה.",
-  "linkLabel": "עוד על החברה"
+  "text": "אשבל מבצעת עבודות אלומיניום לבתים פרטיים ולבנייני מגורים. אנחנו עובדים עם בעלי בתים, קבלנים ויזמים, מבדיקת התוכנית ועד להתקנה ולמסירה.",
+  "linkLabel": "להכיר את אשבל"
 }
 
 export const sharedCta = {
@@ -95,8 +95,8 @@ export const pages = {
     "hero": {
       "title": "על החברה",
       "subtitle": "חברת ייצור וביצוע מאזור תעשיה לב הארץ, עם עבודה מול תוכניות, שטח ואנשי מקצוע.",
-      "image": "media/projects/modern-facade-black-aluminum.webp",
-      "alt": "חזית בית עם עבודות אלומיניום שחורות"
+      "image": "media/site/herzliya-installation.webp",
+      "alt": "צוות אשבל בזמן התקנת ויטרינות אלומיניום בבית בהרצליה"
     },
     "image": {
       "src": "media/projects/black-frame-living-room.webp",

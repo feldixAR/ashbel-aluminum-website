@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url'
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outputDirectory = path.join(projectRoot, 'dist')
 const siteUrl = 'https://www.alumashbel.co.il'
-const buildDate = new Date().toISOString().slice(0, 10)
 
 function escapeAttribute(value) {
   return String(value ?? '').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
@@ -52,15 +51,17 @@ function pageMetadata(route, pages, solutions, articles, articleRoute, siteInfo)
       title: page.seoTitle || page.title,
       description: page.description,
       image: page.hero?.image,
+      imageAlt: page.hero?.alt,
     }
   }
 
   const solution = solutions.find((item) => `${siteInfo.routes.systems}/${item.slug}` === route)
   if (solution) {
     return {
-      title: `${solution.title} | אשבל אלומיניום`,
-      description: solution.text,
+      title: solution.seoTitle || `${solution.title} | אשבל אלומיניום`,
+      description: solution.seoDescription || solution.text,
       image: solution.image,
+      imageAlt: solution.alt,
     }
   }
 
@@ -70,6 +71,7 @@ function pageMetadata(route, pages, solutions, articles, articleRoute, siteInfo)
       title: `${article.title} | אשבל אלומיניום`,
       description: article.description,
       image: article.image,
+      imageAlt: article.alt,
     }
   }
 
@@ -93,7 +95,7 @@ function applyPageMetadata(template, route, metadata, siteInfo, asset) {
   html = updateMeta(html, 'name', 'twitter:description', metadata.description)
   if (image) {
     html = updateMeta(html, 'property', 'og:image', image)
-    html = updateMeta(html, 'property', 'og:image:alt', metadata.title)
+    html = updateMeta(html, 'property', 'og:image:alt', metadata.imageAlt || metadata.title)
     html = updateMeta(html, 'name', 'twitter:image', image)
   }
   return updateCanonical(html, canonical)
@@ -155,7 +157,7 @@ try {
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...routeList.map((route) => `  <url><loc>${escapeXml(canonicalFor(route))}</loc><lastmod>${buildDate}</lastmod></url>`),
+    ...routeList.map((route) => `  <url><loc>${escapeXml(canonicalFor(route))}</loc></url>`),
     '</urlset>',
     '',
   ].join('\n')

@@ -1,7 +1,21 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import {
   ArrowLeft,
+  Blinds,
+  BookOpen,
+  ClipboardCheck,
+  DoorOpen,
+  Factory,
+  FileText,
+  Frame,
+  Layers,
+  ListChecks,
   Mail,
+  PanelTop,
+  ReceiptText,
+  Ruler,
+  SquareSplitHorizontal,
+  Wrench,
   MapPin,
   Menu,
   MessageCircle,
@@ -26,6 +40,47 @@ import {
 import './App.css'
 
 const { processIntro, processSteps, solutions, solutionsIntro, trustItems } = catalog
+
+const topicIcons = {
+  windows: PanelTop,
+  vitrines: SquareSplitHorizontal,
+  doors: DoorOpen,
+  shading: Blinds,
+  outdoor: Layers,
+  factory: Factory,
+  plans: FileText,
+  quote: ReceiptText,
+  measure: Ruler,
+  glass: Frame,
+  finish: Wrench,
+  checklist: ListChecks,
+  handover: ClipboardCheck,
+}
+
+function TopicIcon({ kind, className = 'topic-icon' }) {
+  const Icon = topicIcons[kind] || BookOpen
+  return <span className={className} aria-hidden="true"><Icon /></span>
+}
+
+function articleIcon(article) {
+  const slug = article.slug
+  if (slug.includes('תריס')) return 'shading'
+  if (slug.includes('זכוכית')) return 'glass'
+  if (slug.includes('קבלן-אלומיניום')) return 'quote'
+  if (slug.includes('תכנון-מוכן')) return 'plans'
+  if (slug.includes('ייצור-חלונות')) return 'checklist'
+  if (slug.includes('בחבילה')) return 'measure'
+  if (slug.includes('פרופילים') || slug.includes('סדרות')) return 'windows'
+  return 'plans'
+}
+
+const aboutInstallation = {
+  image: 'media/site/herzliya-installation.webp',
+  mediumImage: 'media/site/herzliya-installation-640.webp',
+  width: 1440,
+  height: 864,
+  alt: 'צוות אשבל בזמן התקנת ויטרינות אלומיניום בבית בהרצליה',
+}
 
 const ContentEditor = import.meta.env.DEV ? lazy(() => import('./ContentEditor')) : null
 
@@ -98,7 +153,7 @@ function setMeta(page) {
   const description = page.description || defaultSeo.description
   const routePath = page.route || routes.home
   const canonicalUrl = new URL(routePath === '/' ? '/' : `${routePath.replace(/\/+$/, '')}/`, siteInfo.url).href
-  const imagePath = page.image || page.hero?.image
+  const imagePath = typeof page.image === "string" ? page.image : page.hero?.image || page.image?.src
   const imageUrl = imagePath ? new URL(asset(imagePath), siteInfo.url).href : undefined
   document.title = title
 
@@ -113,6 +168,7 @@ function setMeta(page) {
   ]
   if (imageUrl) {
     updates.push(['meta[property="og:image"]', 'content', imageUrl])
+    updates.push(['meta[property="og:image:alt"]', 'content', page.imageAlt || page.hero?.alt || title])
     updates.push(['meta[name="twitter:image"]', 'content', imageUrl])
   }
 
@@ -167,9 +223,10 @@ function resolvePage(route) {
       return {
         meta: {
           route: productRoute(solution),
-          seoTitle: `${solution.title} | אשבל אלומיניום`,
-          description: solution.text,
+          seoTitle: solution.seoTitle || `${solution.title} | אשבל אלומיניום`,
+          description: solution.seoDescription || solution.text,
           image: solution.image,
+          imageAlt: solution.alt,
         },
         node: <ProductPage solution={solution} />,
       }
@@ -186,6 +243,7 @@ function resolvePage(route) {
           seoTitle: `${article.title} | אשבל אלומיניום`,
           description: article.description,
           image: article.image,
+          imageAlt: article.alt,
         },
         node: <ArticlePage article={article} />,
       }
@@ -295,7 +353,7 @@ function HomePage() {
           <div className="mh-product-links">
             {getProductFinder().map((group) => (
               <a key={group.id} href={`${href(routes.systems)}#${group.id}`}>
-                <span>{group.title}</span><ArrowLeft aria-hidden="true" />
+                <TopicIcon kind={group.id} /><span>{group.title}</span><ArrowLeft aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -303,13 +361,15 @@ function HomePage() {
         </section>
         <section className="mh-section mh-process">
           <h2>שלבי העבודה</h2>
-          <ol>{sortByOrder(processSteps).map((step) => <li key={step.title}>{step.title}</li>)}</ol>
+          <ol>{sortByOrder(processSteps).map((step, index) => (
+            <li key={step.title}><TopicIcon kind={['plans', 'checklist', 'measure', 'finish', 'handover'][index]} />{step.title}</li>
+          ))}</ol>
           <a className="text-link" href={href(routes.process)}>מה עושים בכל שלב <ArrowLeft aria-hidden="true" /></a>
         </section>
         <section className="mh-section mh-help">
-          <h2>לבונים פרטיים, לקבלנים וליזמים</h2>
-          <p>אנחנו מבצעים עבודות אלומיניום לבתים פרטיים ולבנייני מגורים. אפשר לפנות עם תוכנית או מפרט גם לפני שהפתחים מוכנים למדידה.</p>
-          <a href={href(routes.about)}>על אשבל</a>
+          <h2>{homeAbout.title}</h2>
+          <p>{homeAbout.text}</p>
+          <a href={href(routes.about)}>{homeAbout.linkLabel}</a>
           <a href={href(articleRoute(articles[0]))}>מה בודקים בתוכנית לפני הצעת מחיר?</a>
         </section>
       </div>
@@ -445,7 +505,9 @@ function ProcessSection({ preview = false }) {
                 <h2>{step.title}</h2>
                 <p>{step.text}</p>
               </div>
-              {photo ? <img src={asset(photo.image)} alt={photo.alt} loading="lazy" /> : null}
+              {photo
+                ? <img src={asset(photo.image)} alt={photo.alt} loading="lazy" />
+                : <TopicIcon kind={['plans', 'checklist', 'measure', 'finish', 'handover'][index]} className="topic-icon process-icon" />}
             </li>
           )
         })}
@@ -521,7 +583,7 @@ function SystemsPage() {
       <section className="section product-finder" aria-label="מוצרים לפי שימוש">
         {groups.map((group) => (
           <div key={group.id} id={group.id} className="product-finder-row">
-            <h2>{group.title}</h2>
+            <h2><TopicIcon kind={group.id} />{group.title}</h2>
             <div>
               {group.text ? <p>{group.text}</p> : null}
               <div className="inline-links">{group.links.map((entry) => <ProductLink key={entry.title} entry={entry} />)}</div>
@@ -530,7 +592,7 @@ function SystemsPage() {
         ))}
         {factory ? (
           <div className="product-finder-row" id="factory">
-            <h2>שירותי מפעל</h2>
+            <h2><TopicIcon kind="factory" />שירותי מפעל</h2>
             <div><p>{factory.text}</p><div className="inline-links"><ProductLink entry={factory} /></div></div>
           </div>
         ) : null}
@@ -561,9 +623,11 @@ function ProductPage({ solution }) {
         <h2>{solution.id === 'factory' ? 'מה אפשר להזמין?' : 'מה מתאים לפתח שלכם?'}</h2>
         <div className="decision-list">
           {options.map((option) => (
-            <article id={option.id} key={option.id || option.title}>
-              <h3>{option.title}</h3>
-              <p>{option.text}</p>
+            <article id={option.id} key={option.id || option.title} className="product-option-row">
+              <div><h3>{option.title}</h3><p>{option.text}</p></div>
+              {option.image && option.image !== solution.image && !dedupedGallery.some((item) => item.image === option.image) ? (
+                <img src={asset(option.image)} alt={option.alt} width="144" height="104" loading="lazy" />
+              ) : null}
             </article>
           ))}
         </div>
@@ -709,17 +773,21 @@ function AboutPage() {
     <>
       <section className="editorial-intro about-direct">
         <div>
-          <h1>על אשבל</h1>
-          <p>אני עמית רגב, הכתובת שלכם לעבודות האלומיניום מבדיקת התוכנית ועד להתקנה. אנחנו עובדים בבתים פרטיים ובבנייני מגורים, מול הלקוח ואנשי המקצוע באתר.</p>
+          <h1>על אשבל מערכות אלומיניום</h1>
+          <p>אשבל מבצעת עבודות אלומיניום לבתים פרטיים ולבנייני מגורים. אנחנו עובדים עם בעלי בתים, קבלנים ויזמים, מבדיקת התוכניות והמפרט ועד להתקנה ולמסירה.</p>
+          <p>אנחנו מתאמים את העבודה עם אנשי המקצוע באתר: מה צריך להכין, מה מודדים בשטח ומה מאשרים לפני שמתחילים לייצר.</p>
         </div>
-        <ProjectPhoto item={petahTikvaProject.photos[1]} sizes="(max-width: 760px) calc(100vw - 2rem), 44vw" />
+        <figure>
+          <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 44vw" />
+          <figcaption>התקנת ויטרינות בבית בשיפוץ בהרצליה</figcaption>
+        </figure>
       </section>
       <section className="section decision-section">
         <h2>מה אנחנו עושים לאורך הפרויקט</h2>
         <div className="decision-list">
           <article><h3>בודקים מה צריך בכל פתח</h3><p>עוברים על הפתחים, כיווני הפתיחה, הזיגוג וההצללה לפני שסוגרים מפרט.</p></article>
           <article><h3>מתאמים את המידות וההכנות</h3><p>בודקים מה צריך לסגור מול השלד, הטיח, הריצוף והחשמל לפני הייצור.</p></article>
-          <article><h3>מייצרים, מתקינים ובודקים</h3><p>עובדים לפי המידות והמפרט שאושרו ובודקים באתר את הפתיחה, הסגירה והגמר.</p></article>
+          <article><h3>מתאמים את הייצור ומבצעים את ההתקנה</h3><p>הייצור מתבצע לפי המידות והמפרט שאושרו. בהתקנה בודקים את הפתיחה, הסגירה והגמר לפני המסירה.</p></article>
         </div>
         <a className="text-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
       </section>
@@ -754,13 +822,13 @@ function KnowledgePage() {
       </section>
       <section className="section knowledge-index">
         <a className="knowledge-feature" href={href(articleRoute(featured))}>
-          <span>מתחילים כאן</span><h2>{featured.title}</h2><p>{featured.description}</p>
+          <div className="knowledge-feature-line"><TopicIcon kind="plans" /><div><span>מתחילים כאן</span><h2>{featured.title}</h2><p>{featured.description}</p></div></div>
         </a>
         <h2>מדריכים לפי שאלה</h2>
         <ul className="knowledge-list">
           {guides.map((article) => (
             <li key={article.slug}><a href={href(articleRoute(article))}>
-              <div><h3>{article.title}</h3><p>{article.description}</p></div><ArrowLeft aria-hidden="true" />
+              <TopicIcon kind={articleIcon(article)} /><div><h3>{article.title}</h3><p>{article.description}</p></div><ArrowLeft aria-hidden="true" />
             </a></li>
           ))}
         </ul>

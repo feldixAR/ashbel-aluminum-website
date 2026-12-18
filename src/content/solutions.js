@@ -13,6 +13,7 @@ export const solutionsIntro = {
 export const solutions = [
   {
     "id": "modern",
+    "seoTitle": "חלונות אלומיניום וויטרינות הזזה | אשבל",
     "slug": "סגנון-מודרני",
     "title": "סגנון מודרני",
     "displayTitle": "סגנון מודרני",
@@ -97,6 +98,7 @@ export const solutions = [
   },
   {
     "id": "belgian",
+    "seoTitle": "חלונות בלגיים ודלתות אלומיניום בלגיות | אשבל",
     "slug": "סגנון-כפרי-בלגי",
     "title": "סגנון כפרי / בלגי",
     "displayTitle": "סגנון כפרי",
@@ -162,6 +164,7 @@ export const solutions = [
   },
   {
     "id": "shading",
+    "seoTitle": "תריסי אלומיניום, רפפות ופתרונות הצללה | אשבל",
     "slug": "תריסים-ופתרונות-הצללה",
     "title": "תריסים ופתרונות הצללה",
     "displayTitle": "הצללה",
@@ -240,6 +243,7 @@ export const solutions = [
   },
   {
     "id": "envelope",
+    "seoTitle": "מסתורי כביסה מאלומיניום ופתרונות חוץ | אשבל",
     "showHeroImage": false,
     "slug": "פתרונות-היקפיים-מאלומיניום",
     "title": "פתרונות היקפיים מאלומיניום",
@@ -305,6 +309,7 @@ export const solutions = [
   },
   {
     "id": "factory",
+    "seoTitle": "שירותי מפעל אלומיניום לקבלנים ולמתקינים | אשבל",
     "showHeroImage": false,
     "slug": "שירותי-מפעל-לקבלנים-ומתקינים",
     "title": "שירותי מפעל לקבלנים ומתקינים",

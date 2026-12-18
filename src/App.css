@@ -2316,3 +2316,39 @@ svg {
   background: #43e680;
   color: #082b18;
 }
+
+/* Compact visual cues keep text-first pages easy to scan. */
+.topic-icon {
+  display: inline-grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: 0 0 2.15rem;
+  place-items: center;
+  color: #0c4366;
+  background: #e3edf2;
+  border-radius: .45rem;
+}
+.topic-icon svg { width: 1.15rem; height: 1.15rem; stroke-width: 1.7; }
+.mh-product-links a { justify-content: start; gap: .38rem; }
+.mh-product-links a > svg { margin-inline-start: auto; }
+.mh-product-links .topic-icon { width: 1.65rem; height: 1.65rem; flex-basis: 1.65rem; border-radius: .35rem; }
+.mh-product-links .topic-icon svg { width: .95rem; height: .95rem; }
+.mh-process li .topic-icon { width: 1.4rem; height: 1.4rem; margin-inline-end: .42rem; vertical-align: -.18rem; }
+.mh-process li .topic-icon svg { width: .85rem; height: .85rem; }
+.product-finder-row h2 { display: flex; align-items: center; gap: .55rem; }
+.knowledge-feature-line { display: flex; align-items: flex-start; gap: .8rem; }
+.knowledge-list li a { justify-content: start; gap: .65rem; }
+.knowledge-list li a > svg { margin-inline-start: auto; }
+.knowledge-list .topic-icon svg { width: 1.15rem; height: 1.15rem; }
+.about-direct figure { margin: 0; }
+.about-direct figure img { aspect-ratio: 5 / 3; object-fit: contain; }
+.about-direct figcaption { margin-block-start: .35rem; color: #465464; font-size: .88rem; }
+.about-direct > div p + p { margin-block-start: .65rem; }
+.decision-list .product-option-row { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.product-option-row img { width: clamp(5rem, 15vw, 9rem); max-width: 38%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .4rem; }
+@media (max-width: 760px) {
+  .process-steps .process-icon { grid-column: 2; }
+}
+@media (min-width: 1050px) {
+  .desktop-home-content .process-steps .process-icon { width: 2.15rem; height: 2.15rem; flex-basis: auto; }
+}
