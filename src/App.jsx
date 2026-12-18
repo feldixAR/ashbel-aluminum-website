@@ -330,8 +330,7 @@ function HomePage() {
         </picture>
         <div className="ed-hero-inner">
           <h1>מערכות אלומיניום <small>לבתים פרטיים ולבנייני מגורים</small></h1>
-          <div className="ed-hero-actions">
-            <a className="ed-hero-note" href={caseHref(projectCases[0])}>בית פרטי בפתח תקווה</a>
+          <div style={{ gridColumn: 2, justifySelf: 'end' }}>
             <WhatsAppLink />
           </div>
         </div>
