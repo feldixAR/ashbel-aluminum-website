@@ -425,7 +425,7 @@ function ProjectsPreview() {
         title={homeContent.projectsPreviewTitle}
         text={homeContent.projectsPreviewText}
       />
-      <ProjectGrid items={homeProjects()} />
+      <ProjectGrid items={homeProjects()} showCaptions={false} />
       <div className="section-action">
         <a className="text-link" href={href(routes.projects)}>
           {homeContent.projectsPreviewLinkLabel}
@@ -613,7 +613,7 @@ function ProjectsPage() {
             </button>
           ))}
         </div>
-        <ProjectGrid items={items} />
+        <ProjectGrid items={items} showCaptions={false} />
       </section>
       <ContactCta />
     </>
@@ -635,7 +635,6 @@ function ProjectCase({ project, compact = false }) {
           return (
             <figure key={photo.image} className={portrait ? 'case-photo-portrait' : undefined}>
               <ProjectPhoto item={photo} sizes={sizes} />
-              <figcaption>{photo.title}</figcaption>
             </figure>
           )
         })}
@@ -644,7 +643,7 @@ function ProjectCase({ project, compact = false }) {
   )
 }
 
-function ProjectGrid({ items }) {
+function ProjectGrid({ items, showCaptions = true }) {
   if (!items.length) {
     return <p className="project-empty">אין תמונות זמינות בקטגוריה הזו כרגע.</p>
   }
@@ -654,7 +653,7 @@ function ProjectGrid({ items }) {
       {items.map((item) => (
         <figure key={item.image}>
           <img src={asset(item.image)} alt={item.alt} loading="lazy" />
-          <figcaption>{item.title}</figcaption>
+          {showCaptions ? <figcaption>{item.title}</figcaption> : null}
         </figure>
       ))}
     </div>
