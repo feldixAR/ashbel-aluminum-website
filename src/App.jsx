@@ -944,6 +944,7 @@ function ArticleLinks({ items, title = 'מדריכים קשורים', products =
 function ArticlePage({ article }) {
   const related = (article.related || []).map(getArticle).filter(Boolean)
   const products = (article.productSlugs || []).map((slug) => solutions.find((item) => item.slug === slug)).filter(Boolean)
+  if (article.seriesGroups?.length) return <SeriesGuide article={article} related={related} products={products} />
   return (
     <>
       <section className="article-hero">
@@ -956,7 +957,7 @@ function ArticlePage({ article }) {
       </section>
       <article className="section section-light article-body">
         {article.sections.map((section, index) => (
-          section.series ? <SeriesPanel key={section.series} section={section} /> : <section key={section.title || index}>
+          <section key={section.title || index}>
             {section.title ? <h2>{section.title}</h2> : null}
             {section.image ? <ArticleMedia section={section} /> : null}
             {section.body.map((paragraph) => (
@@ -979,26 +980,112 @@ function ArticlePage({ article }) {
   )
 }
 
-function SeriesPanel({ section }) {
-  const hinged = section.opening === 'hinged'
-  const caption = hinged ? 'תרשים עקרוני: פתיחה על ציר' : 'תרשים עקרוני: פתיחת הזזה'
+const seriesFinishNames = { graphite: 'גרפיט', stone: 'אפור אבן', mocha: 'מוקה' }
+
+function SeriesGuide({ article, related, products }) {
+  const [finish, setFinish] = useState('graphite')
   return (
-    <section className="ed-series-panel" id={`klil-${section.series}`}>
-      <figure className="ed-series-figure">
-        <svg viewBox="0 0 258 176" role="img" aria-label={caption} fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="45" y="25" width="167" height="125" rx="1" />
-          {hinged
-            ? <><path d="M53 35h149v107H53zM56 37l137 51L56 141" /><path d="M182 82v12M58 46V58M58 121v12" /></>
-            : <><rect x="54" y="35" width="96" height="105" /><rect x="104" y="35" width="99" height="105" /><path d="M68 161h108m-10-6 10 6-10 6M104 79v17m45-17v17" /></>}
-        </svg>
-        <figcaption>{caption}</figcaption>
-      </figure>
-      <div className="ed-series-copy">
-        <h2>{section.title}</h2>
-        {section.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        <a className="text-link" href={section.source}>מפרט הסדרה בקליל</a>
-      </div>
-    </section>
+    <>
+      <article className="section series-guide" data-finish={finish}>
+        <header className="series-intro">
+          <a className="text-link" href={href(routes.knowledge)}>מרכז ידע</a>
+          <h1>{article.title}</h1>
+          <p>מתחילים מהשימוש: חלון על ציר, חלון הזזה או יציאה למרפסת. אחר כך משווים בין הסדרות המתאימות לפתח.</p>
+          <nav className="series-index" aria-label="מעבר לפי סוג פתח">
+            {article.seriesGroups.map((group) => <a key={group.id} href={`#series-${group.id}`}>{group.title}<ChevronLeft aria-hidden="true" /></a>)}
+          </nav>
+        </header>
+        {article.seriesGroups.map((group) => (
+          <section className="series-group" key={group.id} id={`series-${group.id}`}>
+            <div className="series-group-heading"><h2>{group.title}</h2><p>{group.intro}</p></div>
+            <div className="series-group-grid">
+              <div className="series-group-records">
+                {article.sections.filter((entry) => entry.group === group.id).map((item) => (
+                  <section key={item.series} className="series-record" id={`klil-${item.series}`}>
+                    <h3>{item.title}</h3>
+                    <dl>
+                      <div><dt>ייעוד</dt><dd>{item.body[0]}</dd></div>
+                      <div><dt>מה לבדוק בפתח</dt><dd>{item.body[1]}</dd></div>
+                      <div><dt>פרזול</dt><dd>{item.hardware}</dd></div>
+                    </dl>
+                    <a className="text-link" href={item.source}>{`תמונות ומפרט ${item.series} בקליל`} <ArrowLeft aria-hidden="true" /></a>
+                  </section>
+                ))}
+              </div>
+              <aside className="series-group-media" aria-label="סוג הפתיחה בתמונה ובתרשים">
+                <figure>
+                  <img src={asset(group.image)} alt={group.alt} width="600" height="420" loading="lazy" />
+                  <figcaption>{group.caption} מתוך עבודה שלנו. התמונה אינה מזהה סדרה.</figcaption>
+                </figure>
+                <details className="series-drawing">
+                  <summary>תרשים פתיחה וגוון מסגרת</summary>
+                  <SeriesDrawing group={group} />
+                  <div className="series-finish-picker" role="group" aria-label="גוון מסגרת בתרשים">
+                    {Object.entries(seriesFinishNames).map(([key, label]) => <button key={key} type="button" data-tone={key} aria-pressed={finish === key} onClick={() => setFinish(key)}><span aria-hidden="true" />{label}</button>)}
+                  </div>
+                  <p>הגוונים בתרשים מקורבים. לבחירה בפועל, ראו <a href="https://www.klil.co.il/גוונים/">מניפת הגוונים של קליל</a> ובדקו דוגמה צבועה.</p>
+                </details>
+              </aside>
+            </div>
+          </section>
+        ))}
+        <section className="series-note">
+          <h2>לפני שסוגרים סדרה</h2>
+          <p>מבקשים מידת פתח גמורה, חלוקת כנפיים, רוחב מעבר והרכב זכוכית. מוסיפים לשרטוט רשת, תריס או קבועים לפי הצורך. מידות מרביות ועובי זיגוג נבדקים במפרט היצרן לפי התצורה, לא לפי מספר הסדרה בלבד.</p>
+        </section>
+      </article>
+      <ArticleLinks items={related} products={products} />
+      <ArticleCta />
+    </>
+  )
+}
+
+function SeriesDrawing({ group }) {
+  const id = useId()
+  const glass = `url(#${id}-glass)`
+  return (
+    <figure className="series-diagram">
+      <svg viewBox="0 0 360 204" role="img" aria-label={group.figureNote}>
+        <defs>
+          <linearGradient id={`${id}-glass`} x2=".8" y2="1" gradientUnits="objectBoundingBox">
+            <stop stopColor="#f4f8f8" /><stop offset=".52" stopColor="#e4edee" /><stop offset="1" stopColor="#d8e4e7" />
+          </linearGradient>
+        </defs>
+        {group.id === 'hinge' ? (
+          <>
+            <path className="diagram-wall" d="M18 125h65v30H18zm185 0h139v30H203z" />
+            <path className="diagram-frame" d="M83 140h14M203 140h14M97 139V38" />
+            <path className="diagram-guide" d="M97 140h106a106 106 0 0 0-106-106" />
+            <path className="diagram-mark" d="m103 41-6-8-7 8" />
+            <circle className="diagram-point" cx="97" cy="140" r="5" />
+            <path className="diagram-hardware" d="M101 49h12v8" />
+            <text x="130" y="67">כנף פתוחה</text><text x="161" y="171" textAnchor="middle">מישור הקיר</text>
+          </>
+        ) : group.id === 'window' ? (
+          <>
+            <rect className="diagram-frame" x="35" y="28" width="290" height="114" />
+            <rect className="diagram-frame" x="41" y="34" width="143" height="102" fill={glass} />
+            <rect className="diagram-frame" x="176" y="34" width="143" height="102" fill={glass} />
+            <path className="diagram-hardware" d="M159 73v22m43-22v22" />
+            <path className="diagram-mark" d="M66 77h65m-9-7 9 7-9 7m172 5h-60m9-7-9 7 9 7" />
+            <path className="diagram-guide" d="M40 160h280m-280 13h280" />
+            <path className="diagram-frame" d="M44 160h132m5 13h135" />
+            <text x="180" y="194" textAnchor="middle">שני נתיבים במבט מלמעלה</text>
+          </>
+        ) : (
+          <>
+            <rect className="diagram-frame" x="48" y="22" width="264" height="135" />
+            <rect className="diagram-frame" x="54" y="28" width="129" height="123" fill={glass} />
+            <rect className="diagram-frame" x="60" y="32" width="123" height="115" fill="none" />
+            <rect x="184" y="30" width="121" height="119" fill="#eef1eb" />
+            <path className="diagram-hardware" d="M170 78v25" />
+            <path className="diagram-mark" d="M189 176h115m-107-6-8 6 8 6m99-12 8 6-8 6" />
+            <text x="246" y="198" textAnchor="middle">מעבר פנוי</text>
+          </>
+        )}
+      </svg>
+      <figcaption>{group.figureNote} תרשים עקרוני, לא שרטוט ייצור.</figcaption>
+    </figure>
   )
 }
 
