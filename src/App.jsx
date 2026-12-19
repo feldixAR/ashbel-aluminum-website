@@ -364,7 +364,7 @@ function Brand({ onClick, light = false }) {
 }
 
 const editorialNav = [
-  { label: 'מהשטח', route: routes.projects },
+  { label: 'עבודות לדוגמה', route: routes.projects },
   { label: 'מוצרים', route: routes.systems },
   { label: 'מרכז ידע', route: routes.knowledge },
   { label: 'אודותינו', route: routes.about },
@@ -413,7 +413,7 @@ const projectCases = [
   { ...courtyardHomeProject, id: 'belgian-home', route: `${routes.projects}/בית-פרטי-עם-פרופיל-בלגי` },
   { ...herzliyaRenovationProject, id: 'herzliya', route: `${routes.projects}/בית-בשיפוץ-בהרצליה` },
 ]
-const featuredCases = [projectCases[1], projectCases[2], projectCases[0]]
+const featuredCases = [projectCases[1], projectCases[0], projectCases[2]]
 const caseHref = (project) => href(project.route)
 
 const productThumbnails = {
@@ -481,7 +481,7 @@ function HomePage() {
       </section>
       <section className="ed-chapter" id="works">
         <div className="ed-rail">
-          <h2>מהשטח</h2>
+          <h2>עבודות לדוגמה</h2>
           <ol>{featuredCases.map((item, index) => (
             <li key={item.id}><button type="button" aria-pressed={selected === index} aria-controls="ed-feature" onClick={() => setSelected(index)}>
               <strong>{item.title}</strong>
@@ -725,11 +725,11 @@ function ProjectsPage() {
   return (
     <>
       <section className="editorial-intro">
-        <h1>מהשטח</h1>
+        <h1>עבודות לדוגמה</h1>
         <p>כמה בתים שעבדנו בהם, מההתקנה ועד לפרטים הקטנים בגמר.</p>
       </section>
       <div className="section portfolio-cases">
-        {projectCases.map((project) => <ProjectCase project={project} key={project.id} />)}
+        {featuredCases.map((project) => <ProjectCase project={project} key={project.id} />)}
       </div>
       <section className="section section-light">
         <SectionTitle title="חלונות ופתחים" align="start" />

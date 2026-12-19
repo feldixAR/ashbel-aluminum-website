@@ -21,7 +21,7 @@ export const homeContent = {
   "heroSecondaryCtaLabel": "צפייה בפרויקטים",
   "heroSecondaryCtaTarget": "/פרויקטים",
   "processPreviewLinkLabel": "לפירוט התהליך",
-  "projectsPreviewTitle": "מהשטח",
+  "projectsPreviewTitle": "עבודות לדוגמה",
   "projectsPreviewText": "ויטרינות, דלתות ומחיצות כפי שהן נראות בשטח.",
   "projectsPreviewLinkLabel": "תמונות מהשטח",
   "fieldNotesPreviewTitle": "מרכז ידע",
@@ -87,11 +87,11 @@ export const pages = {
   },
   "/פרויקטים": {
     "route": "/פרויקטים",
-    "title": "מהשטח",
-    "seoTitle": "עבודות אלומיניום מהשטח | אשבל",
+    "title": "עבודות לדוגמה",
+    "seoTitle": "עבודות אלומיניום לדוגמה | אשבל",
     "description": "תמונות מהשטח של חלונות, ויטרינות, תריסים ופתחים בסגנון בלגי. תמונות משלושה פרויקטים בבתים פרטיים.",
     "hero": {
-      "title": "מהשטח",
+      "title": "עבודות לדוגמה",
       "subtitle": "תמונות מבתים פרטיים ודוגמאות לחלונות, ויטרינות, דלתות ותריסים.",
       "image": "media/projects/modern-facade-black-aluminum.webp",
       "alt": "חזית בית עם עבודות אלומיניום שחורות"
