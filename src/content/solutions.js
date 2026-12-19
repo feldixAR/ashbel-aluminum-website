@@ -413,79 +413,31 @@ export const processIntro = {
 
 export const processSteps = [
   {
-    "title": "שליחת תוכנית אלומיניום או מפרט",
-    "text": "אפשר לשלוח גם תוכנית אדריכלית או כתב כמויות.",
-    "image": "media/projects/hero-wide-openings.webp",
-    "alt": "מפתח ויטרינה רחב לבדיקת תוכנית אלומיניום",
-    "order": 1,
-    "images": [
-      {
-        "image": "media/projects/hero-wide-openings.webp",
-        "alt": "מפתח ויטרינה רחב לבדיקת תוכנית אלומיניום",
-        "order": 1,
-        "primary": true
-      }
-    ]
+    title: 'שולחים תוכנית או מדברים',
+    text: 'יש תוכנית אלומיניום או כתב כמויות? שולחים לנו בוואטסאפ. אם עוד אין תוכנית, אפשר להתחיל בשיחת ייעוץ.',
+    image: 'media/projects/hero-wide-openings.webp',
+    alt: 'מפתח ויטרינה רחב',
+    order: 1,
   },
   {
-    "title": "בדיקת פתחים ומפרט",
-    "text": "בודקים מידות, כיווני פתיחה, זכוכית, תריסים, הכנות ותיאום מול התוכנית.",
-    "image": "media/projects/large-sliding-vitrine.webp",
-    "alt": "ויטרינה לבנה רחבה בחלל מגורים",
-    "order": 2,
-    "images": [
-      {
-        "image": "media/projects/large-sliding-vitrine.webp",
-        "alt": "ויטרינה לבנה רחבה בחלל מגורים",
-        "order": 1,
-        "primary": true
-      }
-    ]
+    title: 'בודקים את המפרט ומכינים הצעה',
+    text: 'עוברים על הפתחים ובודקים שהמערכות מתאימות למידות ולשימוש. אם יש פער, מסבירים מה צריך לשנות ומציגים חלופה. בהצעה מפרטים מה כלול לפי פתחים.',
+    image: 'media/projects/large-sliding-vitrine.webp',
+    alt: 'ויטרינת הזזה לבנה',
+    order: 2,
   },
   {
-    "title": "מדידה ותיאום באתר",
-    "text": "כאשר צריך, מתאמים מדידה בשטח ומוודאים שהפתחים וההכנות מתאימים לביצוע.",
-    "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02.jpg",
-    "alt": "ויטרינת אלומיניום כהה בחלל בית פרטי בשיפוץ, תמונה 1",
-    "order": 3,
-    "images": [
-      {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02.jpg",
-        "alt": "ויטרינת אלומיניום כהה בחלל בית פרטי בשיפוץ, תמונה 1",
-        "order": 1,
-        "primary": true
-      }
-    ]
+    title: 'מודדים, מאשרים ומייצרים',
+    text: 'בודקים מידות והכנות בשטח, סוגרים את סוג הפתיחה, הזכוכית והגמר, ורק אחרי אישור המפרט עוברים לייצור.',
+    image: 'media/projects/home-step-03-shell.webp',
+    alt: 'פתחים באתר בבנייה',
+    order: 3,
   },
   {
-    "title": "ייצור וגימור",
-    "text": "חותכים, מעבדים, צובעים ומכינים את המערכות לפי המידות והמפרט שאושרו.",
-    "image": "media/projects/ribbed-glass-door.webp",
-    "alt": "דלת אלומיניום שחורה עם זכוכית מחוספסת",
-    "order": 4,
-    "images": [
-      {
-        "image": "media/projects/ribbed-glass-door.webp",
-        "alt": "דלת אלומיניום שחורה עם זכוכית מחוספסת",
-        "order": 1,
-        "primary": true
-      }
-    ]
+    title: 'מתקינים ומוסרים',
+    text: 'בהתקנה בודקים שהמערכת נפתחת ונסגרת כמו שצריך ועוברים על הגימור. אם סוכמה אספקה בלבד, מוסרים את המערכות לפי המפרט שאושר.',
+    image: 'media/site/herzliya-installation.webp',
+    alt: 'התקנת ויטרינות בהרצליה',
+    order: 4,
   },
-  {
-    "title": "התקנה ובדיקת גמר",
-    "text": "מתקינים באתר או מספקים לפי מידה, ובודקים פתיחה, סגירה, איטום וגמרים.",
-    "image": "media/projects/herzliya-pituach/herzliya-pituach-installation-room-09.jpg",
-    "alt": "חלל בית פרטי בשיפוץ עם ויטרינות אלומיניום ועבודת התקנה, תמונה 2",
-    "order": 5,
-    "images": [
-      {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-installation-room-09.jpg",
-        "alt": "חלל בית פרטי בשיפוץ עם ויטרינות אלומיניום ועבודת התקנה, תמונה 2",
-        "order": 1,
-        "primary": true
-      }
-    ]
-  }
 ]
-

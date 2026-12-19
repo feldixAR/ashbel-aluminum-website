@@ -42,7 +42,7 @@ import {
 import './App.css'
 import './Editorial.css'
 
-const { processIntro, processSteps, solutions } = catalog
+const { processSteps, solutions } = catalog
 
 const topicIcons = {
   windows: PanelTop,
@@ -510,34 +510,21 @@ function SectionTitle({ title, text, align = 'center' }) {
   )
 }
 
-const homeProcessImages = {
-  3: { image: 'media/projects/home-step-03-shell.webp', alt: 'חלל בבנייה עם תקרת בטון חשופה ופתחי אלומיניום' },
-  4: { image: 'media/projects/home-step-04-tilt-window.webp', alt: 'חלון קיפ פתוח עם מסגרת אלומיניום שחורה וזכוכית חלבית' },
-}
-
-
-function ProcessSection({ preview = false }) {
+function ProcessSection() {
   return (
-    <section className="section process-layout">
-      {preview ? <SectionTitle title={processIntro.title} text={processIntro.subtitle} /> : null}
-      <ol className="process-steps">
-        {sortByOrder(processSteps).map((step, index) => {
-          const photo = homeProcessImages[step.order]
-          return (
-            <li key={step.title}>
-              <span className="process-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <div>
-                <h2>{step.title}</h2>
-                <p>{step.text}</p>
-              </div>
-              {photo
-                ? <img src={asset(photo.image)} alt={photo.alt} loading="lazy" />
-                : <TopicIcon kind={['plans', 'checklist', 'measure', 'finish', 'handover'][index]} className="topic-icon process-icon" />}
-            </li>
-          )
-        })}
+    <section className="section process-layout process-flow" aria-label="שלבי העבודה">
+      <ol className="process-flow-steps">
+        {sortByOrder(processSteps).map((step) => (
+          <li key={step.title}>
+            <span aria-hidden="true">{String(step.order).padStart(2, '0')}</span>
+            <div><h2>{step.title}</h2><p>{step.text}</p></div>
+          </li>
+        ))}
       </ol>
-      {preview ? <a className="text-link" href={href(routes.process)}>{homeContent.processPreviewLinkLabel}<ArrowLeft aria-hidden="true" /></a> : null}
+      <figure className="process-flow-photo">
+        <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 40vw" />
+        <figcaption>התקנת ויטרינות בבית בשיפוץ בהרצליה. <a href={caseHref(projectCases[2])}>לתמונות מהעבודה</a></figcaption>
+      </figure>
     </section>
   )
 }
@@ -905,7 +892,7 @@ function ProcessPage() {
     <>
       <section className="editorial-intro">
         <h1>תהליך העבודה</h1>
-        <p>מה שולחים בהתחלה, מה בודקים בשטח ומה צריך לסגור לפני הייצור וההתקנה.</p>
+        <p>מה שולחים כדי להתחיל, מה בודקים לפני שמכינים הצעה, ומה מאשרים לפני שמייצרים.</p>
       </section>
       <ProcessSection />
       <ArticleLinks items={articles.slice(0, 2)} title="לפני ששולחים תוכניות" />
@@ -1080,16 +1067,33 @@ function CtaActions({ showWhatsApp = true }) {
 }
 
 function Footer({ contactInPage }) {
-  return <footer className="ed-foot">
-    <div><Brand /><p>{siteInfo.location}</p><div className="ed-policy"><a href={href(routes.accessibility)}>הצהרת נגישות</a></div></div>
-    <nav aria-label="קישורי תחתית">{footerNavItems.filter((item) => item.route !== routes.home).map((item) => (
-      <a key={item.route} href={href(item.route)}>{item.label}</a>
-    ))}</nav>
-    <div className="ed-foot-contact">
-      {contactInPage ? null : <p>{sharedCta.text}</p>}
-      <CtaActions showWhatsApp={!contactInPage} />
-    </div>
-  </footer>
+  return (
+    <footer className="ed-foot ed-foot-slated">
+      <div className={`ed-foot-inner${contactInPage ? ' ed-foot-inner-compact' : ''}`}>
+        <div className="ed-foot-brand">
+          <Brand light />
+          <p>{siteInfo.location}</p>
+        </div>
+        <div className="ed-foot-navigation">
+          <h2>ניווט באתר</h2>
+          <nav aria-label="קישורי תחתית">{footerNavItems.filter((item) => item.route !== routes.home).map((item) => (
+            <a key={item.route} href={href(item.route)}>{item.label}</a>
+          ))}</nav>
+        </div>
+        {contactInPage ? null : (
+          <div className="ed-foot-contact">
+            <h2>הצעת מחיר או שיחת ייעוץ</h2>
+            <p>{sharedCta.text}</p>
+            <CtaActions />
+          </div>
+        )}
+      </div>
+      <div className="ed-foot-bottom">
+        <a href={href(routes.accessibility)}>הצהרת נגישות</a>
+        <small>{siteInfo.copyright}</small>
+      </div>
+    </footer>
+  )
 }
 
 function sortByOrder(items = []) {
