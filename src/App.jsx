@@ -454,7 +454,7 @@ function HomePage() {
         </div>
       </section>
       <section className="ed-items ed-wrap" id="products">
-        <h2>מה אנחנו מתקינים</h2>
+        <h2>ממוצרי אשבל</h2>
         <ul className="ed-list">
           {getProductFinder().map((group) => {
             const entry = group.links[0]
