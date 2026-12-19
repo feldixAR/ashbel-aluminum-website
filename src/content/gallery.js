@@ -37,12 +37,12 @@ export const courtyardHomeProject = {
     ["08", 1448, 1086, "חלון פינתי בפינת האוכל", "חלון פינתי הנראה מפינת האוכל"],
     ["10", 1448, 1086, "שני חלונות במטבח", "שני חלונות מעל משטח העבודה במטבח"],
     ["04", 1086, 1448, "פתח רחב עם הצללת שלבים", "פתח מזוגג רחב עם שלבי הצללה"],
-    ["01", 1448, 1086, "פתחים בחדר השינה הראשי", "דלת ושני חלונות בחדר שינה"],
+    ["main-bedroom-2", 1440, 990, "פתחים בחדר השינה הראשי", "דלת ושני חלונות בחדר שינה"],
     ["05", 1448, 1086, "שני חלונות בחדר עם שתי מיטות", "שני חלונות בחדר שינה עם שתי מיטות"],
     ["06", 1448, 1086, "חלון בחדר שינה", "חלון יחיד בחדר שינה"],
     ["07", 1086, 1448, "חלון עם זכוכית חלבית בחדר הרחצה", "חלון עם זכוכית חלבית בחדר רחצה, משתקף גם במראה"],
     ["03", 1086, 1448, "חלון גבוה לצד המדרגות", "חלון גבוה וצר לצד גרם המדרגות"],
-    ["02", 1086, 1448, "תקריב של החלון הגבוה", "חלון גבוה וצר בתקריב"],
+    ["stair-window-2", 1047, 1397, "תקריב של החלון הגבוה", "חלון גבוה וצר בתקריב"],
   ]),
 }
 
@@ -64,10 +64,37 @@ export const herzliyaRenovationProject = {
 }
 
 export const galleryItems = [
+  {"image": "media/projects/standalone/roller-shutter-recessed-stone.webp", "alt": "תריס גלילה כהה במפתח גבוה בחזית אבן עם חיפוי עליון בגוון עץ", "title": "תריס גלילה בתוך מפתח בחזית אבן", "category": "תריסים והצללה", "order": 71, "width": 1053, "height": 1404, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/black-glazed-door-sidelight.webp", "alt": "דלת אלומיניום כהה עם זכוכית ולצידה מקטע זכוכית צר", "title": "דלת מזוגגת עם זיגוג צר לצידה", "category": "דלתות וזכוכית", "order": 72, "width": 878, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/light-window-divisions.webp", "alt": "חלון בהיר עם חלוקה אנכית ופס זכוכית בחלק התחתון", "title": "חלון בהיר עם חלוקת פרופילים", "category": "חלונות", "order": 76, "width": 1149, "height": 1086, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/white-door-garden-glazing.webp", "alt": "שתי כנפיים מזוגגות במסגרות לבנות מול החצר", "title": "דלתות אלומיניום לבנות לחצר", "category": "דלתות וזכוכית", "order": 77, "width": 1075, "height": 1332, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/wide-white-window-garden.webp", "alt": "חלון לבן אופקי בחדר עם מבט לעצים בגינה", "title": "חלון לבן רחב מול הגינה", "category": "חלונות", "order": 79, "width": 1440, "height": 810, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/window-lower-fixed-panel.webp", "alt": "חלון עם חלק מזוגג תחתון קבוע ומבט לגינה בחלק העליון", "title": "חלון עם קבוע תחתון", "category": "חלונות", "order": 80, "width": 1302, "height": 976, "featured": false, "showOnHome": false},
+
+  {"image": "media/projects/standalone/paired-roller-shutters.webp", "alt": "שני תריסי גלילה כהים בחלונות אופקיים בחזית בהירה", "title": "שני תריסי גלילה בחזית", "category": "תריסים והצללה", "order": 55, "width": 1440, "height": 1080, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/wide-window-grid.webp", "alt": "חלון עם מסגרות כהות וחלוקה פנימית מול נוף פתוח", "title": "חלון רחב בחלוקת פרופילים", "category": "חלונות", "order": 56, "width": 811, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/balcony-door-with-side-window.webp", "alt": "דלת מזוגגת כהה ולצדה חלון בחלוקת פרופילים", "title": "דלת יציאה לצד חלון", "category": "דלתות וזכוכית", "order": 57, "width": 671, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/roller-shutter-stone-facade.webp", "alt": "תריס גלילה כהה בחזית אבן ליד חיפוי בגוון עץ", "title": "תריס גלילה בחזית אבן", "category": "תריסים והצללה", "order": 58, "width": 1049, "height": 1399, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/white-glazed-doors.webp", "alt": "דלתות אלומיניום לבנות עם זכוכית וחלוקה פנימית", "title": "דלתות מזוגגות במסגרות לבנות", "category": "דלתות וזכוכית", "order": 59, "width": 827, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/grid-glazing-corner.webp", "alt": "שני פתחים מזוגגים עם חלוקת ריבועים במסגרות כהות בפינת חדר", "title": "זיגוג בחלוקת ריבועים בפינת החדר", "category": "דלתות וזכוכית", "order": 60, "width": 829, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/black-frame-living-room.webp", "alt": "חלונות עם מסגרות וצלונים כהים ליד ויטרינה בחלל מגורים", "title": "חלונות וויטרינה עם תריסים", "category": "ויטרינות והזזה", "order": 43, "featured": false, "showOnHome": false},
+
+  {"image": "media/projects/standalone/tall-window-balcony.webp", "alt": "חלון גבוה במסגרות כהות לצד דלת למרפסת במהלך הבנייה", "title": "חלון גבוה לצד דלת מרפסת", "category": "חלונות", "order": 22, "width": 811, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/white-sliding-balcony.webp", "alt": "ויטרינה עם שתי כנפיים במסגרות לבנות והמשקוף מעל היציאה למרפסת", "title": "ויטרינת הזזה לבנה למרפסת", "category": "ויטרינות והזזה", "order": 23, "width": 1080, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/narrow-frosted-facade.webp", "alt": "פתח צר עם זכוכית חלבית ומסגרת כהה בחזית אבן בהירה", "title": "פתח מזוגג צר בחזית אבן", "category": "חלונות", "order": 24, "width": 1080, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/square-pattern-glazing.webp", "alt": "פתח גבוה עם מסגרת שחורה המחלקת את הזכוכית לריבועים בקיר לבנים", "title": "פתח מזוגג בחלוקת ריבועים", "category": "דלתות וזכוכית", "order": 25, "width": 1080, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/white-textured-glass-door.webp", "alt": "דלת אלומיניום לבנה עם חלקי זכוכית חלבית", "title": "דלת לבנה עם זכוכית חלבית", "category": "דלתות וזכוכית", "order": 26, "width": 810, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/roller-shutters-stone-wall.webp", "alt": "תריסי גלילה כהים בפתחים ברוחבים שונים בחזית אבן בהירה", "title": "תריסי גלילה בחזית אבן", "category": "תריסים והצללה", "order": 27, "width": 1440, "height": 1080, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/roller-shutters-white-wall.webp", "alt": "תריסי גלילה כהים בחלון ובפתח גבוה בחזית בהירה", "title": "תריסים בחלון ובפתח גבוה", "category": "תריסים והצללה", "order": 28, "width": 1440, "height": 1080, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/corner-wide-glazing.webp", "alt": "שני פתחים מזוגגים רחבים במסגרות כהות משני צדדי פינת החדר", "title": "ויטרינות גדולות בפינת החדר", "category": "ויטרינות והזזה", "order": 34, "width": 1440, "height": 810, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/vitrine-top-shading.webp", "alt": "ויטרינה בגוון כהה עם שלבי הצללה במקטע העליון", "title": "ויטרינה עם הצללה בחלק העליון", "category": "ויטרינות והזזה", "order": 37, "width": 1440, "height": 1080, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/geometric-glass-door.webp", "alt": "דלת כניסה כהה עם זכוכית וחלוקה אלכסונית", "title": "דלת כניסה עם חלוקה גאומטרית", "category": "דלתות וזכוכית", "order": 38, "width": 810, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/wide-window-covered-balcony.webp", "alt": "חלון אופקי רחב במסגרות כהות לאורך מרפסת מקורה", "title": "חלון רחב מול מרפסת מקורה", "category": "חלונות", "order": 40, "width": 810, "height": 1440, "featured": false, "showOnHome": false},
+
   {
     image: 'media/projects/home-step-04-tilt-window.webp',
     alt: 'חלון קיפ פתוח עם מסגרת כהה וזכוכית חלבית',
-    title: 'חלון קיפ',
+    title: 'חלון קיפ והפרזול',
     category: 'חלונות',
     order: 0,
     featured: false,

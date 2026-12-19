@@ -664,7 +664,7 @@ function ProductPage({ solution }) {
 
 
 function ProjectsPage() {
-  const [category, setCategory] = useState('כל התמונות')
+  const [category, setCategory] = useState('מבחר')
   useEffect(() => {
     function redirectLegacyProject() {
       const match = projectCases.find((project) => window.location.hash === `#${project.id}`)
@@ -679,8 +679,29 @@ function ProjectsPage() {
   const taggedItems = sortByOrder(galleryItems)
     .filter((item) => types.includes(item.category) && !projectImages.has(item.image))
     .sort((a, b) => types.indexOf(a.category) - types.indexOf(b.category))
-  const categories = ['כל התמונות', ...types.filter((type) => taggedItems.some((item) => item.category === type))]
-  const items = category === 'כל התמונות' ? taggedItems : taggedItems.filter((item) => item.category === category)
+  const categories = ['מבחר', 'כל התמונות', ...types.filter((type) => taggedItems.some((item) => item.category === type))]
+  const picker = useRef(null)
+  const overview = category === 'מבחר'
+  const shownTypes = overview || category === 'כל התמונות' ? categories.slice(2) : [category]
+  const chosenFirst = {
+    'חלונות': ['window-lower-fixed-panel.webp', 'home-step-04-tilt-window.webp'],
+    'ויטרינות והזזה': ['corner-wide-glazing.webp', 'white-sliding-balcony.webp'],
+    'דלתות וזכוכית': ['geometric-glass-door.webp', 'ribbed-glass-door.webp'],
+    'תריסים והצללה': ['herzliya-pituach-louver-detail-07.jpg', 'roller-shutter-stone-facade.webp'],
+  }
+  function itemsFor(type) {
+    const items = taggedItems.filter((item) => item.category === type)
+    if (!overview) return items
+    const lead = (chosenFirst[type] || []).map((name) => items.find((item) => item.image.endsWith('/' + name))).filter(Boolean)
+    return [...lead, ...items.filter((item) => !lead.includes(item))].slice(0, 2)
+  }
+  const visibleCount = shownTypes.reduce((total, type) => total + itemsFor(type).length, 0)
+  function showType(type) {
+    setCategory(type)
+    picker.current?.querySelectorAll('button').forEach((button) => {
+      if (button.dataset.category === type) button.focus()
+    })
+  }
 
   return (
     <>
@@ -693,11 +714,12 @@ function ProjectsPage() {
       </div>
       <section className="section section-light">
         <SectionTitle title="חלונות ופתחים" align="start" />
-        <div className="project-filters" aria-label="סינון תמונות לפי סוג עבודה">
+        <div className="project-filters" ref={picker} aria-label="סינון תמונות לפי סוג עבודה">
           {categories.map((item) => (
             <button
               type="button"
               key={item}
+              data-category={item}
               aria-pressed={category === item}
               onClick={() => setCategory(item)}
             >
@@ -705,7 +727,16 @@ function ProjectsPage() {
             </button>
           ))}
         </div>
-        <ProjectGrid items={items} showCaptions={false} nameImages />
+        <p className="ed-gallery-count" role="status">{visibleCount} תמונות</p>
+        {shownTypes.map((type) => (
+          <section className="ed-standalone-group" key={type} aria-label={type}>
+            {shownTypes.length > 1 ? <h3>{type}</h3> : null}
+            <ProjectGrid items={itemsFor(type)} showCaptions={false} nameImages />
+            {overview && taggedItems.filter((item) => item.category === type).length > 2 ? (
+              <button type="button" className="ed-gallery-expand" onClick={() => showType(type)}>עוד תמונות: {type}</button>
+            ) : null}
+          </section>
+        ))}
       </section>
       <ContactCta />
     </>
@@ -912,7 +943,7 @@ function ArticlePage({ article }) {
       </section>
       <article className="section section-light article-body">
         {article.sections.map((section, index) => (
-          <section key={section.title || index}>
+          section.series ? <SeriesPanel key={section.series} section={section} /> : <section key={section.title || index}>
             {section.title ? <h2>{section.title}</h2> : null}
             {section.image ? <ArticleMedia section={section} /> : null}
             {section.body.map((paragraph) => (
@@ -932,6 +963,29 @@ function ArticlePage({ article }) {
       <ArticleLinks items={related} products={products} />
       <ArticleCta />
     </>
+  )
+}
+
+function SeriesPanel({ section }) {
+  const hinged = section.opening === 'hinged'
+  const caption = hinged ? 'תרשים עקרוני: פתיחה על ציר' : 'תרשים עקרוני: פתיחת הזזה'
+  return (
+    <section className="ed-series-panel" id={`klil-${section.series}`}>
+      <figure className="ed-series-figure">
+        <svg viewBox="0 0 258 176" role="img" aria-label={caption} fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="45" y="25" width="167" height="125" rx="1" />
+          {hinged
+            ? <><path d="M53 35h149v107H53zM56 37l137 51L56 141" /><path d="M182 82v12M58 46V58M58 121v12" /></>
+            : <><rect x="54" y="35" width="96" height="105" /><rect x="104" y="35" width="99" height="105" /><path d="M68 161h108m-10-6 10 6-10 6M104 79v17m45-17v17" /></>}
+        </svg>
+        <figcaption>{caption}</figcaption>
+      </figure>
+      <div className="ed-series-copy">
+        <h2>{section.title}</h2>
+        {section.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <a className="text-link" href={section.source}>מפרט הסדרה בקליל</a>
+      </div>
+    </section>
   )
 }
 

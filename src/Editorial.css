@@ -218,3 +218,32 @@
 .ed-case-link > div { padding-inline-end:1.5rem; }
 .ed-case-link:hover h2,.ed-case-link:focus-visible h2 { text-decoration:underline; text-underline-offset:.2em; }
 .ed-project-detail .text-link { margin-block-end:.7rem; text-decoration:underline; text-underline-offset:.2em; }
+
+/* Keep complete projects and single-detail examples visually distinct. */
+.ed-gallery-count { color: var(--copy); margin: .3rem auto 1rem; max-width: 1170px; font-size: .9rem; }
+.ed-standalone-group { max-width: 1170px; margin: 0 auto clamp(1.4rem,4vw,2.9rem); }
+.ed-standalone-group > h3 { color: var(--ink); font-size: clamp(1.25rem,2.3vw,1.7rem); font-weight: 600; margin: 0 0 .65rem; }
+.ed-standalone-group .project-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); align-items: start; width: 100%; column-gap: .75rem; row-gap: .75rem; }
+.ed-standalone-group .project-grid figure { margin: 0; background: var(--surface-muted); }
+.ed-standalone-group .project-grid .ed-photo-tile > img { width:100%; height:auto; min-height:0; max-height:none; aspect-ratio: 4/3; object-fit: contain; background: var(--surface-muted); }
+@media(max-width:760px) {
+  .ed-standalone-group .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap:.5rem; }
+  .ed-standalone-group .project-grid .ed-photo-tile > img { aspect-ratio: 5/4; }
+}
+
+.ed-gallery-expand { background: none; color: var(--ink); min-height:44px; padding:.45rem 0; border:0; text-decoration:underline; text-underline-offset:.22em; }
+.ed-series-panel { display:grid; grid-template-columns: 1fr .83fr; gap:clamp(1rem,4vw,3.4rem); align-items:center; scroll-margin-top:2rem; }
+.ed-series-panel .ed-series-copy { grid-column:1; grid-row:1; }
+.ed-series-panel .ed-series-figure { grid-column:2; grid-row:1; }
+.ed-series-panel:nth-child(even) { grid-template-columns:.83fr 1fr; }
+.ed-series-panel:nth-child(even) .ed-series-copy { grid-column:2; }
+.ed-series-panel:nth-child(even) .ed-series-figure { grid-column:1; }
+.article-body .ed-series-panel + .ed-series-panel { border:0; }
+.ed-series-figure { margin:0; padding:1rem; background:var(--surface-muted); color:var(--ink); }
+.ed-series-figure svg { display:block; width:100%; max-height:210px; }
+.ed-series-figure figcaption { color:var(--copy); font-size:.875rem; text-align:center; }
+.ed-series-copy .text-link { text-decoration:underline; text-underline-offset:.2em; }
+@media(max-width:760px) {
+ .ed-series-panel,.ed-series-panel:nth-child(even) { display:flex; flex-direction:column-reverse; align-items:stretch; gap:.8rem; }
+ .ed-series-figure svg { max-height:170px; }
+}
