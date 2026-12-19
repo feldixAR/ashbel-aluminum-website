@@ -65,7 +65,7 @@ export const herzliyaRenovationProject = {
 
 export const galleryItems = [
   {"image": "media/projects/standalone/roller-shutter-recessed-stone.webp", "alt": "תריס גלילה כהה במפתח גבוה בחזית אבן עם חיפוי עליון בגוון עץ", "title": "תריס גלילה בתוך מפתח בחזית אבן", "category": "תריסים והצללה", "order": 71, "width": 1053, "height": 1404, "featured": false, "showOnHome": false},
-  {"image": "media/projects/standalone/black-glazed-door-sidelight.webp", "alt": "דלת אלומיניום כהה עם זכוכית ולצידה מקטע זכוכית צר", "title": "דלת מזוגגת עם זיגוג צר לצידה", "category": "דלתות וזכוכית", "order": 72, "width": 878, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/projects/standalone/black-glazed-door-sidelight.webp", "alt": "דלת אלומיניום כהה עם זכוכית ולצידה מקטע זכוכית צר", "title": "דלת עם פס זכוכית צר לצידה", "category": "דלתות וזכוכית", "order": 72, "width": 878, "height": 1440, "featured": false, "showOnHome": false},
   {"image": "media/projects/standalone/light-window-divisions.webp", "alt": "חלון בהיר עם חלוקה אנכית ופס זכוכית בחלק התחתון", "title": "חלון בהיר עם חלוקת פרופילים", "category": "חלונות", "order": 76, "width": 1149, "height": 1086, "featured": false, "showOnHome": false},
   {"image": "media/projects/standalone/white-door-garden-glazing.webp", "alt": "שתי כנפיים מזוגגות במסגרות לבנות מול החצר", "title": "דלתות אלומיניום לבנות לחצר", "category": "דלתות וזכוכית", "order": 77, "width": 1075, "height": 1332, "featured": false, "showOnHome": false},
   {"image": "media/projects/standalone/wide-white-window-garden.webp", "alt": "חלון לבן אופקי בחדר עם מבט לעצים בגינה", "title": "חלון לבן רחב מול הגינה", "category": "חלונות", "order": 79, "width": 1440, "height": 810, "featured": false, "showOnHome": false},
@@ -111,9 +111,9 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/large-sliding-vitrine.webp",
-    "alt": "ויטרינה לבנה רחבה בחלל מגורים",
-    "title": "ויטרינת הזזה לבנה",
-    "category": "ויטרינות והזזה",
+    "alt": "דלת ציר לבנה עם שתי כנפיים וזיגוג בצדדים",
+    "title": "דלת כפולה עם זיגוג בצדדים",
+    "category": "דלתות וזכוכית",
     "order": 2,
     "featured": true,
     "showOnHome": true
@@ -165,7 +165,7 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02.jpg",
-    "alt": "ויטרינת אלומיניום כהה בחלל בית פרטי בשיפוץ, תמונה 1",
+    "alt": "ויטרינת אלומיניום כהה בחלל בית פרטי בשיפוץ",
     "title": "ויטרינות בבית פרטי בשיפוץ",
     "category": "מודרני",
     "order": 8.2,
@@ -174,7 +174,7 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-vitrine-shutters-03.jpg",
-    "alt": "ויטרינת אלומיניום ותריסים חומים בחזית בית פרטי, תמונה 2",
+    "alt": "ויטרינת אלומיניום ותריסים חומים בחזית בית פרטי",
     "title": "ויטרינות ותריסים בפרויקט בביצוע",
     "category": "הצללה",
     "order": 8.3,
@@ -183,7 +183,7 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-exterior-renovation-01.jpg",
-    "alt": "חזית בית פרטי בשיפוץ עם ויטרינות ותריסי אלומיניום כהים, תמונה 3",
+    "alt": "חזית בית פרטי בשיפוץ עם ויטרינות ותריסי אלומיניום כהים",
     "title": "ויטרינות ותריסים בבית בשיפוץ",
     "category": "ביצוע / מפעל",
     "order": 9,
@@ -192,7 +192,7 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-shutter-front-04.jpg",
-    "alt": "תריס אלומיניום חום עם שלבים אופקיים בחזית בית, תמונה 4",
+    "alt": "תריס אלומיניום חום עם שלבים אופקיים בחזית בית",
     "title": "תריסי אלומיניום בחזית",
     "category": "הצללה",
     "order": 10,
@@ -201,7 +201,7 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-shutters-05.jpg",
-    "alt": "חדר בשיפוץ עם חלונות ותריסי אלומיניום כהים, תמונה 5",
+    "alt": "חדר בשיפוץ עם חלונות ותריסי אלומיניום כהים",
     "title": "חלונות ותריסים בחדר בשיפוץ",
     "category": "הצללה",
     "order": 11,
@@ -210,7 +210,7 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-horizontal-window-06.jpg",
-    "alt": "חלון אלומיניום אופקי כהה בחדר בבית פרטי בשיפוץ, תמונה 6",
+    "alt": "חלון אלומיניום אופקי כהה בחדר בבית פרטי בשיפוץ",
     "title": "חלון אופקי לפי מידה",
     "category": "מודרני",
     "order": 12,
@@ -219,7 +219,7 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg",
-    "alt": "תקריב של שלבי רפפה מאלומיניום בגוון כהה, תמונה 7",
+    "alt": "תקריב של שלבי רפפה מאלומיניום בגוון כהה",
     "title": "רפפה מאלומיניום במצב פתוח",
     "category": "תריסים והצללה",
     "order": 13,
@@ -228,7 +228,7 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-installation-room-09.jpg",
-    "alt": "חלל בית פרטי בשיפוץ עם ויטרינות אלומיניום ועבודת התקנה, תמונה 8",
+    "alt": "חלל בית פרטי בשיפוץ עם ויטרינות אלומיניום ועבודת התקנה",
     "title": "התקנת ויטרינות בשטח",
     "category": "ביצוע / מפעל",
     "order": 14,
@@ -237,7 +237,7 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-louver-closeup-10.jpg",
-    "alt": "חלון רפפה מאלומיניום כהה בתוך חדר בשיפוץ, תמונה 9",
+    "alt": "חלון רפפה מאלומיניום כהה בתוך חדר בשיפוץ",
     "title": "רפפה פנימית כהה",
     "category": "הצללה",
     "order": 15,

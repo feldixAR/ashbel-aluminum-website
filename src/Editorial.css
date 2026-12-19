@@ -451,3 +451,14 @@
   .series-group-media > figure img { max-height: 260px; }
   .series-index a { min-width: 0; }
 }
+
+
+/* Preserve the entire opening in a consistent project-cover frame. */
+.ed-case-link > img { height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--surface-muted); }
+.ed-shading-hero .ed-heroimage { object-position: center top; }
+#belgian-doors > img { object-fit: contain; aspect-ratio: auto; }
+.ed-photo-position { font-size: .92rem; white-space: nowrap; color: inherit; }
+.series-group-media > .series-drawing { margin-block-start: 0; }
+@media (max-width: 760px) {
+  .ed-case-link > img { aspect-ratio: auto; }
+}

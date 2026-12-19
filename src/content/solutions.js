@@ -60,19 +60,19 @@ export const solutions = [
     "gallery": [
       {
         "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02.jpg",
-        "alt": "ויטרינת אלומיניום כהה בחלל בית פרטי בשיפוץ, תמונה 1",
+        "alt": "ויטרינת אלומיניום כהה בחלל בית פרטי בשיפוץ",
         "title": "ויטרינה רחבה בבית בשיפוץ",
         "order": 1
       },
       {
         "image": "media/projects/herzliya-pituach/herzliya-pituach-vitrine-shutters-03.jpg",
-        "alt": "ויטרינת אלומיניום ותריסים חומים בחזית בית פרטי, תמונה 2",
+        "alt": "ויטרינת אלומיניום ותריסים חומים בחזית בית פרטי",
         "title": "ויטרינה עם תריס חיצוני",
         "order": 2
       },
       {
         "image": "media/projects/herzliya-pituach/herzliya-pituach-horizontal-window-06.jpg",
-        "alt": "חלון אלומיניום אופקי כהה בחדר בבית פרטי בשיפוץ, תמונה 3",
+        "alt": "חלון אלומיניום אופקי כהה בחדר בבית פרטי בשיפוץ",
         "title": "חלון אופקי לפי מידה",
         "order": 3
       }
@@ -205,25 +205,25 @@ export const solutions = [
     "gallery": [
       {
         "image": "media/projects/herzliya-pituach/herzliya-pituach-shutter-front-04.jpg",
-        "alt": "תריס אלומיניום חום עם שלבים אופקיים בחזית בית, תמונה 1",
+        "alt": "תריס אלומיניום חום עם שלבים אופקיים בחזית בית",
         "title": "תריס אלומיניום בחזית",
         "order": 1
       },
       {
         "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-shutters-05.jpg",
-        "alt": "חדר בשיפוץ עם חלונות ותריסי אלומיניום כהים, תמונה 2",
+        "alt": "חדר בשיפוץ עם חלונות ותריסי אלומיניום כהים",
         "title": "חלונות ותריסים בחדר בשיפוץ",
         "order": 2
       },
       {
         "image": "media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg",
-        "alt": "תקריב של שלבי רפפה מאלומיניום בגוון כהה, תמונה 3",
+        "alt": "תקריב של שלבי רפפה מאלומיניום בגוון כהה",
         "title": "פרט רפפה מאלומיניום",
         "order": 3
       },
       {
         "image": "media/projects/herzliya-pituach/herzliya-pituach-louver-closeup-10.jpg",
-        "alt": "חלון רפפה מאלומיניום כהה בתוך חדר בשיפוץ, תמונה 4",
+        "alt": "חלון רפפה מאלומיניום כהה בתוך חדר בשיפוץ",
         "title": "רפפה פנימית כהה",
         "order": 4
       }
@@ -422,7 +422,7 @@ export const processSteps = [
   {
     title: 'בודקים את המפרט ומכינים הצעה',
     text: 'עוברים על הפתחים ובודקים שהמערכות מתאימות למידות ולשימוש. אם יש פער, מסבירים מה צריך לשנות ומציגים חלופה. בהצעה מפרטים מה כלול לפי פתחים.',
-    image: 'media/projects/large-sliding-vitrine.webp',
+    image: 'media/projects/standalone/white-sliding-balcony.webp',
     alt: 'ויטרינת הזזה לבנה',
     order: 2,
   },

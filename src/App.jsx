@@ -419,7 +419,7 @@ const caseHref = (project) => href(project.route)
 
 const productThumbnails = {
   windows: 'media/projects/narrow-window-stone.webp',
-  vitrines: 'media/projects/large-sliding-vitrine.webp',
+  vitrines: 'media/projects/standalone/white-sliding-balcony.webp',
   doors: 'media/projects/ribbed-glass-door.webp',
   shading: 'media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg',
   outdoor: 'media/site/laundry-screen-thumbnail.webp',
@@ -436,6 +436,7 @@ function ProductThumbnail({ kind }) {
 function HomePage() {
   const [selected, setSelected] = useState(0)
   const project = featuredCases[selected]
+  const featureIndex = project.id === 'petah-tikva' ? 2 : 0
   const viewer = usePhotoViewer(project.photos)
   const [wide] = petahTikvaProject.photos
   const mobile = petahTikvaProject.photos[4]
@@ -474,7 +475,7 @@ function HomePage() {
           ))}</ol>
         </div>
         <div className="ed-feature" id="ed-feature" data-project={project.id}>
-          <PhotoTile item={project.photos[0]} sizes="(max-width: 760px) 100vw, 66vw" onClick={viewer.openFirst} />
+          <PhotoTile item={project.photos[featureIndex]} sizes="(max-width: 760px) 100vw, 66vw" onClick={(event) => viewer.openAt(featureIndex, event)} />
           <div className="ed-feature-caption">
             <span aria-live="polite">{project.title}</span>
             <a href={caseHref(project)}>לתמונות מהבית</a>
@@ -485,7 +486,7 @@ function HomePage() {
       <section className="ed-information ed-home-approach" id="about" aria-labelledby="home-approach-title">
         <div className="ed-info">
           <h2 id="home-approach-title">מה בודקים לפני שמייצרים</h2>
-          <p>תוכנית האלומיניום היא נקודת ההתחלה. בודקים שמידות הפתחים, כיווני הפתיחה והמקום למסילות ולתריסים מתאימים לשטח. אם צריך לשנות משהו, מסבירים למה ומה החלופה לפני שסוגרים את המפרט.</p>
+          <p>בתוכנית רואים מה אמור להיכנס בכל פתח. בשטח בודקים את המידות, את כיוון הפתיחה ואת המקום למסילה ולתריס. אם משהו לא נכנס, מסבירים מה אפשר לשנות לפני הייצור.</p>
           <a className="ed-line" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
         </div>
         <figure>
@@ -553,7 +554,7 @@ function SystemsPage() {
     <>
       <section className="editorial-intro">
         <h1>מוצרי אלומיניום</h1>
-        <p>חלונות, ויטרינות, דלתות ותריסים, לצד מסתורי כביסה ושירותי מפעל. בכל תחום אפשר לראות מה מתאים ומה כדאי לבדוק לפני שמזמינים.</p>
+        <p>בחרו מה אתם מחפשים: חלון, ויטרינה, דלת, תריס או מסתור כביסה. לכל מוצר יש הסבר על האפשרויות ומה כדאי לבדוק לפני שמזמינים.</p>
       </section>
       <section className="section product-finder" aria-label="מוצרים לפי שימוש">
         {groups.map((group) => (
@@ -580,13 +581,13 @@ function SystemsPage() {
 function ProductPage({ solution }) {
   const isVitrinePage = solution.id === 'modern'
   const cover = isVitrinePage ? courtyardHomeProject.photos[0] : null
+  const shutterPhoto = solution.id === 'shading' ? herzliyaRenovationProject.photos[1] : null
   const gallery = isVitrinePage
     ? ['window-lower-fixed-panel.webp', 'home-step-04-tilt-window.webp'].map((image) => galleryItems.find((item) => item.image.endsWith('/' + image))).filter(Boolean)
-    : sortByOrder(solution.gallery || [])
+    : shutterPhoto ? [shutterPhoto, ...sortByOrder(solution.gallery || [])] : sortByOrder(solution.gallery || [])
   const preferredGuides = isVitrinePage
     ? ['עומק-פתח-מסילות-רשת-ותריס', 'סוגי-פרופילים-ופתחים-המדריך-המלא-לבחירה-חכמה-בבית-הפרטי', 'סדרות-קליל-לפי-פתח'].map(getArticle).filter(Boolean)
     : solution.id === 'belgian' ? [getArticle('סדרות-קליל-לפי-פתח')].filter(Boolean) : []
-  const shutterPhoto = solution.id === 'shading' ? herzliyaRenovationProject.photos[1] : null
   const options = sortByOrder(solution.options || [])
   const relatedArticles = [...new Set([...preferredGuides, ...articles.filter((article) => article.productSlugs?.includes(solution.slug))])].slice(0, 3)
   const dedupedGallery = gallery.filter((item, index, all) =>
@@ -596,7 +597,7 @@ function ProductPage({ solution }) {
     <>
       {solution.image && solution.showHeroImage !== false ? (
         <>
-          <section className="ed-hero ed-internal">
+          <section className={`ed-hero ed-internal${shutterPhoto ? ' ed-shading-hero' : ''}`}>
             <img className="ed-heroimage" src={asset(cover?.image || shutterPhoto?.image || solution.image)} srcSet={cover ? `${asset(cover.mediumImage)} 640w, ${asset(cover.image)} ${cover.width}w` : undefined} sizes={cover ? '100vw' : undefined} alt={cover?.alt || shutterPhoto?.alt || solution.alt} fetchPriority="high" />
             <div className="ed-hero-inner"><h1>{shutterPhoto ? 'תריסים והצללה' : cover ? 'ויטרינות הזזה וחלונות אלומיניום' : solution.title}{shutterPhoto ? <small>תריסי גלילה חשמליים עם ארגז סמוי או חיצוני</small> : null}</h1><WhatsAppLink message={whatsappMessages.plans} /></div>
           </section>
@@ -605,7 +606,7 @@ function ProductPage({ solution }) {
             <h2>מה נכנס בפתח?</h2>
             <div>
               <details open><summary>מה ההבדל בין ארגז סמוי לחיצוני?</summary><p>ארגז סמוי משתלב בגמר מעל הפתח, וצריך לתכנן לו מקום וגישה לתחזוקה. ארגז חיצוני נשאר גלוי ועשוי להתאים כשאין הכנה לסמוי.</p></details>
-              <details><summary>מה קובע את גודל הארגז?</summary><p>גובה הפתח וסוג השלבים משפיעים על נפח הגלילה. בודקים את רוחב התריס ואת העומק הפנוי לפי המערכת שנבחרה, לא לפי עובי הקיר לבדו.</p></details>
+              <details><summary>מה קובע את גודל הארגז?</summary><p>גובה הפתח וסוג השלבים משפיעים על המקום שהתריס תופס כשהוא מגולגל. בודקים את רוחב התריס ואת העומק הפנוי לפי המערכת שנבחרה, לא לפי עובי הקיר לבדו.</p></details>
               <details><summary>מה נכלל בהצעה?</summary><p>מפרטים את הארגז, התריס, המסילות, המנוע וההתקנה לפי הפתרון. את ההכנה ואת חיבור החשמל מתאמים בנפרד עם החשמלאי.</p></details>
             </div>
           </section> : <div className="ed-product-opening ed-wrap"><p>{solution.text}</p></div>}
@@ -644,7 +645,7 @@ function ProductPage({ solution }) {
             <article key={entry.title}>
               <h3>{entry.title}</h3>
               <p>{entry.text}</p>
-              {entry.url ? <a href={entry.url}>מפרט היצרן <ArrowLeft aria-hidden="true" /></a> : null}
+              {entry.url ? <a href={`${href(`${routes.knowledge}/סדרות-קליל-לפי-פתח`)}#klil-${entry.title.match(/\d+/)?.[0]}`}>הסבר על הסדרה <ArrowLeft aria-hidden="true" /></a> : null}
             </article>
           ))}</div>
         </section>
@@ -764,6 +765,11 @@ function usePhotoViewer(items, showName = false) {
   }
   const modal = (
     <dialog ref={dialog} className="ed-photo-dialog" aria-labelledby={heading}
+      onKeyDown={(event) => {
+        if (items.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+        event.preventDefault()
+        move(event.key === 'ArrowLeft' ? 1 : -1)
+      }}
       onClose={() => lastTrigger.current?.focus({ preventScroll: true })}>
       <div className="ed-photo-toolbar">
         <strong id={heading}>{showName && active?.title ? active.title : 'צפייה בתמונה'}</strong>
@@ -772,6 +778,7 @@ function usePhotoViewer(items, showName = false) {
       {active ? <img src={asset(active.image)} alt={active.alt} loading="lazy" /> : null}
       {items.length > 1 ? <div className="ed-photo-navigation">
         <button type="button" onClick={() => move(-1)}>התמונה הקודמת</button>
+        <span className="ed-photo-position" aria-live="polite" aria-atomic="true">{Math.min(selected + 1, items.length)} מתוך {items.length}</span>
         <button type="button" onClick={() => move(1)}>התמונה הבאה</button>
       </div> : null}
     </dialog>
@@ -908,7 +915,7 @@ function KnowledgePage() {
   return (
     <>
       <section className="editorial-intro knowledge-direct">
-        <div><h1>מרכז ידע</h1><p>מה לבדוק בתוכנית, איך להשוות הצעות ואיך לבחור חלונות, זכוכית ותריסים בלי ללכת לאיבוד במפרט.</p></div>
+        <div><h1>מרכז ידע</h1><p>מה לבדוק בתוכנית, איך להשוות הצעות ואיך לבחור חלונות, זכוכית ותריסים.</p></div>
         <img src={asset(page.hero.image)} alt={page.hero.alt} />
       </section>
       <section className="section knowledge-index">
@@ -1008,22 +1015,18 @@ function SeriesGuide({ article, related, products }) {
                       <div><dt>מה לבדוק בפתח</dt><dd>{item.body[1]}</dd></div>
                       <div><dt>פרזול</dt><dd>{item.hardware}</dd></div>
                     </dl>
-                    <a className="text-link" href={item.source}>{`תמונות ומפרט ${item.series} בקליל`} <ArrowLeft aria-hidden="true" /></a>
+
                   </section>
                 ))}
               </div>
-              <aside className="series-group-media" aria-label="סוג הפתיחה בתמונה ובתרשים">
-                <figure>
-                  <img src={asset(group.image)} alt={group.alt} width="600" height="420" loading="lazy" />
-                  <figcaption>{group.caption} מתוך עבודה שלנו. התמונה אינה מזהה סדרה.</figcaption>
-                </figure>
+              <aside className="series-group-media" aria-label="תרשים אופן הפתיחה">
                 <details className="series-drawing">
                   <summary>תרשים פתיחה וגוון מסגרת</summary>
                   <SeriesDrawing group={group} />
                   <div className="series-finish-picker" role="group" aria-label="גוון מסגרת בתרשים">
                     {Object.entries(seriesFinishNames).map(([key, label]) => <button key={key} type="button" data-tone={key} aria-pressed={finish === key} onClick={() => setFinish(key)}><span aria-hidden="true" />{label}</button>)}
                   </div>
-                  <p>הגוונים בתרשים מקורבים. לבחירה בפועל, ראו <a href="https://www.klil.co.il/גוונים/">מניפת הגוונים של קליל</a> ובדקו דוגמה צבועה.</p>
+                  <p>הגוונים על המסך משוערים. לפני שמזמינים, בודקים דוגמה צבועה לפי מניפת היצרן.</p>
                 </details>
               </aside>
             </div>
@@ -1031,7 +1034,7 @@ function SeriesGuide({ article, related, products }) {
         ))}
         <section className="series-note">
           <h2>לפני שסוגרים סדרה</h2>
-          <p>מבקשים מידת פתח גמורה, חלוקת כנפיים, רוחב מעבר והרכב זכוכית. מוסיפים לשרטוט רשת, תריס או קבועים לפי הצורך. מידות מרביות ועובי זיגוג נבדקים במפרט היצרן לפי התצורה, לא לפי מספר הסדרה בלבד.</p>
+          <p>מבקשים מידת פתח גמורה, חלוקת כנפיים, רוחב מעבר והרכב זכוכית. מוסיפים לשרטוט רשת, תריס או קבועים לפי הצורך. מספר הסדרה אינו מחליף את מפרט היצרן. לפני הזמנה בודקים את הדגם, המידות, הרכב הזכוכית והפרזול.</p>
         </section>
       </article>
       <ArticleLinks items={related} products={products} />
@@ -1118,7 +1121,7 @@ function ContactPage() {
         <h1>הצעת מחיר או שיחת ייעוץ</h1>
         <p>{sharedCta.text}</p>
         <CtaActions />
-        <p className="contact-direct-note">ההודעה תישלח רק אחרי שתלחצו על שליחה בוואטסאפ.</p>
+        <p className="contact-direct-note">וואטסאפ ייפתח עם הודעה מוכנה. ההודעה תישלח רק אחרי שתלחצו על שליחה.</p>
       </div>
       <aside>
         <h2>פרטי קשר</h2>
@@ -1147,7 +1150,7 @@ function CtaActions({ showWhatsApp = true }) {
   return (
     <div className="ed-contact-actions" aria-label="דרכי התקשרות">
       {showWhatsApp ? <WhatsAppLink wide /> : null}
-      <a href={`tel:${siteInfo.phone}`} className="ed-contact-utility"><Phone aria-hidden="true" />התקשרות</a>
+      <a href={`tel:${siteInfo.phone}`} className="ed-contact-utility"><Phone aria-hidden="true" />התקשרו אלינו</a>
       <a href={`mailto:${siteInfo.email}`} className="ed-contact-utility"><Mail aria-hidden="true" />שליחת מייל</a>
     </div>
   )
