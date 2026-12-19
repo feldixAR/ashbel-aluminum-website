@@ -25,6 +25,7 @@ import {
   ZoomIn,
 } from 'lucide-react'
 import { articles, articleRoute, getArticle } from './content/articles'
+import { guideSlugs, knowledgeStages, nextGuide } from './content/knowledgeJourney'
 import { seriesSpecs, recommendedFinishSamples, belgianFinishSamples } from './content/seriesSpecs'
 import { courtyardHomeProject, galleryItems, herzliyaRenovationProject, petahTikvaProject } from './content/gallery'
 import { homeContent, pages, sharedCta } from './content/pages'
@@ -64,18 +65,6 @@ const topicIcons = {
 function TopicIcon({ kind, className = 'topic-icon' }) {
   const Icon = topicIcons[kind] || BookOpen
   return <span className={className} aria-hidden="true"><Icon /></span>
-}
-
-function articleIcon(article) {
-  const slug = article.slug
-  if (slug.includes('תריס')) return 'shading'
-  if (slug.includes('זכוכית')) return 'glass'
-  if (slug.includes('קבלן-אלומיניום')) return 'quote'
-  if (slug.includes('תכנון-מוכן')) return 'plans'
-  if (slug.includes('ייצור-חלונות')) return 'checklist'
-  if (slug.includes('בחבילה')) return 'measure'
-  if (slug.includes('פרופילים') || slug.includes('סדרות')) return 'windows'
-  return 'plans'
 }
 
 const aboutInstallation = {
@@ -198,7 +187,7 @@ function App() {
       {page.isEditor ? null : <a className="ed-skip" href="#main-content">דילוג לתוכן הראשי</a>}
       {page.isEditor ? null : <Header route={route} immersive={immersive} />}
       <main id="main-content" tabIndex={-1}>{page.node}</main>
-      {page.isEditor ? null : <Footer contactInPage={route !== routes.home && route !== routes.knowledge} />}
+      {page.isEditor ? null : <Footer contactInPage={route !== routes.home} />}
     </div>
   )
 }
@@ -869,7 +858,7 @@ function AboutPage() {
       <section className="editorial-intro about-direct">
         <div>
           <h1>אודותינו</h1>
-          <p>אנחנו מביאים ותק וניסיון בייצור ובהתקנה של חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים.</p>
+          <p>אנחנו מייצרים ומתקינים חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים. חלק מאנשי הצוות שלנו עובדים בתחום כבר 40 שנה, וחלקם דור שני במקצוע.</p>
           <p>בבית פרטי או בבניין מגורים, אנחנו עוברים על התוכנית והמפרט לפני שמכינים הצעה. בהצעה מפרטים לפי פתחים מה כלול, ומה עוד צריך להחליט או לתאם בשטח.</p>
         </div>
         <figure>
@@ -911,28 +900,68 @@ function ProcessPage() {
 
 
 function KnowledgePage() {
-  const [featured, ...guides] = articles
-  const page = pages[routes.knowledge]
+  const plans = getArticle(guideSlugs.plans)
+  const jobs = [
+    { project: projectCases[1], text: 'בבית עם הפרופיל הבלגי אפשר לראות איך ויטרינה לחצר וחלון פינתי עובדים באותו חלל.' },
+    { project: projectCases[0], text: 'בפתח תקווה רואים איך צלונים משתלבים בחלונות ואפשר לכוון אותם מהטלפון.' },
+    { project: projectCases[2], text: 'בהרצליה רואים איך נראה ארגז תריס חיצוני מעל ויטרינה בבית בשיפוץ.' },
+  ]
   return (
     <>
-      <section className="editorial-intro knowledge-direct">
-        <div><h1>מרכז ידע</h1><p>מה לבדוק בתוכנית, איך להשוות הצעות ואיך לבחור חלונות, זכוכית ותריסים.</p></div>
-        <img src={asset(page.hero.image)} alt={page.hero.alt} />
+      <section className="editorial-intro knowledge-journey-intro">
+        <a className="text-link" href={href(routes.knowledge)} aria-current="page">מרכז ידע</a>
+        <h1>בונים בית? כך בוחרים אלומיניום</h1>
+        <p>לא צריך לדעת מספרי סדרות כדי להתחיל. רציתם חלון למטבח, ויטרינה לחצר או דלת כניסה? בוחרים לפי השימוש, משווים אפשרויות ורואים מה קבלן האלומיניום צריך לבדוק לפני ההצעה.</p>
+        <nav className="knowledge-shortcuts" aria-label="שלבים בבחירת אלומיניום">
+          {knowledgeStages.map((stage) => <a key={stage.id} href={`#guide-${stage.id}`}>{stage.title}</a>)}
+        </nav>
+        <a className="text-link knowledge-plan-link" href={href(articleRoute(plans))}>כבר יש לכם תוכנית או כתב כמויות? התחילו כאן <ArrowLeft aria-hidden="true" /></a>
       </section>
-      <section className="section knowledge-index">
-        <a className="knowledge-feature" href={href(articleRoute(featured))}>
-          <div className="knowledge-feature-line"><TopicIcon kind="plans" /><div><span>מתחילים כאן</span><h2>{featured.title}</h2><p>{featured.description}</p></div></div>
-        </a>
-        <h2>מדריכים לפי שאלה</h2>
-        <ul className="knowledge-list">
-          {guides.map((article) => (
-            <li key={article.slug}><a href={href(articleRoute(article))}>
-              <TopicIcon kind={articleIcon(article)} /><div><h3>{article.title}</h3><p>{article.description}</p></div><ArrowLeft aria-hidden="true" />
-            </a></li>
-          ))}
-        </ul>
+      <section className="section knowledge-journey" aria-label="מדריכים לפי שלב">
+        {knowledgeStages.map((stage, index) => (
+          <section className="knowledge-stage" key={stage.id} id={`guide-${stage.id}`}>
+            <div>
+              <span className="knowledge-stage-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <h2>{stage.title}</h2><p>{stage.text}</p>
+            </div>
+            <ul className="knowledge-stage-links">
+              {stage.links.map(getArticle).filter(Boolean).map((guide) => (
+                <li key={guide.slug}><a href={href(articleRoute(guide))}><span><strong>{guide.title}</strong><small>{guide.description}</small></span><ChevronLeft aria-hidden="true" /></a></li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </section>
+      <section className="section knowledge-cases">
+        <h2>איך זה נראה בעבודות שלנו</h2>
+        <div>
+          {jobs.map(({ project, text }) => <a key={project.id} href={caseHref(project)}>
+            <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) calc(100vw - 2rem), 30vw" />
+            <strong>{project.title}</strong><p>{text}</p>
+          </a>)}
+        </div>
+      </section>
+      <section className="section decision-section knowledge-assurance">
+        <h2>מה אנחנו בודקים בשבילכם?</h2>
+        <p>אתם בוחרים איך הפתח צריך לשמש אתכם. אנחנו בודקים מול התוכנית ובשטח אילו מערכות מתאימות למידות, לזכוכית ולפרזול, כמה מקום נשאר למעבר, ומה נדרש מהקבלן או מהחשמלאי. בהצעה תראו מה כלול לפי פתחים ומה החלופה אם משהו לא מתאים.</p>
+        <a className="text-link" href={href(routes.process)}>איך מתקדמים מהתוכנית להתקנה <ArrowLeft aria-hidden="true" /></a>
+        <details><summary>כבר בשלב התיאום ובדיקת המידות?</summary><ul>
+          {[guideSlugs.trades, guideSlugs.production].map(getArticle).map((guide) => <li key={guide.slug}><a href={href(articleRoute(guide))}>{guide.title}</a></li>)}
+        </ul></details>
+      </section>
+      <ContactCta />
     </>
+  )
+}
+
+function KnowledgeNext({ article }) {
+  const next = getArticle(nextGuide[article.slug])
+  if (!next && article.slug !== guideSlugs.production) return null
+  return (
+    <nav className="section knowledge-next" aria-label="השלב הבא במדריך">
+      <a href={href(routes.knowledge)}>לכל שלבי הבחירה</a>
+      <a href={next ? href(articleRoute(next)) : href(routes.process)}>{next ? `השלב הבא: ${next.title}` : 'איך מתקדמים לביצוע'} <ArrowLeft aria-hidden="true" /></a>
+    </nav>
   )
 }
 
@@ -982,7 +1011,8 @@ function ArticlePage({ article }) {
           <ul>{article.sources.map((source) => <li key={source.href}><a href={source.href}>{source.label}<ArrowLeft aria-hidden="true" /></a></li>)}</ul>
         </section>
       ) : null}
-      <ArticleLinks items={related} products={products} />
+      <KnowledgeNext article={article} />
+      <ArticleLinks items={related.filter((item) => item.slug !== nextGuide[article.slug])} products={products} />
       <ArticleCta />
     </>
   )
@@ -1015,7 +1045,8 @@ function SeriesGuide({ article, related, products }) {
           <p>מבקשים מידת פתח גמורה, חלוקת כנפיים, רוחב מעבר והרכב זכוכית. מוסיפים לשרטוט רשת, תריס או קבועים לפי הצורך. לפני הזמנה מאשרים את היצרן, הדגם והתצורה לפי הפתח בפועל.</p>
         </section>
       </article>
-      <ArticleLinks items={related} products={products} />
+      <KnowledgeNext article={article} />
+      <ArticleLinks items={related.filter((item) => item.slug !== nextGuide[article.slug])} products={products} />
       <ArticleCta />
     </>
   )
