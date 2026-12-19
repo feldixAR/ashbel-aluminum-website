@@ -499,8 +499,8 @@ function HomePage() {
       </section>
       <section className="ed-information ed-home-approach" id="about" aria-labelledby="home-approach-title">
         <div className="ed-info">
-          <h2 id="home-approach-title">מה בודקים לפני שסוגרים עם קבלן אלומיניום?</h2>
-          <p>בודקים שהמפרט מתאים למידות בשטח ושברור מה כלול בהצעה: זכוכית, תריסים והתקנה. אם כבר יש לכם תוכנית אלומיניום, אפשר לשלוח אותה לבדיקה.</p>
+          <h2 id="home-approach-title">הצעת מחיר או פגישת ייעוץ</h2>
+          <p>שלחו לנו תוכנית או מפרט אלומיניום לקבלת הצעת מחיר. אם אתם צריכים עזרה בתכנון, אפשר לקבוע פגישת ייעוץ.</p>
           <a className="ed-line" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
         </div>
         <figure>
