@@ -247,3 +247,30 @@
  .ed-series-panel,.ed-series-panel:nth-child(even) { display:flex; flex-direction:column-reverse; align-items:stretch; gap:.8rem; }
  .ed-series-figure svg { max-height:170px; }
 }
+
+/* Keep the full opening visible on phones: no inherited thumbnail crop. */
+@media (max-width: 760px) {
+  .project-grid figure { min-height: 0; background: var(--surface-muted); border: 0; }
+  .project-grid .ed-photo-tile > img,
+  .ed-standalone-group .project-grid .ed-photo-tile > img,
+  .ed-case-link > img {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: min(68svh, 35rem);
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+    background: var(--surface-muted);
+  }
+  .ed-project-detail + .product-examples .project-grid { grid-template-columns: minmax(0, 1fr); max-width: 34rem; }
+  .ed-standalone-group .project-grid { align-items: start; }
+  .ed-feature { aspect-ratio: auto; height: auto; }
+  .ed-feature > .ed-photo-tile { position: relative; inset: auto; height: auto; }
+  .ed-feature > .ed-photo-tile > img,
+  .ed-feature[data-project="herzliya"] > .ed-photo-tile > img {
+    position: static; width: 100%; height: auto; min-height: 0;
+    max-height: 62svh; object-fit: contain; object-position: center;
+  }
+  .ed-feature-caption { position: static; padding: .65rem var(--margin); background: transparent; }
+}
