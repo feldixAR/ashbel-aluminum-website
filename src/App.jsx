@@ -422,6 +422,7 @@ const productThumbnails = {
   vitrines: 'media/projects/large-sliding-vitrine.webp',
   doors: 'media/projects/ribbed-glass-door.webp',
   shading: 'media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg',
+  outdoor: 'media/site/laundry-screen-thumbnail.webp',
 }
 
 function ProductThumbnail({ kind }) {
@@ -481,13 +482,16 @@ function HomePage() {
           {viewer.modal}
         </div>
       </section>
-      <section className="ed-information" id="about">
-        <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) 100vw, 55vw" />
+      <section className="ed-information ed-home-approach" id="about" aria-labelledby="home-approach-title">
         <div className="ed-info">
-          <h2>אנשי מקצוע עם ניסיון בשטח</h2>
-          <p>לבתים פרטיים ולבנייני מגורים, מתחילים מאותה נקודה: עוברים על התוכנית, בודקים מה מתאים לכל פתח ומפרטים מה כלול בהצעה.</p>
-          <div className="ed-info-links"><a className="ed-line" href={href(routes.about)}>אודותינו</a><a className="ed-line" href={href(routes.process)}>שלבי העבודה</a></div>
+          <h2 id="home-approach-title">מה בודקים לפני שמייצרים</h2>
+          <p>תוכנית האלומיניום היא נקודת ההתחלה. בודקים שמידות הפתחים, כיווני הפתיחה והמקום למסילות ולתריסים מתאימים לשטח. אם צריך לשנות משהו, מסבירים למה ומה החלופה לפני שסוגרים את המפרט.</p>
+          <a className="ed-line" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
         </div>
+        <figure>
+          <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 42vw" />
+          <figcaption>הצוות שלנו מתקין ויטרינות בבית בשיפוץ בהרצליה.</figcaption>
+        </figure>
       </section>
     </>
   )
