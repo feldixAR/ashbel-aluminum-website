@@ -11,7 +11,8 @@ export const routes = {
   "about": "/על-החברה",
   "process": "/תהליך-העבודה",
   "knowledge": "/מהשטח",
-  "contact": "/צור-קשר"
+  "contact": "/צור-קשר",
+  "accessibility": "/נגישות"
 }
 
 export const siteInfo = {

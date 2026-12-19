@@ -1,19 +1,19 @@
 @import url("./plex-fonts.css");
 
 :root {
-  --ink: #20221f;
-  --copy: #464940;
-  --muted-copy: #555950;
-  --line: #d3cfc5;
-  --line-strong: #aaa69b;
-  --surface-muted: #eeebe3;
-  --cta: #315e48;
+  --ink: #262628;
+  --copy: #444449;
+  --muted-copy: #525159;
+  --line: #d4d1ce;
+  --line-strong: #a09a97;
+  --surface-muted: #eeece9;
+  --cta: #343b50;
   --shadow-sm: 0 14px 32px rgba(15, 23, 42, 0.08);
   --shadow-md: 0 18px 44px rgba(15, 23, 42, 0.13);
   --shadow-lg: 0 28px 70px rgba(15, 23, 42, 0.18);
   font-family: "IBM Plex Sans Hebrew", Arial, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
-  background: #f4f1eb;
+  background: #f7f6f4;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -33,7 +33,7 @@ body {
   min-width: 320px;
   margin: 0;
   direction: rtl;
-  background: #f4f1eb;
+  background: #f7f6f4;
 }
 
 button,
@@ -47,7 +47,7 @@ img {
 }
 
 ::selection {
-  background: rgba(21, 152, 200, 0.22);
+  background: rgba(62, 73, 104, 0.18);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -40,7 +40,6 @@ export const solutions = [
         "alt": "ויטרינות אלומיניום רחבות בחלל מגורים",
         "order": 1,
         "id": "wide-vitrines",
-        "imageCaption": "תמונה להמחשה"
       },
       {
         "title": "מערכות הזזה",
@@ -49,7 +48,6 @@ export const solutions = [
         "alt": "ויטרינת הזזה כהה ביציאה למרפסת",
         "order": 2,
         "id": "sliding-systems",
-        "imageCaption": "תמונה להמחשה"
       },
       {
         "title": "חלונות בקווים נקיים",
@@ -94,7 +92,6 @@ export const solutions = [
       }
     ],
     "seriesNote": "אלה דוגמאות לסדרות שכדאי לבדוק. הבחירה בפועל תלויה במידות, בצורת הפתיחה, בזיגוג ובתנאי ההתקנה.",
-    "imageCaption": "תמונה להמחשה"
   },
   {
     "id": "belgian",
@@ -131,7 +128,6 @@ export const solutions = [
         "alt": "דלת אלומיניום שחורה עם זכוכית מחוספסת",
         "order": 2,
         "id": "belgian-doors",
-        "imageCaption": "תמונה להמחשה"
       },
       {
         "title": "מחיצות פנים",
@@ -140,7 +136,6 @@ export const solutions = [
         "alt": "מחיצת פנים מאלומיניום וזכוכית",
         "order": 3,
         "id": "indoor-partitions",
-        "imageCaption": "תמונה להמחשה"
       }
     ],
     "order": 2,
@@ -160,7 +155,6 @@ export const solutions = [
       }
     ],
     "seriesNote": "אלה דוגמאות לסדרות שכדאי לבדוק. הבחירה בפועל תלויה במידות, בצורת הפתיחה, בזיגוג ובתנאי ההתקנה.",
-    "imageCaption": "תמונה להמחשה"
   },
   {
     "id": "shading",
@@ -191,7 +185,6 @@ export const solutions = [
         "alt": "תריסים כהים בחזית אבן בהירה",
         "order": 1,
         "id": "roller-shutters",
-        "imageCaption": "תמונה להמחשה"
       },
       {
         "title": "רפפות",
@@ -200,14 +193,12 @@ export const solutions = [
         "alt": "תקריב של שלבי רפפה מאלומיניום",
         "order": 2,
         "id": "louvers",
-        "imageCaption": "תמונה להמחשה"
       },
       {
         "title": "הכנות למנועים",
         "text": "תיאום ארגזים, חשמל וגישה לתחזוקה לפני ייצור והתקנה.",
         "order": 3,
         "id": "motor-preparation",
-        "imageCaption": "תמונה להמחשה"
       }
     ],
     "order": 3,
@@ -239,7 +230,6 @@ export const solutions = [
         "order": 4
       }
     ],
-    "imageCaption": "תמונה להמחשה"
   },
   {
     "id": "envelope",
@@ -271,21 +261,18 @@ export const solutions = [
         "text": "פרטי אלומיניום לחזיתות ואזורים חיצוניים במראה נקי.",
         "order": 1,
         "id": "wall-cladding",
-        "imageCaption": "תמונה להמחשה"
       },
       {
         "title": "מסתורי כביסה ותשתיות חוץ",
         "text": "מסתורי כביסה לפי מידה, עם אוורור וגישה נוחה לתחזוקה. גם מסתורים למזגנים ולדודי שמש או גז.",
         "order": 2,
         "id": "outdoor-screens",
-        "imageCaption": "תמונה להמחשה"
       },
       {
         "title": "מעקות ומקלחונים",
         "text": "פתרונות משלימים מזכוכית ואלומיניום לפי מידה וגמר.",
         "order": 3,
         "id": "railings-showers",
-        "imageCaption": "תמונה להמחשה"
       }
     ],
     "order": 5,
@@ -305,7 +292,6 @@ export const solutions = [
         "order": 2
       }
     ],
-    "imageCaption": "תמונה להמחשה"
   },
   {
     "id": "factory",
@@ -335,28 +321,24 @@ export const solutions = [
         "text": "חיתוך לפי מידה ועיבוד פרופילים בהתאם למפרט או רשימת חיתוך.",
         "order": 1,
         "id": "cutting",
-        "imageCaption": "תמונה להמחשה"
       },
       {
         "title": "צביעה וגימור",
         "text": "התאמת גוון וגמר לפי דרישות הפרויקט והמערכות.",
         "order": 2,
         "id": "finishing",
-        "imageCaption": "תמונה להמחשה"
       },
       {
         "title": "קיטים מוכנים להרכבה",
         "text": "אספקה מסודרת לקבלנים ומתקינים לפי כמות, מידה ולוח זמנים.",
         "order": 3,
         "id": "kits",
-        "imageCaption": "תמונה להמחשה"
       }
     ],
     "order": 6,
     "showOnHome": false,
     "legacySlugs": [],
     "gallery": [],
-    "imageCaption": "תמונה להמחשה"
   }
 ]
 

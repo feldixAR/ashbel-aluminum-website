@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
+  Accessibility,
   ArrowLeft,
   Blinds,
   BookOpen,
@@ -190,8 +191,9 @@ function App() {
 
   return (
     <div className="site-shell">
+      {page.isEditor ? null : <a className="ed-skip" href="#main-content">דילוג לתוכן הראשי</a>}
       {page.isEditor ? null : <Header route={route} immersive={immersive} />}
-      <main>{page.node}</main>
+      <main id="main-content" tabIndex={-1}>{page.node}</main>
       {page.isEditor ? null : <Footer contactInPage={route !== routes.home && route !== routes.knowledge} />}
     </div>
   )
@@ -255,22 +257,95 @@ function resolvePage(route) {
   if (route === routes.process) return { meta: pages[routes.process], node: <ProcessPage /> }
   if (route === routes.knowledge) return { meta: pages[routes.knowledge], node: <KnowledgePage /> }
   if (route === routes.contact) return { meta: pages[routes.contact], node: <ContactPage /> }
+  if (route === routes.accessibility) return { meta: pages[routes.accessibility], node: <AccessibilityPage /> }
 
   return { meta: pages[routes.home], node: <HomePage /> }
 }
 
-function WhatsAppLink({ message, label = 'שלחו לנו הודעה בוואטסאפ', onClick }) {
+function WhatsAppLink({ message, label = 'שלחו לנו הודעה בוואטסאפ', onClick, wide = false }) {
   return (
-    <a className="wa-icon-link" href={whatsappHref(message)} aria-label={label} title={label} onClick={onClick}>
+    <a className={wide ? "wa-icon-link wa-wide" : "wa-icon-link"} href={whatsappHref(message)} aria-label={label} title={label} onClick={onClick}>
       <img src={asset('media/site/whatsapp.svg')} alt="" width="40" height="40" />
+      {wide ? <span>{label}</span> : null}
     </a>
   )
 }
 
+const accessibilitySettings = [
+  { id: 'strong-contrast', label: 'ניגודיות גבוהה' },
+  { id: 'link-underlines', label: 'הדגשת קישורים' },
+  { id: 'no-motion', label: 'צמצום תנועה' },
+]
+
+function readAccessibility() {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem('ashbel-accessibility') || '{}')
+    return Object.fromEntries(accessibilitySettings.map(({ id }) => [id, raw?.[id] === true]))
+  } catch {
+    return {}
+  }
+}
+
+function applyAccessibility(preferences) {
+  accessibilitySettings.forEach(({ id }) => document.documentElement.classList.toggle('a11y-' + id, preferences[id] === true))
+}
+
+function AccessibilityControl() {
+  const dialog = useRef(null)
+  const opener = useRef(null)
+  const [preferences, setPreferences] = useState({})
+  const [open, setOpen] = useState(false)
+  useEffect(() => { applyAccessibility(readAccessibility()) }, [])
+  function update(next) {
+    setPreferences(next)
+    applyAccessibility(next)
+    try { window.localStorage.setItem('ashbel-accessibility', JSON.stringify(next)) } catch { /* Preferences still apply on this page. */ }
+  }
+  return (
+    <>
+      <button ref={opener} type="button" className="ed-access-button" aria-label="אפשרויות נגישות" title="אפשרויות נגישות" aria-haspopup="dialog" aria-controls="ed-access-dialog" aria-expanded={open}
+        onClick={() => { setPreferences(readAccessibility()); dialog.current.showModal(); setOpen(true) }}>
+        <Accessibility aria-hidden="true" />
+      </button>
+      <dialog ref={dialog} id="ed-access-dialog" className="ed-access-dialog" aria-labelledby="ed-access-title"
+        onClose={() => { setOpen(false); opener.current?.focus({ preventScroll: true }) }}>
+        <div className="ed-access-title"><h2 id="ed-access-title">אפשרויות נגישות</h2><button type="button" className="ed-access-close" aria-label="סגירה" onClick={() => dialog.current.close()}><X aria-hidden="true" /></button></div>
+        <div className="ed-access-options">{accessibilitySettings.map(({ id, label }) => (
+          <button key={id} type="button" aria-pressed={preferences[id] === true} onClick={() => update({ ...preferences, [id]: !preferences[id] })}>
+            {label}<span aria-hidden="true">{preferences[id] ? 'פעיל' : 'כבוי'}</span>
+          </button>
+        ))}</div>
+        <div className="ed-access-bottom">
+          <button type="button" onClick={() => update({})}>איפוס העדפות</button>
+          <a href={href(routes.accessibility)} onClick={() => dialog.current.close()}>הצהרת נגישות</a>
+        </div>
+      </dialog>
+    </>
+  )
+}
+
+function AccessibilityPage() {
+  return (
+    <article className="section ed-policy-page">
+      <h1>הצהרת נגישות</h1>
+      <p>אנחנו רוצים שכל מי שמחפש מידע על עבודות האלומיניום שלנו יוכל לקרוא באתר ולפנות אלינו בדרך שנוחה לו.</p>
+      <h2>אפשרויות השימוש באתר</h2>
+      <p>אפשר לנווט באמצעות המקלדת, לדלג ישירות לתוכן ולהגדיל את התצוגה באמצעות הדפדפן. בתפריט הנגישות אפשר להפעיל ניגודיות גבוהה, להדגיש קישורים ולצמצם תנועה. לתמונות המציגות מידע באתר יש תיאורים טקסטואליים.</p>
+      <h2>נתקלתם בקושי?</h2>
+      <p>אם רכיב או עמוד לא נגישים לכם, אפשר לפנות אלינו. כדאי לציין את כתובת הדף, מה ניסיתם לעשות ואיך נוח לחזור אליכם. אם אין לכם אפשרות להשתמש בוואטסאפ, אפשר להתקשר או לשלוח מייל.</p>
+      <ul>
+        <li>טלפון: <a href={`tel:${siteInfo.phone}`} dir="ltr">{siteInfo.phoneDisplay}</a></li>
+        <li>דוא״ל: <a href={`mailto:${siteInfo.email}`} dir="ltr">{siteInfo.email}</a></li>
+      </ul>
+      <p>עודכן ב־19 בדצמבר 2026.</p>
+    </article>
+  )
+}
+
 function Brand({ onClick }) {
-  return <a className="ed-brand" href={href(routes.home)} aria-label={siteInfo.name} onClick={onClick}>
+  return <a className="ed-brand" href={href(routes.home)} onClick={onClick}>
     <img src={asset(siteInfo.logo)} alt="" width="37" height="37" />
-    <span>אשבל<small>מערכות אלומיניום</small></span>
+    <span>אשבל <small>מערכות אלומיניום</small></span>
   </a>
 }
 
@@ -294,14 +369,17 @@ function Header({ route, immersive }) {
     <header className={`ed-head${immersive ? ' ed-overlay' : ''}`}>
       <Brand />
       <nav className="ed-desktop-nav" aria-label="ניווט ראשי">{links(editorialNav)}</nav>
+      <div className="ed-head-tools">
       <a className="ed-headcontact" dir="ltr" href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
+      <AccessibilityControl />
       <button ref={trigger} type="button" className="ed-menu-btn" aria-label="פתיחת תפריט" aria-controls="ed-menu" aria-expanded={open}
         onClick={() => { dialog.current.showModal(); setOpen(true) }}><Menu aria-hidden="true" /></button>
+      </div>
       <dialog ref={dialog} className="ed-drawer" id="ed-menu" aria-label="תפריט"
         onClose={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }) }}>
         <div className="ed-drawer-head"><Brand onClick={close} /><button type="button" aria-label="סגירת תפריט" onClick={close}><X aria-hidden="true" /></button></div>
         <nav aria-label="תפריט מובייל">{links([...editorialNav, ...navItems.filter((item) => [routes.process, routes.contact].includes(item.route))], true)}</nav>
-        <WhatsAppLink onClick={close} />
+        <WhatsAppLink onClick={close} wide />
       </dialog>
     </header>
   )
@@ -796,7 +874,7 @@ function ContactPage() {
       <div>
         <h1>הצעת מחיר או פגישת ייעוץ</h1>
         <p>יש לכם תוכנית אלומיניום או מפרט? שלחו אותם בוואטסאפ לקבלת הצעת מחיר. אין עדיין תוכנית? אפשר לתאם פגישת ייעוץ.</p>
-        <WhatsAppLink />
+        <WhatsAppLink wide />
         <p className="contact-direct-note">הכפתור פותח שיחה. ההודעה לא נשלחת עד שלוחצים על שליחה בוואטסאפ.</p>
       </div>
       <aside>
@@ -827,7 +905,7 @@ function ContactCta() {
 function CtaActions({ className = 'contact-cta-actions' }) {
   return (
     <div className={className}>
-      <WhatsAppLink />
+      <WhatsAppLink wide />
       <a className="button button-outline" href={`tel:${siteInfo.phone}`}>
         {sharedCta.phoneButton}
       </a>
@@ -840,7 +918,7 @@ function CtaActions({ className = 'contact-cta-actions' }) {
 
 function Footer({ contactInPage }) {
   return <footer className="ed-foot">
-    <div><Brand /><p>{siteInfo.location}</p></div>
+    <div><Brand /><p>{siteInfo.location}</p><div className="ed-policy"><a href={href(routes.accessibility)}>הצהרת נגישות</a></div></div>
     <nav aria-label="קישורי תחתית">{footerNavItems.filter((item) => item.route !== routes.home).map((item) => (
       <a key={item.route} href={href(item.route)}>{item.label}</a>
     ))}</nav>
