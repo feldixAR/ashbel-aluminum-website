@@ -874,14 +874,12 @@ function ContactPage() {
       <div>
         <h1>הצעת מחיר או פגישת ייעוץ</h1>
         <p>יש לכם תוכנית אלומיניום או מפרט? שלחו אותם בוואטסאפ לקבלת הצעת מחיר. אין עדיין תוכנית? אפשר לתאם פגישת ייעוץ.</p>
-        <WhatsAppLink wide />
+        <CtaActions />
         <p className="contact-direct-note">הכפתור פותח שיחה. ההודעה לא נשלחת עד שלוחצים על שליחה בוואטסאפ.</p>
       </div>
       <aside>
         <h2>פרטי קשר</h2>
         <ul>
-          <li><Phone aria-hidden="true" /><a href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a></li>
-          <li><Mail aria-hidden="true" /><a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a></li>
           <li><MapPin aria-hidden="true" /><span>{siteInfo.location}</span></li>
           <li><span>{siteInfo.hours}</span></li>
         </ul>
@@ -902,16 +900,12 @@ function ContactCta() {
   )
 }
 
-function CtaActions({ className = 'contact-cta-actions' }) {
+function CtaActions({ showWhatsApp = true }) {
   return (
-    <div className={className}>
-      <WhatsAppLink wide />
-      <a className="button button-outline" href={`tel:${siteInfo.phone}`}>
-        {sharedCta.phoneButton}
-      </a>
-      <a className="button button-outline" href={`mailto:${siteInfo.email}`}>
-        {sharedCta.emailButton}
-      </a>
+    <div className="ed-contact-actions" aria-label="דרכי התקשרות">
+      {showWhatsApp ? <WhatsAppLink wide /> : null}
+      <a href={`tel:${siteInfo.phone}`} className="ed-contact-utility"><Phone aria-hidden="true" />התקשרות</a>
+      <a href={`mailto:${siteInfo.email}`} className="ed-contact-utility"><Mail aria-hidden="true" />שליחת מייל</a>
     </div>
   )
 }
@@ -924,10 +918,7 @@ function Footer({ contactInPage }) {
     ))}</nav>
     <div className="ed-foot-contact">
       {contactInPage ? null : <p>יש תוכנית? שלחו אותה להצעת מחיר או תאמו פגישת ייעוץ.</p>}
-      <div>{contactInPage ? null : <WhatsAppLink />}
-        <a dir="ltr" href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
-        <a href={`mailto:${siteInfo.email}`}>מייל</a>
-      </div>
+      <CtaActions showWhatsApp={!contactInPage} />
     </div>
   </footer>
 }
