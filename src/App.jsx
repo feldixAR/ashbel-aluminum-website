@@ -428,7 +428,7 @@ function HomePage() {
           <h2>מהשטח</h2>
           <ol>{featuredCases.map((item, index) => (
             <li key={item.id}><button type="button" aria-pressed={selected === index} aria-controls="ed-feature" onClick={() => setSelected(index)}>
-              <span aria-hidden="true">0{index + 1}</span><strong>{item.title}</strong>
+              <strong>{item.title}</strong>
             </button></li>
           ))}</ol>
         </div>
