@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   Accessibility,
   ArrowLeft,
   Blinds,
   BookOpen,
   ClipboardCheck,
+  ChevronLeft,
   DoorOpen,
   Factory,
   FileText,
@@ -21,6 +22,7 @@ import {
   Menu,
   Phone,
   X,
+  ZoomIn,
 } from 'lucide-react'
 import { articles, articleRoute, getArticle } from './content/articles'
 import { courtyardHomeProject, galleryItems, herzliyaRenovationProject, petahTikvaProject } from './content/gallery'
@@ -191,6 +193,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <BrandFilters />
       {page.isEditor ? null : <a className="ed-skip" href="#main-content">דילוג לתוכן הראשי</a>}
       {page.isEditor ? null : <Header route={route} immersive={immersive} />}
       <main id="main-content" tabIndex={-1}>{page.node}</main>
@@ -253,6 +256,8 @@ function resolvePage(route) {
 
   if (route === routes.systems) return { meta: pages[routes.systems], node: <SystemsPage /> }
   if (route === routes.projects) return { meta: pages[routes.projects], node: <ProjectsPage /> }
+  const project = projectCases.find((entry) => entry.route === route)
+  if (project) return { meta: pages[route], node: <ProjectDetailPage project={project} /> }
   if (route === routes.about) return { meta: pages[routes.about], node: <AboutPage /> }
   if (route === routes.process) return { meta: pages[routes.process], node: <ProcessPage /> }
   if (route === routes.knowledge) return { meta: pages[routes.knowledge], node: <KnowledgePage /> }
@@ -342,9 +347,28 @@ function AccessibilityPage() {
   )
 }
 
-function Brand({ onClick }) {
+function BrandFilters() {
+  return (
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
+      <defs>
+        {[['ashbel-mark-ink', '#262628'], ['ashbel-mark-light', '#ffffff']].map(([id, color]) => (
+          <filter key={id} id={id} colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
+            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 1 0" result="mask" />
+            <feComponentTransfer in="mask" result="ink">
+              <feFuncA type="linear" slope="2.65" intercept="-0.055" />
+            </feComponentTransfer>
+            <feFlood floodColor={color} result="tone" />
+            <feComposite in="tone" in2="ink" operator="in" />
+          </filter>
+        ))}
+      </defs>
+    </svg>
+  )
+}
+
+function Brand({ onClick, light = false }) {
   return <a className="ed-brand" href={href(routes.home)} onClick={onClick}>
-    <img src={asset(siteInfo.logo)} alt="" width="37" height="37" />
+    <img src={asset(siteInfo.logo)} alt="" width="37" height="37" style={{ background: 'transparent', clipPath: 'inset(12%)', transform: 'scale(1.24)', filter: `url(#ashbel-mark-${light ? 'light' : 'ink'})` }} />
     <span>אשבל <small>מערכות אלומיניום</small></span>
   </a>
 }
@@ -367,7 +391,7 @@ function Header({ route, immersive }) {
 
   return (
     <header className={`ed-head${immersive ? ' ed-overlay' : ''}`}>
-      <Brand />
+      <Brand light={immersive} />
       <nav className="ed-desktop-nav" aria-label="ניווט ראשי">{links(editorialNav)}</nav>
       <div className="ed-head-tools">
       <a className="ed-headcontact" dir="ltr" href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
@@ -377,7 +401,7 @@ function Header({ route, immersive }) {
       </div>
       <dialog ref={dialog} className="ed-drawer" id="ed-menu" aria-label="תפריט"
         onClose={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }) }}>
-        <div className="ed-drawer-head"><Brand onClick={close} /><button type="button" aria-label="סגירת תפריט" onClick={close}><X aria-hidden="true" /></button></div>
+        <div className="ed-drawer-head"><Brand onClick={close} light /><button type="button" aria-label="סגירת תפריט" onClick={close}><X aria-hidden="true" /></button></div>
         <nav aria-label="תפריט מובייל">{links([...editorialNav, ...navItems.filter((item) => [routes.process, routes.contact].includes(item.route))], true)}</nav>
         <WhatsAppLink onClick={close} wide />
       </dialog>
@@ -386,16 +410,32 @@ function Header({ route, immersive }) {
 }
 
 const projectCases = [
-  { ...petahTikvaProject, id: 'petah-tikva' },
-  { ...courtyardHomeProject, id: 'belgian-home' },
-  { ...herzliyaRenovationProject, id: 'herzliya' },
+  { ...petahTikvaProject, id: 'petah-tikva', route: `${routes.projects}/בית-פרטי-בפתח-תקווה` },
+  { ...courtyardHomeProject, id: 'belgian-home', route: `${routes.projects}/בית-פרטי-עם-פרופיל-בלגי` },
+  { ...herzliyaRenovationProject, id: 'herzliya', route: `${routes.projects}/בית-בשיפוץ-בהרצליה` },
 ]
 const featuredCases = [projectCases[1], projectCases[2], projectCases[0]]
-const caseHref = (project) => `${href(routes.projects)}#${project.id}`
+const caseHref = (project) => href(project.route)
+
+const productThumbnails = {
+  windows: 'media/projects/narrow-window-stone.webp',
+  vitrines: 'media/projects/large-sliding-vitrine.webp',
+  doors: 'media/projects/ribbed-glass-door.webp',
+  shading: 'media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg',
+}
+
+function ProductThumbnail({ kind }) {
+  const source = productThumbnails[kind]
+  return <span className="ed-product-thumb" aria-hidden="true">{source
+    ? <img src={asset(source)} alt="" width="88" height="66" loading="lazy" />
+    : <TopicIcon kind={kind === 'outdoors' ? 'outdoor' : kind} />
+  }</span>
+}
 
 function HomePage() {
   const [selected, setSelected] = useState(0)
   const project = featuredCases[selected]
+  const viewer = usePhotoViewer(project.photos)
   const [wide] = petahTikvaProject.photos
   const mobile = petahTikvaProject.photos[4]
 
@@ -414,13 +454,13 @@ function HomePage() {
         </div>
       </section>
       <section className="ed-items ed-wrap" id="products">
-        <div><span className="ed-kicker">מוצרים</span><h2>מערכות ופתרונות</h2></div>
+        <h2>מה אנחנו מתקינים</h2>
         <ul className="ed-list">
           {getProductFinder().map((group) => {
             const entry = group.links[0]
-            return <li key={group.id}><a href={`${href(`${routes.systems}/${entry.slug}`)}${entry.anchor ? `#${entry.anchor.replace(/^#/, '')}` : ''}`}>{group.id === 'outdoors' ? 'מסתורי כביסה' : group.title}</a></li>
+            return <li key={group.id}><a href={`${href(`${routes.systems}/${entry.slug}`)}${entry.anchor ? `#${entry.anchor.replace(/^#/, '')}` : ''}`}><ProductThumbnail kind={group.id} /><span>{group.id === 'outdoors' ? 'מסתורי כביסה' : group.title}</span><ChevronLeft aria-hidden="true" /></a></li>
           })}
-          <li><a href={href(routes.systems)}>לכל הפתרונות</a></li>
+          <li className="ed-list-all"><a href={href(routes.systems)}>כל המוצרים <ChevronLeft aria-hidden="true" /></a></li>
         </ul>
       </section>
       <section className="ed-chapter" id="works">
@@ -432,16 +472,20 @@ function HomePage() {
             </button></li>
           ))}</ol>
         </div>
-        <a className="ed-feature" id="ed-feature" data-project={project.id} href={caseHref(project)}>
-          <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) 100vw, 66vw" />
-          <span aria-live="polite">{project.title}</span>
-        </a>
+        <div className="ed-feature" id="ed-feature" data-project={project.id}>
+          <PhotoTile item={project.photos[0]} sizes="(max-width: 760px) 100vw, 66vw" onClick={viewer.openFirst} />
+          <div className="ed-feature-caption">
+            <span aria-live="polite">{project.title}</span>
+            <a href={caseHref(project)}>לתמונות מהבית</a>
+          </div>
+          {viewer.modal}
+        </div>
       </section>
       <section className="ed-information" id="about">
         <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) 100vw, 55vw" />
-        <div className="ed-info"><span className="ed-kicker">אודותינו</span>
+        <div className="ed-info">
           <h2>אנשי מקצוע עם ניסיון בשטח</h2>
-          <p>הצוות שלנו מלווה את העבודה מבדיקת התוכניות ועד ההתקנה. אנחנו בודקים מה מתאים לכל פתח, מודדים באתר לפני הייצור ובודקים את הפתיחה והגמר במסירה.</p>
+          <p>לפני הייצור נבדוק מה מתאים לכל פתח ונמדוד באתר. במסירה נעבור איתכם על הפתיחה, הסגירה והגימור.</p>
           <div className="ed-info-links"><a className="ed-line" href={href(routes.about)}>אודותינו</a><a className="ed-line" href={href(routes.process)}>שלבי העבודה</a></div>
         </div>
       </section>
@@ -517,13 +561,13 @@ function SystemsPage() {
   return (
     <>
       <section className="editorial-intro">
-        <h1>מוצרי אלומיניום לפי סוג הפתח</h1>
-        <p>התחילו ממה שאתם צריכים. בכל עמוד תמצאו מה אפשר לבחור ומה בודקים לפני שמזמינים.</p>
+        <h1>מוצרי אלומיניום</h1>
+        <p>חלונות, ויטרינות, דלתות ותריסים, לצד מסתורי כביסה ושירותי מפעל. בכל תחום אפשר לראות מה מתאים ומה כדאי לבדוק לפני שמזמינים.</p>
       </section>
       <section className="section product-finder" aria-label="מוצרים לפי שימוש">
         {groups.map((group) => (
           <div key={group.id} id={group.id} className="product-finder-row">
-            <h2><TopicIcon kind={group.id} />{group.title}</h2>
+            <h2><ProductThumbnail kind={group.id} />{group.title}</h2>
             <div>
               {group.text ? <p>{group.text}</p> : null}
               <div className="inline-links">{group.links.map((entry) => <ProductLink key={entry.title} entry={entry} />)}</div>
@@ -607,8 +651,7 @@ function ProductPage({ solution }) {
         {solution.includes?.length ? <p className="decision-includes">פרטים לתיאום: {solution.includes.join(' · ')}</p> : null}
       </section>
       {dedupedGallery.length ? (
-        <section className="section product-examples">
-          <h2>פרטים מהשטח</h2>
+        <section className="section product-examples" aria-label="תמונות מהעבודה">
           <ProjectGrid items={dedupedGallery} showCaptions={false} />
           <a className="text-link" href={href(routes.projects)}>תמונות מהשטח <ArrowLeft aria-hidden="true" /></a>
         </section>
@@ -619,15 +662,25 @@ function ProductPage({ solution }) {
   )
 }
 
-const renovationImageFolder = 'media/projects/herzliya-pituach/'
 
 function ProjectsPage() {
-  const [category, setCategory] = useState('הכל')
+  const [category, setCategory] = useState('כל התמונות')
+  useEffect(() => {
+    function redirectLegacyProject() {
+      const match = projectCases.find((project) => window.location.hash === `#${project.id}`)
+      if (match) window.location.replace(caseHref(match))
+    }
+    redirectLegacyProject()
+    window.addEventListener('hashchange', redirectLegacyProject)
+    return () => window.removeEventListener('hashchange', redirectLegacyProject)
+  }, [])
+  const types = ['חלונות', 'ויטרינות והזזה', 'דלתות וזכוכית', 'תריסים והצללה']
+  const projectImages = new Set(projectCases.flatMap((project) => project.photos.map((photo) => photo.image)))
   const taggedItems = sortByOrder(galleryItems)
-    .filter((item) => !item.image.startsWith(renovationImageFolder) && item.image !== pages[routes.home].hero.image)
-    .map((item) => ({ ...item, category: item.category || 'מודרני' }))
-  const categories = ['הכל', ...new Set(taggedItems.map((item) => item.category))]
-  const items = category === 'הכל' ? taggedItems : taggedItems.filter((item) => item.category === category)
+    .filter((item) => types.includes(item.category) && !projectImages.has(item.image))
+    .sort((a, b) => types.indexOf(a.category) - types.indexOf(b.category))
+  const categories = ['כל התמונות', ...types.filter((type) => taggedItems.some((item) => item.category === type))]
+  const items = category === 'כל התמונות' ? taggedItems : taggedItems.filter((item) => item.category === category)
 
   return (
     <>
@@ -639,7 +692,7 @@ function ProjectsPage() {
         {projectCases.map((project) => <ProjectCase project={project} key={project.id} />)}
       </div>
       <section className="section section-light">
-        <SectionTitle title="פרטים מהשטח" />
+        <SectionTitle title="חלונות ופתחים" align="start" />
         <div className="project-filters" aria-label="סינון תמונות לפי סוג עבודה">
           {categories.map((item) => (
             <button
@@ -652,7 +705,7 @@ function ProjectsPage() {
             </button>
           ))}
         </div>
-        <ProjectGrid items={items} showCaptions={false} />
+        <ProjectGrid items={items} showCaptions={false} nameImages />
       </section>
       <ContactCta />
     </>
@@ -660,52 +713,90 @@ function ProjectsPage() {
 }
 
 
-function ProjectCase({ project }) {
-  const [open, setOpen] = useState(false)
-  useEffect(() => {
-    function openFromHash() {
-      if (window.location.hash === `#${project.id}`) setOpen(true)
-    }
-    openFromHash()
-    window.addEventListener('hashchange', openFromHash)
-    return () => window.removeEventListener('hashchange', openFromHash)
-  }, [project.id])
-  const [first, ...rest] = project.photos
-  return (
-    <details className="portfolio-case" id={project.id} open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
-      <summary>
-        <ProjectPhoto item={first} sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 45vw, 360px" />
-        <div>
-          <h2>{project.title}</h2>
-          <p>{project.text}</p>
-          <span className="portfolio-expand"><span className="portfolio-open-label">לכל תמונות הפרויקט</span><span className="portfolio-close-label">סגירת האלבום</span><ArrowLeft aria-hidden="true" /></span>
-        </div>
-      </summary>
-      <div className="case-photo-grid portfolio-photos">
-        {rest.map((photo) => (
-          <figure key={photo.image} className={photo.height > photo.width ? 'case-photo-portrait' : undefined}>
-            <ProjectPhoto item={photo} sizes="(max-width: 700px) calc(100vw - 2rem), 46vw" />
-          </figure>
-        ))}
+function usePhotoViewer(items, showName = false) {
+  const dialog = useRef(null)
+  const lastTrigger = useRef(null)
+  const [selected, setSelected] = useState(0)
+  const heading = useId()
+  const active = items[selected] || items[0]
+  function openAt(index, event) {
+    lastTrigger.current = event.currentTarget
+    setSelected(index)
+    if (!dialog.current.open) dialog.current.showModal()
+  }
+  function move(delta) {
+    setSelected((index) => (index + delta + items.length) % items.length)
+  }
+  const modal = (
+    <dialog ref={dialog} className="ed-photo-dialog" aria-labelledby={heading}
+      onClose={() => lastTrigger.current?.focus({ preventScroll: true })}>
+      <div className="ed-photo-toolbar">
+        <strong id={heading}>{showName && active?.title ? active.title : 'צפייה בתמונה'}</strong>
+        <button type="button" onClick={() => dialog.current.close()} aria-label="סגירת תמונה"><X aria-hidden="true" /></button>
       </div>
-    </details>
+      {active ? <img src={asset(active.image)} alt={active.alt} loading="lazy" /> : null}
+      {items.length > 1 ? <div className="ed-photo-navigation">
+        <button type="button" onClick={() => move(-1)}>התמונה הקודמת</button>
+        <button type="button" onClick={() => move(1)}>התמונה הבאה</button>
+      </div> : null}
+    </dialog>
+  )
+  return { openAt, openFirst: (event) => openAt(0, event), modal }
+}
+
+function PhotoTile({ item, sizes, onClick }) {
+  return <button type="button" className="ed-photo-tile" onClick={onClick} aria-label={`הגדלת תמונה: ${item.alt}`}>
+    <ProjectPhoto item={item} sizes={sizes} />
+    <span className="ed-photo-mark" aria-hidden="true"><ZoomIn /></span>
+  </button>
+}
+
+function ProjectCase({ project }) {
+  return (
+    <article className="portfolio-case ed-project-case" id={project.id}>
+      <a className="ed-case-head ed-case-link" href={caseHref(project)}>
+        <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 45vw, 360px" />
+        <div><h2>{project.title}</h2><p>{project.text}</p></div>
+        <ChevronLeft aria-hidden="true" />
+      </a>
+    </article>
   )
 }
 
-function ProjectGrid({ items, showCaptions = true }) {
+function ProjectDetailPage({ project }) {
+  return (
+    <>
+      <section className="editorial-intro ed-project-detail">
+        <a className="text-link" href={href(routes.projects)}>חזרה לבתים <ArrowLeft aria-hidden="true" /></a>
+        <h1>{project.title}</h1>
+        <p>{project.text}</p>
+      </section>
+      <section className="section product-examples" aria-label="תמונות הבית">
+        <ProjectGrid items={project.photos} showCaptions={false} />
+      </section>
+      <ContactCta />
+    </>
+  )
+}
+
+function ProjectGrid({ items, showCaptions = true, nameImages = false }) {
+  const viewer = usePhotoViewer(items, nameImages)
   if (!items.length) {
     return <p className="project-empty">אין תמונות זמינות בקטגוריה הזו כרגע.</p>
   }
 
   return (
-    <div className="project-grid">
-      {items.map((item) => (
-        <figure key={item.image}>
-          <img src={asset(item.image)} alt={item.alt} loading="lazy" />
-          {showCaptions ? <figcaption>{item.title}</figcaption> : null}
-        </figure>
-      ))}
-    </div>
+    <>
+      <div className="project-grid">
+        {items.map((item, index) => (
+          <figure key={item.image}>
+            <PhotoTile item={item} onClick={(event) => viewer.openAt(index, event)} />
+            {showCaptions ? <figcaption>{item.title}</figcaption> : null}
+          </figure>
+        ))}
+      </div>
+      {viewer.modal}
+    </>
   )
 }
 
@@ -757,7 +848,7 @@ function ProcessPage() {
     <>
       <section className="editorial-intro">
         <h1>תהליך העבודה</h1>
-        <p>מה אתם שולחים, מה אנחנו בודקים, ומתי אפשר לעבור לייצור ולהתקנה.</p>
+        <p>מה שולחים בהתחלה, מה בודקים בשטח ומה צריך לסגור לפני הייצור וההתקנה.</p>
       </section>
       <ProcessSection />
       <ArticleLinks items={articles.slice(0, 2)} title="לפני ששולחים תוכניות" />
@@ -870,10 +961,10 @@ function ContactPage() {
   return (
     <section className="contact-direct section">
       <div>
-        <h1>הצעת מחיר או פגישת ייעוץ</h1>
-        <p>יש לכם תוכנית אלומיניום או מפרט? שלחו אותם בוואטסאפ לקבלת הצעת מחיר. אין עדיין תוכנית? אפשר לתאם פגישת ייעוץ.</p>
+        <h1>הצעת מחיר או שיחת ייעוץ</h1>
+        <p>יש לכם תוכנית אלומיניום או מפרט? שלחו לנו בוואטסאפ להצעת מחיר. עוד אין תוכנית? אפשר לתאם שיחת ייעוץ.</p>
         <CtaActions />
-        <p className="contact-direct-note">הכפתור פותח שיחה. ההודעה לא נשלחת עד שלוחצים על שליחה בוואטסאפ.</p>
+        <p className="contact-direct-note">ההודעה תישלח רק אחרי שתלחצו על שליחה בוואטסאפ.</p>
       </div>
       <aside>
         <h2>פרטי קשר</h2>
@@ -915,7 +1006,7 @@ function Footer({ contactInPage }) {
       <a key={item.route} href={href(item.route)}>{item.label}</a>
     ))}</nav>
     <div className="ed-foot-contact">
-      {contactInPage ? null : <p>יש תוכנית? שלחו אותה להצעת מחיר או תאמו פגישת ייעוץ.</p>}
+      {contactInPage ? null : <p>שלחו תוכנית להצעת מחיר או תאמו שיחת ייעוץ.</p>}
       <CtaActions showWhatsApp={!contactInPage} />
     </div>
   </footer>

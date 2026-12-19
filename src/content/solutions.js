@@ -7,7 +7,7 @@ export const trustItems = [
 
 export const solutionsIntro = {
   "title": "מוצרים ופתרונות",
-  "subtitle": "תחומי העבודה המרכזיים של אשבל: פתחים, הצללות, פתרונות היקפיים ושירותי מפעל לפי תוכנית, מידה או מפרט."
+  "subtitle": "תחומי העבודה המרכזיים של אשבל: חלונות, דלתות, הצללה, מסתורי כביסה ושירותי מפעל לפי תוכנית, מידה או מפרט."
 }
 
 export const solutions = [
@@ -236,7 +236,7 @@ export const solutions = [
     "seoTitle": "מסתורי כביסה מאלומיניום ופתרונות חוץ | אשבל",
     "showHeroImage": false,
     "slug": "פתרונות-היקפיים-מאלומיניום",
-    "title": "פתרונות היקפיים מאלומיניום",
+    "title": "מסתורי כביסה ופתרונות חוץ",
     "displayTitle": "מסתורי כביסה ופתרונות חוץ",
     "text": "מסתורי כביסה מאלומיניום לפי מידה. בנוסף: חיפויי קירות, מסתורי מזגנים ודודים, סגירות חוץ, מעקות זכוכית, מקלחונים ופרטי אלומיניום משלימים.",
     "image": "media/projects/modern-facade-black-aluminum.webp",
@@ -278,20 +278,7 @@ export const solutions = [
     "order": 5,
     "showOnHome": true,
     "legacySlugs": [],
-    "gallery": [
-      {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-exterior-renovation-01.jpg",
-        "alt": "חזית בית פרטי בשיפוץ עם ויטרינות ותריסי אלומיניום כהים, תמונה 1",
-        "title": "חזית בית בשלב ביצוע",
-        "order": 1
-      },
-      {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-vitrine-shutters-03.jpg",
-        "alt": "ויטרינת אלומיניום ותריסים חומים בחזית בית פרטי, תמונה 2",
-        "title": "ויטרינות ותריסים חיצוניים",
-        "order": 2
-      }
-    ],
+    "gallery": [],
   },
   {
     "id": "factory",
@@ -423,7 +410,7 @@ export const factoryLink = {
 
 export const processIntro = {
   "title": "מהתוכנית לשטח",
-  "subtitle": "תהליך עבודה שמתחיל בבדיקה של החומר הקיים וממשיך לייצור, התקנה או אספקה לפי צורך."
+  "subtitle": "מבקשת המחיר ועד ההתקנה או האספקה: מה קורה בכל שלב."
 }
 
 export const processSteps = [

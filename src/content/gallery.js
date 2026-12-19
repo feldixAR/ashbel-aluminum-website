@@ -16,7 +16,7 @@ function projectPhotos(folder, photos) {
 
 export const petahTikvaProject = {
   title: 'בית פרטי בפתח תקווה',
-  text: 'חלונות עם מסגרות כהות וצלונים. בתמונות: הסלון, המטבח, חלל המדרגות וחדר השינה.',
+  text: 'בבית הזה התקנו חלונות במסגרות כהות, עם צלונים שאפשר לכוון דרך אפליקציה בטלפון.',
   photos: projectPhotos('petah-tikva', [
     ['living-dining', 1184, 848, 'חלונות בסלון ובפינת האוכל', 'סלון, פינת אוכל ומטבח בחלל פתוח עם חלונות בעלי מסגרות כהות'],
     ['kitchen-overview', 1152, 864, 'המטבח מזווית רחבה', 'מטבח עם אי וחלונות במסגרות כהות לאורך משטח העבודה'],
@@ -48,20 +48,36 @@ export const courtyardHomeProject = {
 
 export const herzliyaRenovationProject = {
   title: 'בית בשיפוץ בהרצליה',
-  text: 'מבט על חזית הבית, הוויטרינה עם ארגז התריס החיצוני וחלונות חדר הרחצה במהלך השיפוץ.',
-  photos: projectPhotos('herzliya-renovation', [
+  text: 'במהלך השיפוץ התקנו ויטרינות, חלונות ותריסים. בתמונות רואים את החזית, את ההתקנה ואת הפרטים בתוך הבית.',
+  photos: [
+    ...projectPhotos('herzliya-renovation', [
     ['exterior', 1440, 1017, 'חזית הבית בשיפוץ', 'חזית בית לבנה בשיפוץ עם חלונות וויטרינות במסגרות כהות'],
     ['exterior-shutter-box', 1440, 979, 'ויטרינה עם ארגז תריס חיצוני', 'ויטרינה כהה רחבה וארגז תריס חיצוני בגוון חום מעליה'],
     ['bathroom-windows', 1100, 1440, 'חלונות צרים בחדר הרחצה', 'שני חלונות צרים עם מסגרות כהות בחדר רחצה במהלך שיפוץ'],
-  ]),
+    ]),
+    {"image": "media/site/herzliya-installation.webp", "width": 1440, "height": 864, "title": "התקנת ויטרינות", "alt": "צוות אשבל מתקין ויטרינות בחלל המרכזי בבית בהרצליה", "mediumImage": "media/site/herzliya-installation-640.webp"},
+    {"image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02.jpg", "width": 1800, "height": 1125, "title": "ויטרינה מהחלל המרכזי", "alt": "ויטרינה רחבה לחצר במבט מתוך הבית במהלך השיפוץ"},
+    {"image": "media/projects/herzliya-pituach/herzliya-pituach-horizontal-window-06.jpg", "width": 1600, "height": 1000, "title": "חלונות אופקיים", "alt": "חלון אופקי במסגרות כהות לצד חלון נוסף במהלך השיפוץ"},
+    {"image": "media/projects/herzliya-pituach/herzliya-pituach-interior-shutters-05.jpg", "width": 1800, "height": 1125, "title": "חלונות ותריסים מתוך הבית", "alt": "חלונות עם תריסים בשני קירות של חדר במהלך השיפוץ"},
+    {"image": "media/projects/herzliya-pituach/herzliya-pituach-shutter-front-04.jpg", "width": 1600, "height": 1050, "title": "תריס גלילה בחזית", "alt": "תריס גלילה חום בחזית עם ארגז גלוי מעליו"},
+  ],
 }
 
 export const galleryItems = [
   {
+    image: 'media/projects/home-step-04-tilt-window.webp',
+    alt: 'חלון קיפ פתוח עם מסגרת כהה וזכוכית חלבית',
+    title: 'חלון קיפ',
+    category: 'חלונות',
+    order: 0,
+    featured: false,
+    showOnHome: false,
+  },
+  {
     "image": "media/projects/hero-wide-openings.webp",
     "alt": "ויטרינות אלומיניום כהות במפתח רחב בבית פרטי",
     "title": "ויטרינות אלומיניום במפתחים רחבים",
-    "category": "מודרני",
+    "category": "ויטרינות והזזה",
     "order": 1,
     "featured": true,
     "showOnHome": true
@@ -70,7 +86,7 @@ export const galleryItems = [
     "image": "media/projects/large-sliding-vitrine.webp",
     "alt": "ויטרינה לבנה רחבה בחלל מגורים",
     "title": "ויטרינת הזזה לבנה",
-    "category": "מודרני",
+    "category": "ויטרינות והזזה",
     "order": 2,
     "featured": true,
     "showOnHome": true
@@ -79,16 +95,16 @@ export const galleryItems = [
     "image": "media/projects/sliding-vitrine-balcony.webp",
     "alt": "ויטרינת הזזה כהה ביציאה למרפסת",
     "title": "ויטרינת הזזה ביציאה למרפסת",
-    "category": "מודרני",
+    "category": "ויטרינות והזזה",
     "order": 3,
     "featured": true,
     "showOnHome": true
   },
   {
     "image": "media/projects/ribbed-glass-door.webp",
-    "alt": "דלת אלומיניום שחורה עם זכוכית מחוספסת",
-    "title": "דלת אלומיניום עם זכוכית מחוספסת",
-    "category": "כפרי / בלגי",
+    "alt": "דלת אלומיניום שחורה עם זכוכית מחורצת",
+    "title": "דלת אלומיניום עם זכוכית מחורצת",
+    "category": "דלתות וזכוכית",
     "order": 5,
     "featured": false,
     "showOnHome": true
@@ -97,7 +113,7 @@ export const galleryItems = [
     "image": "media/projects/belgian-partition.webp",
     "alt": "מחיצת אלומיניום שחורה בסגנון בלגי",
     "title": "מחיצת אלומיניום בסגנון בלגי",
-    "category": "כפרי / בלגי",
+    "category": "דלתות וזכוכית",
     "order": 6,
     "featured": false,
     "showOnHome": true
@@ -115,7 +131,7 @@ export const galleryItems = [
     "image": "media/projects/narrow-window-stone.webp",
     "alt": "חלון אלומיניום צר בגוון אנתרציט בקיר אבן",
     "title": "חלון צר בקיר אבן",
-    "category": "פתרונות היקפיים",
+    "category": "חלונות",
     "order": 8,
     "featured": false,
     "showOnHome": false
@@ -177,8 +193,8 @@ export const galleryItems = [
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg",
     "alt": "תקריב של שלבי רפפה מאלומיניום בגוון כהה, תמונה 7",
-    "title": "פרט רפפה מאלומיניום",
-    "category": "הצללה",
+    "title": "רפפה מאלומיניום במצב פתוח",
+    "category": "תריסים והצללה",
     "order": 13,
     "featured": false,
     "showOnHome": false
