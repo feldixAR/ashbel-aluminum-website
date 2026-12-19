@@ -869,6 +869,10 @@ function AboutPage() {
         </div>
         <a className="text-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
       </section>
+      <section className="section decision-section">
+        <h2>יבוא ישיר ותקינה</h2>
+        <p>אנחנו מייבאים מוצרים ישירות. לפי הדגם שנבחר לפרויקט אפשר לעיין במסמכים המעידים על התאמתו לדרישות התקינה הישראלית הרלוונטיות לו.</p>
+      </section>
       <ContactCta />
     </>
   )
