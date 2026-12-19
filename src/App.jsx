@@ -485,7 +485,7 @@ function HomePage() {
         <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) 100vw, 55vw" />
         <div className="ed-info">
           <h2>אנשי מקצוע עם ניסיון בשטח</h2>
-          <p>לפני הייצור נבדוק מה מתאים לכל פתח ונמדוד באתר. במסירה נעבור איתכם על הפתיחה, הסגירה והגימור.</p>
+          <p>לבתים פרטיים ולבנייני מגורים, מתחילים מאותה נקודה: עוברים על התוכנית, בודקים מה מתאים לכל פתח ומפרטים מה כלול בהצעה.</p>
           <div className="ed-info-links"><a className="ed-line" href={href(routes.about)}>אודותינו</a><a className="ed-line" href={href(routes.process)}>שלבי העבודה</a></div>
         </div>
       </section>
@@ -587,10 +587,18 @@ function SystemsPage() {
 }
 
 function ProductPage({ solution }) {
+  const isVitrinePage = solution.id === 'modern'
+  const cover = isVitrinePage ? courtyardHomeProject.photos[0] : null
+  const gallery = isVitrinePage
+    ? ['window-lower-fixed-panel.webp', 'home-step-04-tilt-window.webp'].map((image) => galleryItems.find((item) => item.image.endsWith('/' + image))).filter(Boolean)
+    : sortByOrder(solution.gallery || [])
+  const preferredGuides = isVitrinePage
+    ? ['עומק-פתח-מסילות-רשת-ותריס', 'סוגי-פרופילים-ופתחים-המדריך-המלא-לבחירה-חכמה-בבית-הפרטי', 'סדרות-קליל-לפי-פתח'].map(getArticle).filter(Boolean)
+    : solution.id === 'belgian' ? [getArticle('סדרות-קליל-לפי-פתח')].filter(Boolean) : []
   const shutterPhoto = solution.id === 'shading' ? herzliyaRenovationProject.photos[1] : null
   const options = sortByOrder(solution.options || [])
-  const relatedArticles = articles.filter((article) => article.productSlugs?.includes(solution.slug)).slice(0, 3)
-  const dedupedGallery = sortByOrder(solution.gallery || []).filter((item, index, all) =>
+  const relatedArticles = [...new Set([...preferredGuides, ...articles.filter((article) => article.productSlugs?.includes(solution.slug))])].slice(0, 3)
+  const dedupedGallery = gallery.filter((item, index, all) =>
     item.image !== solution.image && all.findIndex((entry) => entry.image === item.image) === index,
   )
   return (
@@ -598,10 +606,10 @@ function ProductPage({ solution }) {
       {solution.image && solution.showHeroImage !== false ? (
         <>
           <section className="ed-hero ed-internal">
-            <img className="ed-heroimage" src={asset(shutterPhoto?.image || solution.image)} alt={shutterPhoto?.alt || solution.alt} fetchPriority="high" />
-            <div className="ed-hero-inner"><h1>{shutterPhoto ? 'תריסים והצללה' : solution.title}{shutterPhoto ? <small>תריסי גלילה חשמליים עם ארגז סמוי או חיצוני</small> : null}</h1><WhatsAppLink message={whatsappMessages.plans} /></div>
+            <img className="ed-heroimage" src={asset(cover?.image || shutterPhoto?.image || solution.image)} srcSet={cover ? `${asset(cover.mediumImage)} 640w, ${asset(cover.image)} ${cover.width}w` : undefined} sizes={cover ? '100vw' : undefined} alt={cover?.alt || shutterPhoto?.alt || solution.alt} fetchPriority="high" />
+            <div className="ed-hero-inner"><h1>{shutterPhoto ? 'תריסים והצללה' : cover ? 'ויטרינות הזזה וחלונות אלומיניום' : solution.title}{shutterPhoto ? <small>תריסי גלילה חשמליים עם ארגז סמוי או חיצוני</small> : null}</h1><WhatsAppLink message={whatsappMessages.plans} /></div>
           </section>
-          <div className="ed-product-caption ed-wrap"><a className="ed-line" href={href(routes.systems)}>למוצרים ←</a>{shutterPhoto ? <span>ויטרינה עם ארגז תריס חיצוני, הרצליה</span> : solution.imageCaption ? <span>{solution.imageCaption}</span> : null}</div>
+          <div className="ed-product-caption ed-wrap"><a className="ed-line" href={href(routes.systems)}>למוצרים ←</a>{cover ? <a href={caseHref(projectCases[1])}>לתמונות מהבית עם הפרופיל הבלגי</a> : shutterPhoto ? <a href={caseHref(projectCases[2])}>ויטרינה עם ארגז תריס חיצוני, הרצליה</a> : solution.imageCaption ? <span>{solution.imageCaption}</span> : null}</div>
           {shutterPhoto ? <section className="ed-product-copy ed-wrap">
             <h2>מה נכנס בפתח?</h2>
             <div>
@@ -625,6 +633,11 @@ function ProductPage({ solution }) {
           {options.map((option) => (
             <article id={option.id} key={option.id || option.title} className="product-option-row">
               <div><h3>{option.title}</h3><p>{option.text}</p></div>
+              {option.id === 'modern-windows' && dedupedGallery.length ? (
+                <div className="product-window-examples" aria-label="חלון עם קבוע תחתון וחלון קיפ">
+                  <ProjectGrid items={dedupedGallery} showCaptions={false} nameImages />
+                </div>
+              ) : null}
               {option.image && option.image !== solution.image && !dedupedGallery.some((item) => item.image === option.image) ? (
                 <img src={asset(option.image)} alt={option.alt} width="144" height="104" loading="lazy" />
               ) : null}
@@ -650,7 +663,7 @@ function ProductPage({ solution }) {
         <ul className="plain-checks">{solution.checks.map((item) => <li key={item}>{item}</li>)}</ul>
         {solution.includes?.length ? <p className="decision-includes">פרטים לתיאום: {solution.includes.join(' · ')}</p> : null}
       </section>
-      {dedupedGallery.length ? (
+      {!isVitrinePage && dedupedGallery.length ? (
         <section className="section product-examples" aria-label="תמונות מהעבודה">
           <ProjectGrid items={dedupedGallery} showCaptions={false} />
           <a className="text-link" href={href(routes.projects)}>תמונות מהשטח <ArrowLeft aria-hidden="true" /></a>
@@ -805,6 +818,11 @@ function ProjectDetailPage({ project }) {
       <section className="section product-examples" aria-label="תמונות הבית">
         <ProjectGrid items={project.photos} showCaptions={false} />
       </section>
+      <div className="section inline-links project-product-links" aria-label="מוצרים שמופיעים בבית">
+        {project.id === 'petah-tikva' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>על אפשרויות הצללה <ArrowLeft aria-hidden="true" /></a> : null}
+        {project.id === 'belgian-home' ? <a href={`${href(`${routes.systems}/סגנון-מודרני`)}#wide-vitrines`}>מה בודקים בוויטרינה ליציאה לחצר <ArrowLeft aria-hidden="true" /></a> : null}
+        {project.id === 'herzliya' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>ארגז תריס חיצוני או סמוי <ArrowLeft aria-hidden="true" /></a> : null}
+      </div>
       <ContactCta />
     </>
   )
@@ -853,7 +871,7 @@ function AboutPage() {
         <div>
           <h1>אודותינו</h1>
           <p>אנחנו מביאים ותק וניסיון בייצור ובהתקנה של חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים.</p>
-          <p>יש תוכנית? נעבור עליה יחד. אין עדיין? אפשר להתחיל בשיחה. לפני הייצור נסביר מה מתאים לפתחים שלכם ומה כלול בהצעה.</p>
+          <p>בבית פרטי או בבניין מגורים, אנחנו עוברים על התוכנית והמפרט לפני שמכינים הצעה. בהצעה מפרטים לפי פתחים מה כלול, ומה עוד צריך להחליט או לתאם בשטח.</p>
         </div>
         <figure>
           <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 44vw" />
@@ -1020,7 +1038,7 @@ function ContactPage() {
     <section className="contact-direct section">
       <div>
         <h1>הצעת מחיר או שיחת ייעוץ</h1>
-        <p>יש לכם תוכנית אלומיניום או מפרט? שלחו לנו בוואטסאפ להצעת מחיר. עוד אין תוכנית? אפשר לתאם שיחת ייעוץ.</p>
+        <p>{sharedCta.text}</p>
         <CtaActions />
         <p className="contact-direct-note">ההודעה תישלח רק אחרי שתלחצו על שליחה בוואטסאפ.</p>
       </div>
@@ -1064,7 +1082,7 @@ function Footer({ contactInPage }) {
       <a key={item.route} href={href(item.route)}>{item.label}</a>
     ))}</nav>
     <div className="ed-foot-contact">
-      {contactInPage ? null : <p>שלחו תוכנית להצעת מחיר או תאמו שיחת ייעוץ.</p>}
+      {contactInPage ? null : <p>{sharedCta.text}</p>}
       <CtaActions showWhatsApp={!contactInPage} />
     </div>
   </footer>

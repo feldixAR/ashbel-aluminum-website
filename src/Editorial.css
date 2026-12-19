@@ -274,3 +274,30 @@
   }
   .ed-feature-caption { position: static; padding: .65rem var(--margin); background: transparent; }
 }
+
+
+.decision-list #modern-windows { display: block; }
+.product-window-examples {
+  margin-block-start: .85rem;
+  width: 100%;
+  max-width: 38rem;
+}
+.product-window-examples .project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.product-window-examples .project-grid img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
+#sliding-systems > img { object-fit: contain; aspect-ratio: auto; }
+.ed-product-caption a:not(.ed-line) { text-decoration: underline; text-underline-offset: .2em; }
+.project-product-links {
+  padding-block-start: 0;
+}
+@media (max-width: 480px) {
+  .product-window-examples .project-grid { grid-template-columns: 1fr; }
+}
