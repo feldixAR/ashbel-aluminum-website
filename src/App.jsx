@@ -182,7 +182,7 @@ function App() {
   const immersive = route === routes.home || solutions.some((item) => route === productRoute(item) && item.image && item.showHeroImage !== false)
 
   return (
-    <div className="site-shell">
+    <div className={`site-shell${[routes.home, routes.systems].includes(route) ? " reference-sketch" : ""}`}>
       <BrandFilters />
       {page.isEditor ? null : <a className="ed-skip" href="#main-content">דילוג לתוכן הראשי</a>}
       {page.isEditor ? null : <Header route={route} immersive={immersive} />}
@@ -374,13 +374,22 @@ function Header({ route, immersive }) {
   const dialog = useRef(null)
   const trigger = useRef(null)
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const onHome = route === routes.home
+  useEffect(() => {
+    if (!onHome) return
+    const sync = () => setScrolled(window.scrollY > 40)
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+    return () => window.removeEventListener('scroll', sync)
+  }, [onHome])
   const close = () => dialog.current?.close()
   const links = (items, mobile = false) => items.map((item) => (
     <a key={item.route} href={href(item.route)} onClick={mobile ? close : undefined} aria-current={route === item.route ? 'page' : undefined}>{item.label}</a>
   ))
 
   return (
-    <header className={`ed-head${immersive ? ' ed-overlay' : ''}`}>
+    <header className={`ed-head${immersive ? ' ed-overlay' : ''}${onHome ? ' ed-head-home' : ''}${onHome && scrolled ? ' ed-head-docked' : ''}`}>
       <Brand light={immersive} />
       <nav className="ed-desktop-nav" aria-label="ניווט ראשי">{links(editorialNav)}</nav>
       <div className="ed-head-tools">
@@ -445,15 +454,30 @@ function HomePage() {
           </div>
         </div>
       </section>
-      <section className="ed-items ed-wrap" id="products">
+      <section className="ed-items ed-wrap sketch-products" id="products">
         <h2>מוצרים</h2>
-        <ul className="ed-list">
+        <ul className="ed-list sketch-mobile-products">
           {getProductFinder().map((group) => {
             const entry = group.links[0]
             return <li key={group.id}><a href={`${href(`${routes.systems}/${entry.slug}`)}${entry.anchor ? `#${entry.anchor.replace(/^#/, '')}` : ''}`}><ProductThumbnail kind={group.id} /><span>{group.id === 'outdoors' ? 'מסתורי כביסה' : group.title}</span><ChevronLeft aria-hidden="true" /></a></li>
           })}
           <li className="ed-list-all"><a href={href(routes.systems)}>כל המוצרים <ChevronLeft aria-hidden="true" /></a></li>
         </ul>
+        <ul className="sketch-tiles">
+          {getProductFinder().map((group) => {
+            const entry = group.links[0]
+            return <li key={group.id} data-kind={group.id}>
+              <a href={`${href(`${routes.systems}/${entry.slug}`)}${entry.anchor ? `#${entry.anchor.replace(/^#/, '')}` : ''}`}>
+                <img src={asset(group.id === 'shading' ? 'media/projects/herzliya-pituach/herzliya-pituach-louver-closeup-10.jpg' : productThumbnails[group.id] || productThumbnails.outdoor)} alt="" loading="lazy" width="480" height="330" />
+                <span className="sketch-tile-caption">
+                  <strong>{group.id === 'outdoors' ? 'מסתורי כביסה' : group.title}</strong>
+                  <span className="sketch-outline" aria-hidden="true">צפייה</span>
+                </span>
+              </a>
+            </li>
+          })}
+        </ul>
+        <a className="sketch-all sketch-outline" href={href(routes.systems)}>כל המוצרים</a>
       </section>
       <section className="ed-chapter" id="works">
         <div className="ed-rail">
@@ -468,7 +492,7 @@ function HomePage() {
           <PhotoTile item={project.photos[featureIndex]} sizes="(max-width: 760px) 100vw, 66vw" onClick={(event) => viewer.openAt(featureIndex, event)} />
           <div className="ed-feature-caption">
             <span aria-live="polite">{project.title}</span>
-            <a href={caseHref(project)}>לתמונות מהבית</a>
+            <a className="ed-feature-link" href={caseHref(project)}>תמונות נוספות <ChevronLeft aria-hidden="true" /></a>
           </div>
           {viewer.modal}
         </div>
@@ -546,7 +570,7 @@ function SystemsPage() {
         <h1>מוצרי אלומיניום</h1>
         <p>בחרו מה אתם מחפשים: חלון, ויטרינה, דלת, תריס או מסתור כביסה. לכל מוצר יש הסבר על האפשרויות ומה כדאי לבדוק לפני שמזמינים.</p>
       </section>
-      <section className="section product-finder" aria-label="מוצרים לפי שימוש">
+      <section className="section product-finder sketch-finder" aria-label="מוצרים לפי שימוש">
         {groups.map((group) => (
           <div key={group.id} id={group.id} className="product-finder-row">
             <h2><ProductThumbnail kind={group.id} />{group.title}</h2>
@@ -1175,8 +1199,7 @@ function Footer({ contactInPage }) {
         </div>
         {contactInPage ? null : (
           <div className="ed-foot-contact">
-            <h2>הצעת מחיר או שיחת ייעוץ</h2>
-            <p>{sharedCta.text}</p>
+            <h2>צור קשר</h2>
             <CtaActions />
           </div>
         )}
