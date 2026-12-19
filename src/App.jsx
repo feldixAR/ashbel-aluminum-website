@@ -350,7 +350,7 @@ function Brand({ onClick }) {
 }
 
 const editorialNav = [
-  { label: 'תיק עבודות', route: routes.projects },
+  { label: 'מהשטח', route: routes.projects },
   { label: 'מוצרים', route: routes.systems },
   { label: 'מרכז ידע', route: routes.knowledge },
   { label: 'אודותינו', route: routes.about },
@@ -413,22 +413,6 @@ function HomePage() {
           </div>
         </div>
       </section>
-      <section className="ed-chapter" id="works">
-        <div className="ed-rail">
-          <span className="ed-kicker">תיק עבודות</span>
-          <h2>עבודות לדוגמה</h2>
-          <ol>{featuredCases.map((item, index) => (
-            <li key={item.id}><button type="button" aria-pressed={selected === index} aria-controls="ed-feature" onClick={() => setSelected(index)}>
-              <span aria-hidden="true">0{index + 1}</span><strong>{item.title}</strong>
-            </button></li>
-          ))}</ol>
-          <a className="ed-all" href={href(routes.projects)}>לתיק העבודות המלא</a>
-        </div>
-        <a className="ed-feature" id="ed-feature" data-project={project.id} href={caseHref(project)}>
-          <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) 100vw, 66vw" />
-          <span aria-live="polite">{project.title}</span>
-        </a>
-      </section>
       <section className="ed-items ed-wrap" id="products">
         <div><span className="ed-kicker">מוצרים</span><h2>מערכות ופתרונות</h2></div>
         <ul className="ed-list">
@@ -438,6 +422,20 @@ function HomePage() {
           })}
           <li><a href={href(routes.systems)}>לכל הפתרונות</a></li>
         </ul>
+      </section>
+      <section className="ed-chapter" id="works">
+        <div className="ed-rail">
+          <h2>מהשטח</h2>
+          <ol>{featuredCases.map((item, index) => (
+            <li key={item.id}><button type="button" aria-pressed={selected === index} aria-controls="ed-feature" onClick={() => setSelected(index)}>
+              <span aria-hidden="true">0{index + 1}</span><strong>{item.title}</strong>
+            </button></li>
+          ))}</ol>
+        </div>
+        <a className="ed-feature" id="ed-feature" data-project={project.id} href={caseHref(project)}>
+          <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) 100vw, 66vw" />
+          <span aria-live="polite">{project.title}</span>
+        </a>
       </section>
       <section className="ed-information" id="about">
         <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) 100vw, 55vw" />
@@ -610,9 +608,9 @@ function ProductPage({ solution }) {
       </section>
       {dedupedGallery.length ? (
         <section className="section product-examples">
-          <h2>דוגמאות לעבודות אלומיניום</h2>
+          <h2>פרטים מהשטח</h2>
           <ProjectGrid items={dedupedGallery} showCaptions={false} />
-          <a className="text-link" href={href(routes.projects)}>לתיק העבודות <ArrowLeft aria-hidden="true" /></a>
+          <a className="text-link" href={href(routes.projects)}>תמונות מהשטח <ArrowLeft aria-hidden="true" /></a>
         </section>
       ) : null}
       {relatedArticles.length ? <ArticleLinks items={relatedArticles} title="כדאי לבדוק לפני שמזמינים" /> : null}
@@ -634,14 +632,14 @@ function ProjectsPage() {
   return (
     <>
       <section className="editorial-intro">
-        <h1>תיק עבודות</h1>
-        <p>בתים שביצענו בהם עבודות אלומיניום. בחרו פרויקט כדי לראות את התמונות המלאות.</p>
+        <h1>מהשטח</h1>
+        <p>כמה בתים שעבדנו בהם, מההתקנה ועד לפרטים הקטנים בגמר.</p>
       </section>
       <div className="section portfolio-cases">
         {projectCases.map((project) => <ProjectCase project={project} key={project.id} />)}
       </div>
       <section className="section section-light">
-        <SectionTitle title="דוגמאות לעבודות אלומיניום" />
+        <SectionTitle title="פרטים מהשטח" />
         <div className="project-filters" aria-label="סינון תמונות לפי סוג עבודה">
           {categories.map((item) => (
             <button
