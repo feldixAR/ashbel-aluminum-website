@@ -1,4 +1,4 @@
-import { FamilyPage, FamilyMenu, ProductFamilyPage, SeriesFacts } from './Family'
+import { FamilyPage, FamilyMenu, ProductFamilyPage, SeriesFacts, SeriesStyleLabel, SeriesTechnicalData } from './Family'
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   Accessibility,
@@ -1057,6 +1057,7 @@ function ArticleLinks({ items, title = 'מדריכים קשורים', products =
 
 function ArticlePage({ article }) {
   const related = (article.related || []).map(getArticle).filter(Boolean)
+  const sources = article.sources?.filter(({href: source}) => !/(^|\.)klil\.co\.il$/i.test(new URL(source).hostname))
   const products = (article.productSlugs || []).map((slug) => solutions.find((item) => item.slug === slug)).filter(Boolean)
   if (article.seriesGroups?.length) return <SeriesGuide article={article} related={related} products={products} />
   return (
@@ -1082,10 +1083,10 @@ function ArticlePage({ article }) {
           </section>
         ))}
       </article>
-      {article.sources?.length ? (
+      {sources?.length ? (
         <section className="section related-content article-sources">
           <h2>קישורים למפרטי היצרן</h2>
-          <ul>{article.sources.map((source) => <li key={source.href}><a href={source.href}>{source.label}<ArrowLeft aria-hidden="true" /></a></li>)}</ul>
+          <ul>{sources.map((source) => <li key={source.href}><a href={source.href}>{source.label}<ArrowLeft aria-hidden="true" /></a></li>)}</ul>
         </section>
       ) : null}
       <KnowledgeNext article={article} />
@@ -1147,7 +1148,7 @@ function SeriesSpecCard({ item }) {
   const spec = familySeries[item.series]
   return (
     <section className="series-record series-spec-record" id={`klil-${item.series}`}>
-      <h3>קליל <bdi dir="ltr">{item.series}</bdi></h3>
+      <h3><SeriesStyleLabel n={Number(item.series)} />קליל <bdi dir="ltr">{item.series}</bdi></h3>
       <p>{spec.copy}</p>
       <div className="series-spec-layout">
         <figure className="series-render-preview">
@@ -1157,7 +1158,8 @@ function SeriesSpecCard({ item }) {
         <div className="series-spec-data">
           <h4>נתונים טכניים</h4>
           <SeriesFacts n={Number(item.series)} />
-          <p className="series-source-note"><a className="text-link" href={spec.source}>מפרט היצרן</a> · המידות מתייחסות לכנף בודדת, לא למפתח כולו.</p>
+          <details className="af-details series-technical-details"><summary>מפרט טכני מורחב</summary><SeriesTechnicalData n={Number(item.series)} /></details>
+          <p className="series-source-note">המידות מתייחסות לכנף בודדת, לא למפתח כולו.</p>
         </div>
       </div>
       <p className="series-site-check"><strong>מה בודקים בפתח שלכם?</strong> {item.body[1]}</p>
