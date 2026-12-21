@@ -995,7 +995,7 @@ const learningPath = [
 ]
 
 function KnowledgePage() {
-  const extraGuides = [guideSlugs.doors, guideSlugs.shutters, guideSlugs.finish, guideSlugs.series, guideSlugs.quote, guideSlugs.depth].map(getArticle)
+  const extraGuides = [guideSlugs.shutters, guideSlugs.finish, guideSlugs.series, guideSlugs.quote, guideSlugs.depth].map(getArticle)
   return (
     <>
       <header className="section knowledge-path-intro">
