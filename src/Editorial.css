@@ -678,3 +678,14 @@ html:has(.ed-head-home) { scroll-padding-top: 92px; }
     padding-inline-start: .2rem;
   }
 }
+
+/* Product cards: clear RTL captions and separate clickable surfaces. */
+@media (min-width:761px) {
+  .sketch-products .sketch-tiles { gap: 14px; }
+  .sketch-products .sketch-tiles a { border: 1px solid #c5d0d4; border-radius: 6px; background: #fff; color: #253942; aspect-ratio: auto; }
+  .sketch-products .sketch-tiles img { position: static; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .sketch-products .sketch-tiles a::after { display: none; }
+  .sketch-products .sketch-tile-caption { position: static; display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: .75rem; direction: rtl; text-align: right; background: #fff; }
+  .sketch-products .sketch-tile-caption strong { color: #253942; text-shadow: none; }
+  .sketch-products .sketch-tiles .sketch-outline { background: transparent; color: #253942; text-shadow: none; border-color: #8ba0a9; }
+}
