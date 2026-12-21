@@ -60,8 +60,8 @@ export const seriesRenders = {
   ],
   "1700": [
     [
-      "1700-windows.webp",
-      "חלון הזזה בלגי",
+      "1700-windows-v2.webp",
+      "חלון הזזה עם קבוע עליון ותחתון מזכוכית סבתא",
       "windows",
       1120,
       747
@@ -78,8 +78,8 @@ export const seriesRenders = {
   ],
   "1600": [
     [
-      "1600-windows.webp",
-      "חלון הזזה באוהאוס",
+      "1600-windows-v2.webp",
+      "חלון הזזה בגוון אפור גרפיט",
       "windows",
       1120,
       747
