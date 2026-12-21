@@ -387,19 +387,19 @@ function Header({ route, immersive }) {
   const [scrolled, setScrolled] = useState(false)
   const onHome = route === routes.home
   useEffect(() => {
-    if (!onHome) return
+    if (!immersive) return
     const sync = () => setScrolled(window.scrollY > 40)
     sync()
     window.addEventListener('scroll', sync, { passive: true })
     return () => window.removeEventListener('scroll', sync)
-  }, [onHome])
+  }, [immersive])
   const close = () => dialog.current?.close()
   const links = (items, mobile = false) => items.map((item) => (
     <a key={item.route} href={href(item.route)} onClick={mobile ? close : undefined} aria-current={route === item.route ? 'page' : undefined}>{item.label}</a>
   ))
 
   return (
-    <header className={`ed-head${immersive ? ' ed-overlay' : ''}${onHome ? ' ed-head-home' : ''}${onHome && scrolled ? ' ed-head-docked' : ''}`}>
+    <header className={`ed-head${immersive ? ' ed-overlay' : ''}${onHome ? ' ed-head-home' : ''}${immersive && scrolled ? ' ed-head-docked' : ''}`}>
       <Brand light />
       <nav className="ed-desktop-nav" aria-label="ניווט ראשי">{links(editorialNav)}</nav>
       <div className="ed-head-tools">
