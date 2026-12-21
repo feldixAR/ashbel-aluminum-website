@@ -808,3 +808,59 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 .ed-drawer .wa-wide img { width: 23px; height: 23px; }
 .ed-drawer .wa-icon-link.wa-wide:hover { background: #ffffff19; }
 .ed-drawer .wa-icon-link.wa-wide:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+/* Editorial type scale. Leave body copy and navigation sizes intact. */
+.site-shell main h1 {
+  font-weight: 455;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.site-shell main :is(h2,h3,h4) {
+  font-weight: 500;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.site-shell main :is(.af-intro,.editorial-intro,.catalog-heading,.contact-direct,.series-intro,.ed-policy-page) h1 {
+  font-size: clamp(1.65rem, 1.15rem + 2.3vw, 3.2rem);
+}
+.site-shell main :is(.section-title,.home-product-bands,.catalog-block,.catalog-style-section,.contact-cta,.article-cta,.af-more) h2,
+.site-shell main h2.af-group-heading {
+  font-size: clamp(1.44rem, 1.02rem + 1.55vw, 2.34rem);
+  line-height: 1.2;
+}
+.site-shell main .af-grid .af-series-title {
+  font-size: clamp(1.32rem, 1.08rem + 1vw, 2.06rem);
+  line-height: 1.2;
+}
+.site-shell main :is(.ed-case-head,.catalog-product,.series-record,.ed-standalone-group) :is(h2,h3) {
+  font-size: clamp(1.14rem, 1rem + .62vw, 1.55rem);
+  line-height: 1.25;
+}
+.site-shell main .home-product-band-caption strong {
+  font-family: Heebo, "IBM Plex Sans Hebrew", Arial, sans-serif;
+  font-size: clamp(1.28rem, 1rem + 1.08vw, 2rem);
+  font-weight: 455;
+  line-height: 1.23;
+  text-wrap: balance;
+}
+.site-shell main .home-product-band-caption > span {
+  font-size: .9rem;
+  font-weight: 400;
+}
+.site-shell main .home-product-band-caption > span svg { width: .86rem; height: .86rem; }
+.site-shell main .home-product-band-caption { gap: .28rem; }
+.site-shell main .catalog-style-body > strong { font-weight: 500; }
+.site-shell main .af-style-index strong { font-weight: 550; }
+
+/* Wordmark: the symbol scales with the two aligned Hebrew lines. */
+.site-shell .ed-brand { align-items: center; gap: .43em; }
+.site-shell .ed-brand > img { width: 1.46em; height: 1.46em; flex: 0 0 1.46em; }
+.site-shell .ed-brand > span { font-weight: 520; line-height: 1.03; }
+.site-shell .ed-brand small { margin-block-start: .28em; font-size: .49em; font-weight: 400; line-height: 1.22; }
+
+.home-product-heading { margin-block-end: clamp(1rem, 2.5vw, 2rem); }
+.site-shell .home-product-heading h2 { margin-block: 0 .32rem; }
+.home-product-heading p { margin: 0; max-width: 58ch; color: var(--copy); line-height: 1.55; }
+
+.site-shell main .catalog-page .catalog-product h3 { font-weight: 500; }

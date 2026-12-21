@@ -443,7 +443,10 @@ const homeProductTiles = [
 
 function HomeProductBands() {
   return <section className="home-product-bands" id="products" aria-labelledby="home-product-heading">
-    <h2 className="ed-wrap" id="home-product-heading">מוצרים</h2>
+    <header className="ed-wrap home-product-heading">
+      <h2 id="home-product-heading">מערכות אלומיניום לבית</h2>
+      <p>בחרו סגנון לחלונות, לדלתות ולוויטרינות, או עברו לפתרונות הצללה ומסתורי אלומיניום.</p>
+    </header>
     <ul className="home-product-band-list">
       {homeProductTiles.map(({ title, slug, image, medium, width, height, position }) => <li key={slug}>
         <a className={'home-product-band' + (image ? '' : ' home-product-band-text')} href={href(routes.systems + '/' + slug)}>
