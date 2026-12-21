@@ -372,8 +372,8 @@ export const articles = [
     "title": "בחירת גוון וגימור לאלומיניום",
     "description": "גוונים נפוצים עם מספרי RAL ודוגמאות לגימור איירון ופיין איירון.",
     "readTime": "2 דקות קריאה",
-    "image": "media/projects/ribbed-glass-door.webp",
-    "alt": "מסגרת כהה סביב דלת עם זכוכית מחוספסת",
+    "image": "media/projects/standalone/finish-guide-window.webp",
+    "alt": "חלון אלומיניום בגוון כהה עם חלונית מזוגגת קבועה בתחתית",
     "related": [
       "בונים-בית-פרטי-כך-תשלבו-את-כל-פתרונות-האלומיניום-בחבילה-אחת-וחסכונית"
     ],

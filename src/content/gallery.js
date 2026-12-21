@@ -220,6 +220,7 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg",
+    "rotateLeft": true,
     "alt": "תקריב של שלבי רפפה מאלומיניום בגוון כהה",
     "title": "רפפה מאלומיניום במצב פתוח",
     "category": "תריסים והצללה",

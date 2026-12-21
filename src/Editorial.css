@@ -1182,29 +1182,22 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 }
 
 /* A typographic wordmark with the original symbol spanning both lines. */
-@font-face {
-  font-family: "Frank Ruhl Libre";
-  src: url('/fonts/FrankRuhlLibre-600-hebrew.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  unicode-range: U+0590-05FF, U+FB1D-FB4F;
-}
 .site-shell :is(.ed-head, .ed-drawer-head, .ed-foot) .ed-brand {
   --wordmark-size: clamp(34px, 2.7vw, 41px);
-  gap: clamp(.3rem, .7vw, .66rem);
+  gap: clamp(.24rem, .5vw, .54rem);
 }
 .site-shell .ed-brand > span { white-space: nowrap; }
 .site-shell .ed-brand .ed-brand-name {
   display: block;
-  font-family: "Frank Ruhl Libre", Heebo, serif;
+  font-family: Heebo, "IBM Plex Sans Hebrew", Arial, sans-serif;
   font-size: var(--wordmark-size, 36px);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -.045em;
   line-height: .94;
 }
 .site-shell .ed-brand small { font-size: clamp(11px, 1.1vw, 13px); margin-block-start: .18em; }
 .site-shell :is(.ed-head, .ed-drawer-head, .ed-foot) .ed-brand > img {
-  width: calc(var(--wordmark-size) * 1.17);
+  width: calc(var(--wordmark-size) * 1.10);
   height: calc(var(--wordmark-size) * 1.47 + 5px);
   flex: none;
   object-fit: cover;
@@ -1244,3 +1237,109 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 }
 .finish-texture-iron::after { background-size: 330px 180px; opacity: .85; }
 .finish-texture-fine::after { background-size: 107px 58px; opacity: .32; }
+
+/* Photos used to explain a detail retain the complete opening. */
+.site-shell main .article-hero > img {
+  display: block;
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(55svh, 32rem);
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.site-shell main .article-media img {
+  width: auto; max-width: 100%; height: auto; object-fit: contain;
+}
+.site-shell main .ed-case-link > img,
+.site-shell main .ed-product-thumb img,
+.site-shell main .catalog-product-photo {
+  object-fit: contain;
+  background: var(--surface-muted, #efeeeb);
+}
+.site-shell main .ed-feature {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: auto;
+  aspect-ratio: auto;
+  min-width: 0;
+}
+.site-shell main .ed-feature > img {
+  position: static;
+  width: 100%;
+  height: clamp(13rem, 48vw, 34rem);
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+}
+.site-shell main .ed-feature-caption {
+  position: static;
+  background: transparent;
+  padding: .65rem var(--margin);
+}
+.site-shell main .ed-internal .ed-heroimage { object-fit: contain; object-position: center; }
+@media (max-width: 760px) {
+  .site-shell main .article-hero > img { max-height: min(55svh, 27rem); }
+}
+
+/* A compact contact footer: brand and address, two actions, then essentials. */
+.ed-foot.ed-foot-slated.ed-foot-compact {
+  background: #42494e;
+  color: #fbfbfa;
+  --footer-copy: #eff1f1;
+  --footer-line: #869097;
+  padding-block: clamp(.7rem, 2.2vw, 1.3rem) .55rem;
+}
+.ed-foot-compact .ed-foot-inner {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .55rem 1.1rem;
+}
+.ed-foot-compact .ed-foot-brand { display: grid; justify-items: start; gap: 0; }
+.ed-foot-compact .ed-foot-brand p { max-width: none; margin: .2rem 0 0; font-size: .78rem; }
+.ed-foot-compact .ed-foot-brand .ed-brand { --wordmark-size: clamp(23px, 2.16vw, 31px); }
+.ed-foot-direct { display: flex; gap: .35rem; }
+.ed-foot-compact .ed-foot-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; width: auto; margin: 0; padding: .26rem .58rem;
+  gap: .36rem; border: 1px solid var(--footer-line); border-radius: .3rem;
+  background: transparent; color: inherit; font-size: .82rem; font-weight: 550; text-decoration: none;
+}
+.ed-foot-compact .ed-foot-button :is(img, svg) { width: 18px; height: 18px; flex: 0 0 18px; }
+.ed-foot-compact .ed-foot-button:is(:hover, :focus-visible) { background: #ffffff19; border-color: currentColor; }
+.ed-foot-compact .ed-foot-essential {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 clamp(.65rem, 3vw, 1.6rem);
+  max-width: none; border-block-start: 1px solid var(--footer-line);
+}
+.ed-foot-compact .ed-foot-essential a { min-height: 44px; font-size: .86rem; }
+.ed-foot-compact .ed-foot-bottom { margin-block-start: 0; padding-block-start: .45rem; font-size: .75rem; }
+.a11y-strong-contrast .ed-foot.ed-foot-slated.ed-foot-compact { background: #fff; color: #111; --footer-copy: #111; --footer-line: #555; }
+@media (max-width: 420px) {
+  .ed-foot-compact .ed-foot-inner { column-gap: .55rem; }
+  .ed-foot-compact .ed-foot-direct { gap: .22rem; }
+  .ed-foot-compact .ed-foot-button { padding-inline: .35rem; }
+  .ed-foot-compact .ed-foot-brand p { max-width: 24ch; }
+}
+
+.ed-foot-city { white-space: nowrap; }
+.site-shell main .home-product-band img,
+.site-shell main .catalog-style-photo img { object-fit: contain; object-position: center !important; }
+
+/* Keep the original shutter photo, with a quarter turn to its proper orientation. */
+.ash-album-rotated {
+  position: relative;
+  width: 100%;
+  height: min(64vw, 50svh, 31rem);
+  min-height: 11rem;
+  container-type: size;
+  overflow: hidden;
+  background: var(--surface-muted);
+}
+.ash-album-slide .ash-album-rotated > img {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100cqh; height: 100cqw;
+  min-height: 0; max-width: none;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}

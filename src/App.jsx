@@ -193,7 +193,7 @@ function App() {
       {page.isEditor ? null : <a className="ed-skip" href="#main-content">דילוג לתוכן הראשי</a>}
       {page.isEditor ? null : <Header route={route} immersive={immersive} />}
       <main id="main-content" tabIndex={-1}>{page.node}</main>
-      {page.isEditor ? null : <Footer contactInPage={route !== routes.home} />}
+      {page.isEditor ? null : <Footer />}
     </div>
   )
 }
@@ -368,7 +368,7 @@ function BrandFilters() {
 
 function Brand({ onClick, light = false }) {
   return <a className="ed-brand" href={href(routes.home)} onClick={onClick}>
-    <img src={asset(siteInfo.logo)} alt="" width="37" height="37" style={{ background: 'transparent', clipPath: 'inset(12%)', transform: 'scale(1.24)', filter: `url(#ashbel-mark-${light ? 'light' : 'ink'})` }} />
+    <img src={asset(siteInfo.logo)} alt="" width="37" height="37" style={{ background: 'transparent', clipPath: 'inset(12% 4%)', transform: 'scale(1.24) scaleX(.88)', filter: `url(#ashbel-mark-${light ? 'light' : 'ink'})` }} />
     <span><span className="ed-brand-name">אשבל</span> <small>מערכות אלומיניום</small></span>
   </a>
 }
@@ -734,7 +734,6 @@ function ProductPage({ solution }) {
 
 
 function ProjectsPage() {
-  const [category, setCategory] = useState('מבחר')
   useEffect(() => {
     function redirectLegacyProject() {
       const match = projectCases.find((project) => window.location.hash === `#${project.id}`)
@@ -744,33 +743,23 @@ function ProjectsPage() {
     window.addEventListener('hashchange', redirectLegacyProject)
     return () => window.removeEventListener('hashchange', redirectLegacyProject)
   }, [])
-  const types = ['חלונות', 'ויטרינות והזזה', 'דלתות וזכוכית', 'תריסים והצללה']
+  const galleryLabels = {
+    'חלונות': 'חלונות',
+    'ויטרינות והזזה': 'ויטרינות',
+    'דלתות וזכוכית': 'דלתות',
+    'תריסים והצללה': 'תריסים והצללה',
+  }
   const projectImages = new Set(projectCases.flatMap((project) => project.photos.map((photo) => photo.image)))
-  const taggedItems = sortByOrder(galleryItems)
-    .filter((item) => types.includes(item.category) && !projectImages.has(item.image))
-    .sort((a, b) => types.indexOf(a.category) - types.indexOf(b.category))
-  const categories = ['מבחר', 'כל התמונות', ...types.filter((type) => taggedItems.some((item) => item.category === type))]
-  const picker = useRef(null)
-  const overview = category === 'מבחר'
-  const shownTypes = overview || category === 'כל התמונות' ? categories.slice(2) : [category]
-  const chosenFirst = {
-    'חלונות': ['window-lower-fixed-panel.webp', 'home-step-04-tilt-window.webp'],
-    'ויטרינות והזזה': ['corner-wide-glazing.webp', 'white-sliding-balcony.webp'],
-    'דלתות וזכוכית': ['geometric-glass-door.webp', 'ribbed-glass-door.webp'],
-    'תריסים והצללה': ['herzliya-pituach-louver-detail-07.jpg', 'roller-shutter-stone-facade.webp'],
-  }
-  function itemsFor(type) {
-    const items = taggedItems.filter((item) => item.category === type)
-    if (!overview) return items
-    const lead = (chosenFirst[type] || []).map((name) => items.find((item) => item.image.endsWith('/' + name))).filter(Boolean)
-    return [...lead, ...items.filter((item) => !lead.includes(item))].slice(0, 2)
-  }
-  function showType(type) {
-    setCategory(type)
-    picker.current?.querySelectorAll('button').forEach((button) => {
-      if (button.dataset.category === type) button.focus()
-    })
-  }
+  const ranked = sortByOrder(galleryItems)
+    .filter((item) => Object.hasOwn(galleryLabels, item.category) && !projectImages.has(item.image))
+  const first = [
+    'window-lower-fixed-panel.webp',
+    'white-sliding-balcony.webp',
+    'geometric-glass-door.webp',
+    'herzliya-pituach-louver-detail-07.jpg',
+  ].map((name) => ranked.find((item) => item.image.endsWith('/' + name))).filter(Boolean)
+  const items = [...first, ...ranked.filter((item) => !first.includes(item))]
+    .map((item) => ({ ...item, title: galleryLabels[item.category] }))
 
   return (
     <>
@@ -780,30 +769,9 @@ function ProjectsPage() {
       <div className="section portfolio-cases">
         {featuredCases.map((project) => <ProjectCase project={project} key={project.id} />)}
       </div>
-      <section className="section section-light">
+      <section className="section section-light product-examples" aria-label="גלריית עבודות לדוגמה">
         <SectionTitle title="חלונות ופתחים" align="start" />
-        <div className="project-filters" ref={picker} aria-label="סינון תמונות לפי סוג עבודה">
-          {categories.map((item) => (
-            <button
-              type="button"
-              key={item}
-              data-category={item}
-              aria-pressed={category === item}
-              onClick={() => setCategory(item)}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-        {shownTypes.map((type) => (
-          <section className="ed-standalone-group" key={type} aria-label={type}>
-            {shownTypes.length > 1 ? <h3>{type}</h3> : null}
-            <ProjectCarousel items={itemsFor(type)} label={type} key={category + type} />
-            {overview && taggedItems.filter((item) => item.category === type).length > 2 ? (
-              <button type="button" className="ed-gallery-expand" onClick={() => showType(type)}>עוד תמונות: {type}</button>
-            ) : null}
-          </section>
-        ))}
+        <ProjectCarousel items={items} label="כל תמונות העבודות לדוגמה" captions="titles" />
       </section>
       <ContactCta />
     </>
@@ -885,7 +853,9 @@ function ProjectCarousel({ items, label, captions }) {
         {items.map((item) => {
           const caption = captions === 'details' ? item.detailCaption : captions === 'titles' ? item.title : null
           return <figure className="ash-album-slide" key={item.image}>
-            <ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" />
+            {item.rotateLeft ? (
+              <div className="ash-album-rotated"><ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" /></div>
+            ) : <ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" />}
             {caption && <figcaption className="project-opening-caption">{caption}</figcaption>}
           </figure>
         })}
@@ -1325,25 +1295,29 @@ function CtaActions({ showWhatsApp = true, compact = false }) {
   )
 }
 
-function Footer({ contactInPage }) {
+function Footer() {
+  const [area, city] = siteInfo.location.split(', ')
+  const essentialLinks = footerNavItems.filter((item) =>
+    [routes.systems, routes.projects, routes.knowledge].includes(item.route)
+  )
   return (
-    <footer className="ed-foot ed-foot-slated">
-      <div className={`ed-foot-inner${contactInPage ? ' ed-foot-inner-compact' : ''}`}>
+    <footer className="ed-foot ed-foot-slated ed-foot-compact">
+      <div className="ed-foot-inner">
         <div className="ed-foot-brand">
           <Brand light />
-          <p>{siteInfo.location}</p>
+          <p>{area}{city && <>, <span className="ed-foot-city">{city}</span></>}</p>
         </div>
-        {contactInPage ? null : (
-          <div className="ed-foot-contact">
-            <CtaActions compact showWhatsApp={false} />
-          </div>
-        )}
-        <details className="ed-foot-navigation">
-          <summary>קישורים באתר <ChevronLeft aria-hidden="true" /></summary>
-          <nav aria-label="קישורי תחתית">{footerNavItems.filter((item) => item.route !== routes.home).map((item) => (
+        <div className="ed-foot-direct" aria-label="דרכי התקשרות">
+          <a href={`tel:${siteInfo.phone}`} className="ed-foot-button">
+            <Phone aria-hidden="true" /> <span>חיוג</span>
+          </a>
+          <WhatsAppLink wide label="וואטסאפ" className="ed-foot-button" />
+        </div>
+        <nav className="ed-foot-essential" aria-label="קישורי תחתית">
+          {essentialLinks.map((item) => (
             <a key={item.route} href={href(item.route)}>{item.label}</a>
-          ))}</nav>
-        </details>
+          ))}
+        </nav>
       </div>
       <div className="ed-foot-bottom">
         <a href={href(routes.accessibility)}>הצהרת נגישות</a>
