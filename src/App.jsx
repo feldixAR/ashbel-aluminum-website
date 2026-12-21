@@ -1018,7 +1018,15 @@ function KnowledgePage() {
           <summary>מדריכים נוספים <ChevronLeft aria-hidden="true" /></summary>
           <ul>{extraGuides.map(guide => <li key={guide.slug}><a href={href(articleRoute(guide))}>{guide.title}</a></li>)}</ul>
         </details>
-        <a className="text-link knowledge-path-contact" href={quoteHref}>שליחת תוכנית או מפרט לבדיקה <ArrowLeft aria-hidden="true" /></a>
+        <section className="knowledge-path-service" aria-labelledby="knowledge-path-service-heading">
+          <h2 id="knowledge-path-service-heading">מה אנחנו בודקים בשבילכם?</h2>
+          <ul>
+            <li><strong>התאמה לפתח.</strong> מה מתאים למידות, לסוג הפתיחה ולשימוש שלכם.</li>
+            <li><strong>הכנות בשטח.</strong> מה צריך לתאם עם הקבלן או החשמלאי לפני ההתקנה.</li>
+            <li><strong>מה כלול בהצעה.</strong> מה מתומחר בכל פתח, ואם נדרשת חלופה, מה משתנה.</li>
+          </ul>
+          <a className="text-link knowledge-path-contact" href={quoteHref}>שלחו תוכנית או מפרט לבדיקה <ArrowLeft aria-hidden="true" /></a>
+        </section>
       </section>
     </>
   )

@@ -1093,3 +1093,16 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 .knowledge-path-extra ul { margin: 0 0 .6rem; padding-inline-start: 1.15rem; }
 .knowledge-path-extra a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .19em; }
 .knowledge-path-contact { margin-block-start: .55rem; }
+
+.knowledge-path-service { padding-block-start: clamp(1.25rem, 3vw, 2rem); }
+.knowledge-path-service ul { margin: .45rem 0 .65rem; padding-inline-start: 1.1rem; max-width: 57ch; }
+.knowledge-path-service li { line-height: 1.62; color: var(--copy); }
+.knowledge-path-service li + li { margin-block-start: .45rem; }
+.knowledge-path-service strong { color: var(--ink); font-weight: 620; }
+/* Readable prose without altering the catalogue diagrams or the navigation. */
+.site-shell main :is(.article-body, .series-note, .narrative-block, .about-method-steps, .process-flow-steps) p {
+  max-inline-size: 68ch; line-height: 1.65;
+}
+.site-shell main :is(.article-body, .series-note, .narrative-block) p + p { margin-block-start: .65em; }
+.site-shell main .article-body .bullet-line + .bullet-line { margin-block-start: .32em; }
+.site-shell main :is(.article-body, .series-note, .narrative-block) :is(h2, h3) { line-height: 1.28; }
