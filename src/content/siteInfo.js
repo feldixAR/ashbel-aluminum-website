@@ -26,14 +26,14 @@ export const siteInfo = {
   "serviceArea": "ישראל",
   "phone": "+972552523454",
   "whatsapp": "+972552523454",
-  "phoneDisplay": "055-252-3454",
-  "phoneLabel": "055-252-3454 - עמית",
+  "phoneDisplay": "055 252 3454",
+  "phoneLabel": "עמית: 055 252 3454",
   "email": "ashbeloffice@gmail.com",
-  "hours": "ראשון עד חמישי - 08:30-16:30",
+  "hours": "ראשון עד חמישי, 08:30 עד 16:30",
   "hoursNote": "בתיאום מראש, תודה.",
   "logo": "media/site/ashbel-logo.webp",
   "logoAlt": "לוגו אשבל מערכות אלומיניום",
-  "copyright": "זכויות יוצרים © 2021 כל הזכויות שמורות - אשבל מערכות אלומיניום"
+  "copyright": "© 2021 אשבל מערכות אלומיניום. כל הזכויות שמורות."
 }
 
 export const whatsappMessages = {

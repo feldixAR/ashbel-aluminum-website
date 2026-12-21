@@ -336,7 +336,7 @@ function AccessibilityPage() {
         <li>טלפון: <a href={`tel:${siteInfo.phone}`} dir="ltr">{siteInfo.phoneDisplay}</a></li>
         <li>דוא״ל: <a href={`mailto:${siteInfo.email}`} dir="ltr">{siteInfo.email}</a></li>
       </ul>
-      <p>עודכן ב־19 בדצמבר 2026.</p>
+      <p>עדכון אחרון: 19 בדצמבר 2026.</p>
     </article>
   )
 }
@@ -435,7 +435,7 @@ const productThumbnails = {
 
 const homeProductTiles = [
   { title: 'סגנון קלאסי', slug: 'סגנון-מודרני', ...stylePhotos.modern },
-  { title: 'סגנון כפרי־בלגי', slug: 'סגנון-כפרי-בלגי', image: 'media/projects/courtyard-home/09.webp', medium: 'media/projects/courtyard-home/09-640.webp', width: 1448, height: 1086, position: '40% 43%' },
+  { title: 'סגנון כפרי בלגי', slug: 'סגנון-כפרי-בלגי', image: 'media/projects/courtyard-home/09.webp', medium: 'media/projects/courtyard-home/09-640.webp', width: 1448, height: 1086, position: '40% 43%' },
   { title: 'סגנון מודרני', slug: catalog.combinedModern.slug, ...stylePhotos['combined-modern'] },
   { title: 'מערכות הצללה', slug: 'תריסים-ופתרונות-הצללה', image: 'media/projects/petah-tikva/dining.webp', medium: 'media/projects/petah-tikva/dining-640.webp', width: 1152, height: 884, position: '46% 50%' },
   { title: 'מסתורי אלומיניום', slug: 'פתרונות-היקפיים-מאלומיניום', image: 'media/site/laundry-screen.webp', medium: 'media/site/laundry-screen-640.webp', width: 1448, height: 1086, position: '50% 48%' },
@@ -1128,7 +1128,7 @@ function SeriesGuide({ article, related, products }) {
         </section>
         <section className="series-note">
           <h2>קליל 1700 או 7000 לחלון בחדר?</h2>
-          <p>שתיהן מערכות הזזה. 1700 מציעה מראה בלגי ו־7000 קווים ישרים. נניח שבתוכנית נדרשת יחידת זכוכית בידודית בעובי 18 מ״מ. בנתונים הטכניים שלמעלה העובי הזה מופיע בטווח של 7000, ואילו ב־1700 מוצגת יחידה של 14 מ״מ. במקרה כזה בדקו את הדגם עם הספק לפני שינוי במפרט הזכוכית.</p>
+          <p>שתיהן מערכות הזזה. סדרה 1700 מציעה מראה בלגי, ואילו סדרה 7000 מציעה קווים ישרים. נניח שבתוכנית נדרשת יחידת זכוכית בידודית בעובי 18 מ״מ. בנתונים הטכניים שלמעלה העובי הזה מופיע בטווח של 7000, ואילו בסדרה 1700 מוצגת יחידה של 14 מ״מ. במקרה כזה בדקו את הדגם עם הספק לפני שינוי במפרט הזכוכית.</p>
         </section>
         <section className="series-note">
           <h2>איך שומרים על מראה בלגי במטבח וביציאה לחצר?</h2>
