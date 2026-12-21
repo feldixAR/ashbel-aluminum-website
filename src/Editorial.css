@@ -1180,3 +1180,37 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
   .site-shell main > .article-hero { gap: .9rem; padding-block-end: .7rem; }
   .site-shell main > .article-body { padding-block-start: .65rem; }
 }
+
+/* A typographic wordmark with the original symbol spanning both lines. */
+@font-face {
+  font-family: "Frank Ruhl Libre";
+  src: url('/fonts/FrankRuhlLibre-600-hebrew.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+.site-shell :is(.ed-head, .ed-drawer-head, .ed-foot) .ed-brand {
+  --wordmark-size: clamp(34px, 2.7vw, 41px);
+  gap: clamp(.3rem, .7vw, .66rem);
+}
+.site-shell .ed-brand > span { white-space: nowrap; }
+.site-shell .ed-brand .ed-brand-name {
+  display: block;
+  font-family: "Frank Ruhl Libre", Heebo, serif;
+  font-size: var(--wordmark-size, 36px);
+  font-weight: 600;
+  line-height: .94;
+}
+.site-shell .ed-brand small { font-size: clamp(11px, 1.1vw, 13px); margin-block-start: .18em; }
+.site-shell :is(.ed-head, .ed-drawer-head, .ed-foot) .ed-brand > img {
+  width: calc(var(--wordmark-size) * 1.17);
+  height: calc(var(--wordmark-size) * 1.47 + 5px);
+  flex: none;
+  object-fit: cover;
+}
+.site-shell .ed-foot .ed-brand { --wordmark-size: clamp(28px, 2.35vw, 34px); }
+@media (max-width: 760px) {
+  .site-shell :is(.ed-head, .ed-drawer-head) .ed-brand { --wordmark-size: clamp(29px, 8.4vw, 36px); }
+  .site-shell .ed-head .ed-brand small { font-size: clamp(10px, 2.75vw, 12px); }
+}

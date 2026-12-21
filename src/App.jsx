@@ -369,7 +369,7 @@ function BrandFilters() {
 function Brand({ onClick, light = false }) {
   return <a className="ed-brand" href={href(routes.home)} onClick={onClick}>
     <img src={asset(siteInfo.logo)} alt="" width="37" height="37" style={{ background: 'transparent', clipPath: 'inset(12%)', transform: 'scale(1.24)', filter: `url(#ashbel-mark-${light ? 'light' : 'ink'})` }} />
-    <span>אשבל <small>מערכות אלומיניום</small></span>
+    <span><span className="ed-brand-name">אשבל</span> <small>מערכות אלומיניום</small></span>
   </a>
 }
 
