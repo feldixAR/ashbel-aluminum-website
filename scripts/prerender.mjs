@@ -83,7 +83,7 @@ function applyPageMetadata(template, route, metadata, siteInfo, asset) {
   const image = metadata.image ? new URL(asset(metadata.image), siteUrl).href : ''
   let html = updateTitle(template, metadata.title)
   html = updateMeta(html, 'name', 'description', metadata.description)
-  html = updateMeta(html, 'name', 'robots', 'index, follow')
+  html = updateMeta(html, 'name', 'robots', 'index, follow, max-image-preview:large')
   html = updateMeta(html, 'property', 'og:type', 'website')
   html = updateMeta(html, 'property', 'og:locale', 'he_IL')
   html = updateMeta(html, 'property', 'og:site_name', siteInfo.name)
@@ -98,6 +98,47 @@ function applyPageMetadata(template, route, metadata, siteInfo, asset) {
     html = updateMeta(html, 'property', 'og:image:alt', metadata.imageAlt || metadata.title)
     html = updateMeta(html, 'name', 'twitter:image', image)
   }
+  const business = siteUrl + '/#business'
+  const site = siteUrl + '/#website'
+  const page = canonical + '#webpage'
+  const parts = route.split('/').filter(Boolean)
+  const article = parts.length === 2 && route.startsWith(siteInfo.routes.knowledge + '/')
+  const graph = [
+    {
+      '@type': 'Organization', '@id': business, name: siteInfo.name, alternateName: siteInfo.shortName,
+      url: siteUrl + '/', telephone: siteInfo.phone, email: siteInfo.email,
+      logo: new URL(asset(siteInfo.logo), siteUrl).href, areaServed: siteInfo.serviceArea,
+      location: { '@type': 'Place', name: siteInfo.location }, description: siteInfo.description,
+    },
+    { '@type': 'WebSite', '@id': site, url: siteUrl + '/', name: siteInfo.name, inLanguage: 'he-IL', publisher: { '@id': business } },
+    {
+      '@type': route === siteInfo.routes.contact ? 'ContactPage' : route === siteInfo.routes.about ? 'AboutPage' : 'WebPage',
+      '@id': page, url: canonical, name: metadata.title, description: metadata.description,
+      isPartOf: { '@id': site }, inLanguage: 'he-IL',
+      ...(parts.length && { breadcrumb: { '@id': canonical + '#breadcrumbs' } }),
+    },
+  ]
+  if (parts.length) {
+    const trail = ['ראשי', ...parts]
+    trail[trail.length - 1] = metadata.title.split(' | ')[0]
+    graph.push({
+      '@type': 'BreadcrumbList', '@id': canonical + '#breadcrumbs',
+      itemListElement: trail.map((name, i) => ({
+        '@type': 'ListItem', position: i + 1, name,
+        item: canonicalFor('/' + parts.slice(0, i).join('/')),
+      })),
+    })
+  }
+  if (article) {
+    html = updateMeta(html, 'property', 'og:type', 'article')
+    graph.push({
+      '@type': 'Article', headline: metadata.title.split(' | ')[0], mainEntityOfPage: { '@id': page },
+      description: metadata.description, inLanguage: 'he-IL', author: { '@id': business },
+      publisher: { '@id': business }, ...(image && { image }),
+    })
+  }
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')
+  html = html.replace('</head>', () => '<script type="application/ld+json">' + json + '</script>\n  </head>')
   return updateCanonical(html, canonical)
 }
 
@@ -131,7 +172,7 @@ try {
     globalThis.__ASHBEL_PRERENDER_PATH__ = route
     const markup = renderToString(createElement(App))
     const metadata = pageMetadata(route, pages, solutions, articles, articleRoute, { ...siteInfo, routes })
-    let html = applyPageMetadata(template, route, metadata, { ...siteInfo, name: siteInfo.name }, asset)
+    let html = applyPageMetadata(template, route, metadata, { ...siteInfo, routes }, asset)
     html = html.replace(
       '<div id="root"></div>',
       `<div id="root" data-prerender-route="${escapeAttribute(route)}">${markup}</div>`,
