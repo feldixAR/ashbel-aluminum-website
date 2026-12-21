@@ -1191,7 +1191,7 @@ function ContactPage() {
   return (
     <section className="contact-direct section">
       <div>
-        <h1>הצעת מחיר או שיחת ייעוץ</h1>
+        <h1>{sharedCta.title}</h1>
         <p>{sharedCta.text}</p>
         <CtaActions />
         <p className="contact-direct-note">וואטסאפ ייפתח עם הודעה מוכנה. ההודעה תישלח רק אחרי שתלחצו על שליחה.</p>
