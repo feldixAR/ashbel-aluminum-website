@@ -773,3 +773,38 @@ main h2 { font-family: "IBM Plex Sans Hebrew", Arial, sans-serif; }
   main :is(.af-copy,.ed-product-copy,.article-body,.series-guide,.ed-information,.editorial-intro) p { font-size: clamp(16px,4.15vw,17px); }
 }
 main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide) h2 { font-weight: 600; }
+
+/* Shared quote block: keep WhatsApp recognizable without a green panel. */
+.contact-cta { padding-block: clamp(1.2rem, 2.6vw, 2.4rem); }
+.af-page + .contact-cta { padding-block-start: 1.1rem; }
+.contact-cta .wa-icon-link.wa-wide {
+  background: var(--brand-accent);
+  border: 1px solid transparent;
+  color: #fff;
+  min-height: 44px;
+  padding-block: .35rem;
+  font-size: .96rem;
+}
+.contact-cta .wa-wide img { width: 23px; height: 23px; }
+.contact-cta .wa-icon-link.wa-wide:hover { background: #395460; }
+.contact-cta .wa-icon-link.wa-wide:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Crop only the project covers. Photos inside albums retain their proportions. */
+.ed-case-link > img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
+.ed-case-link p { max-width: 38ch; line-height: 1.45; }
+
+.ed-brand > span,.ed-brand small { font-family: Heebo, "IBM Plex Sans Hebrew", Arial, sans-serif; }
+.ed-brand > span { font-weight: 560; line-height: 1.02; }
+.ed-brand small { font-weight: 400; line-height: 1.1; }
+.ed-drawer .wa-icon-link.wa-wide {
+  background: transparent;
+  border: 1px solid #ffffff66;
+  color: #fff;
+  min-height: 44px;
+  padding: .35rem .75rem;
+  font-size: .96rem;
+  font-weight: 500;
+}
+.ed-drawer .wa-wide img { width: 23px; height: 23px; }
+.ed-drawer .wa-icon-link.wa-wide:hover { background: #ffffff19; }
+.ed-drawer .wa-icon-link.wa-wide:focus-visible { outline: 2px solid white; outline-offset: 3px; }

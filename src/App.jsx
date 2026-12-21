@@ -419,6 +419,11 @@ const projectCases = [
 ]
 const featuredCases = [projectCases[1], projectCases[0], projectCases[2]]
 const caseHref = (project) => href(project.route)
+const projectCardSummaries = {
+  'belgian-home': 'ויטרינה בלגית לחצר וחלון פינתי בפינת האוכל.',
+  'petah-tikva': 'חלונות במסגרות כהות וצלונים בשליטה מהטלפון.',
+  'herzliya': 'חלונות, ויטרינות ותריסים במסגרת שיפוץ הבית.',
+}
 
 const productThumbnails = {
   windows: 'media/projects/narrow-window-stone.webp',
@@ -860,7 +865,7 @@ function ProjectCase({ project }) {
     <article className="portfolio-case ed-project-case" id={project.id}>
       <a className="ed-case-head ed-case-link" href={caseHref(project)}>
         <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 45vw, 360px" />
-        <div><h2>{project.title}</h2><p>{project.text}</p></div>
+        <div><h2>{project.title}</h2><p>{projectCardSummaries[project.id] ?? project.text}</p></div>
         <ChevronLeft aria-hidden="true" />
       </a>
     </article>
