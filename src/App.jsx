@@ -777,7 +777,6 @@ function ProjectsPage() {
     <>
       <section className="editorial-intro">
         <h1>עבודות לדוגמה</h1>
-        <p>כמה בתים שעבדנו בהם, מההתקנה ועד לפרטים הקטנים בגמר.</p>
       </section>
       <div className="section portfolio-cases">
         {featuredCases.map((project) => <ProjectCase project={project} key={project.id} />)}
@@ -818,7 +817,7 @@ function ProjectCase({ project }) {
     <article className="portfolio-case ed-project-case" id={project.id}>
       <a className="ed-case-head ed-case-link" href={caseHref(project)}>
         <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 45vw, 360px" />
-        <div><h2>{project.title}</h2><p>{project.text}</p></div>
+        <div><h2>{project.title}</h2></div>
         <ChevronLeft aria-hidden="true" />
       </a>
     </article>
