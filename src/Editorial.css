@@ -957,3 +957,55 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 .series-note[id], #series-quote, #quote-or-consultation { scroll-margin-block-start: 6rem; }
 
 .af-copy .af-context + .af-context { margin-inline-start: 1rem; }
+
+/* Static colour examples; names and codes are always visible. */
+.finish-palette .finish-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem .65rem;
+  list-style: none;
+  padding: 0;
+  margin: .9rem 0;
+  max-width: 32rem;
+}
+.finish-swatches li { min-width: 0; display: grid; align-content: start; gap: .18rem; }
+.finish-swatch { display: block; aspect-ratio: 1; max-height: 5.25rem; border: 1px solid var(--line-strong); border-radius: .22rem; margin-block-end: .2rem; }
+.finish-swatch-name { font-size: .88rem; font-weight: 550; }
+.finish-swatches bdi { font-size: .78rem; justify-self: start; color: var(--ink); }
+.site-shell .finish-palette .finish-swatch-note { font-size: .88rem; }
+.knowledge-next-single { margin-block-end: 0; }
+.knowledge-next-single a { gap: .65rem; text-decoration: none; }
+.knowledge-next-single a:hover, .knowledge-next-single a:focus-visible { text-decoration: underline; }
+.knowledge-next-single small { display: block; font-size: .78rem; }
+@media (min-width: 620px) {
+  .finish-palette .finish-swatches { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* Keep the original WhatsApp mark; only the contact surface is neutral. */
+.site-shell main .wa-icon-link.wa-wide {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: .42rem .75rem;
+  border: 1px solid #a9b7bd;
+  background: #e4eaed;
+  color: #26343b;
+  font-weight: 570;
+}
+.site-shell main .wa-icon-link.wa-wide:hover { background: #d7e1e6; }
+.site-shell main .wa-icon-link.wa-wide img { width: 23px; height: 23px; flex: none; }
+.site-shell main .wa-icon-link.wa-wide span { min-width: 0; overflow-wrap: anywhere; }
+.site-shell.a11y-strong-contrast main .wa-icon-link.wa-wide,
+.a11y-strong-contrast .site-shell main .wa-icon-link.wa-wide { background: #fff; color: #111; border-color: #222; }
+
+.site-shell main > :is(.section, .article-hero, .article-cta, .contact-cta, .editorial-intro) { padding-inline: var(--margin); }
+.site-shell main .af-width { width: min(1200px, calc(100% - 2 * var(--margin))); }
+.site-shell main :is(h1, h2, h3, p, figcaption, .knowledge-next a, .related-content a) { overflow-wrap: anywhere; }
+.site-shell main .ed-contact-actions { max-width: 100%; min-width: 0; }
+.site-shell main .related-content li a { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: .6rem; padding: .58rem 0; min-height: 44px; }
+.site-shell main .article-cta { padding-block: clamp(1.35rem, 3vw, 2.8rem); }
+@media (max-width: 760px) {
+  .site-shell main > :is(.article-hero, .article-cta, .contact-cta) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.finish-palette > p bdi { white-space: nowrap; }

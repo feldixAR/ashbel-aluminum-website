@@ -1063,13 +1063,26 @@ function KnowledgePage() {
   )
 }
 
+const nextGuideLabels = {
+  [guideSlugs.series]: 'השוואת סדרות קליל',
+  [guideSlugs.depth]: 'מה בודקים בעומק הפתח',
+  [guideSlugs.shutters]: 'בחירת תריס ומנוע',
+  [guideSlugs.glass]: 'בחירת זכוכית לחלונות',
+  [guideSlugs.finish]: 'בחירת גוון וגימור',
+  [guideSlugs.plans]: 'בדיקת תוכניות לפני הצעת מחיר',
+  [guideSlugs.quote]: 'איך משווים הצעות מחיר',
+  [guideSlugs.production]: 'בדיקות לפני הייצור',
+}
+
 function KnowledgeNext({ article }) {
   const next = getArticle(nextGuide[article.slug])
   if (!next && article.slug !== guideSlugs.production) return null
   return (
-    <nav className="section knowledge-next" aria-label="השלב הבא במדריך">
-      <a href={href(routes.knowledge)}>לכל שלבי הבחירה</a>
-      <a href={next ? href(articleRoute(next)) : href(routes.process)}>{next ? `השלב הבא: ${next.title}` : 'איך מתקדמים לביצוע'} <ArrowLeft aria-hidden="true" /></a>
+    <nav className="section knowledge-next knowledge-next-single" aria-label="השלב הבא במדריך">
+      <a href={next ? href(articleRoute(next)) : href(routes.process)}>
+        <span><small>להמשך הקריאה</small>{next ? nextGuideLabels[next.slug] || next.title : 'איך מתקדמים לביצוע'}</span>
+        <ArrowLeft aria-hidden="true" />
+      </a>
     </nav>
   )
 }
@@ -1088,10 +1101,8 @@ function ArticleLinks({ items, title = 'מדריכים קשורים', products =
 }
 
 function ArticlePage({ article }) {
-  const related = (article.related || []).map(getArticle).filter(Boolean)
   const sources = article.sources?.filter(({href: source}) => !/(^|\.)klil\.co\.il$/i.test(new URL(source).hostname))
-  const products = (article.productSlugs || []).map((slug) => solutions.find((item) => item.slug === slug)).filter(Boolean)
-  if (article.seriesGroups?.length) return <SeriesGuide article={article} related={related} products={products} />
+  if (article.seriesGroups?.length) return <SeriesGuide article={article} />
   return (
     <>
       <section className="article-hero">
@@ -1103,6 +1114,7 @@ function ArticlePage({ article }) {
         <img src={asset(article.image)} alt={article.alt} />
       </section>
       <article className="section section-light article-body">
+        {article.slug === guideSlugs.finish && <FinishPalette />}
         {article.sections.map((section, index) => (
           <section key={section.title || index}>
             {section.title ? <h2>{section.title}</h2> : null}
@@ -1122,13 +1134,12 @@ function ArticlePage({ article }) {
         </section>
       ) : null}
       <KnowledgeNext article={article} />
-      <ArticleLinks items={related.filter((item) => item.slug !== nextGuide[article.slug])} products={products} />
       <ArticleCta />
     </>
   )
 }
 
-function SeriesGuide({ article, related, products }) {
+function SeriesGuide({ article }) {
   return (
     <>
       <article className="section series-guide series-spec-guide">
@@ -1176,8 +1187,7 @@ function SeriesGuide({ article, related, products }) {
         </section>
       </article>
       <KnowledgeNext article={article} />
-      <ArticleLinks items={related.filter((item) => item.slug !== nextGuide[article.slug])} products={products} />
-      <ContactCta quoteFlow />
+      <ArticleCta />
     </>
   )
 }
@@ -1209,6 +1219,34 @@ function ArticleMedia({ section }) {
   )
 }
 
+const commonRalColors = [
+  ['9016', 'לבן', '#f1f0e9'],
+  ['9001', 'שמנת', '#e9e0d2'],
+  ['7035', 'אפור בהיר', '#c8cbc7'],
+  ['7016', 'אפור אנתרציט', '#383e42'],
+  ['9005', 'שחור', '#111212'],
+  ['6021', 'ירוק מרווה', '#8b9977'],
+]
+
+function FinishPalette() {
+  return (
+    <section className="finish-palette" aria-labelledby="finish-palette-heading">
+      <h2 id="finish-palette-heading">גוונים נפוצים לאלומיניום</h2>
+      <p>אלה רק דוגמאות. אפשר לבחור כל גוון ממניפת <bdi dir="ltr">RAL Classic</bdi>.</p>
+      <ul className="finish-swatches">
+        {commonRalColors.map(([code, name, color]) => (
+          <li key={code}>
+            <span className="finish-swatch" style={{ backgroundColor: color }} aria-hidden="true" />
+            <span className="finish-swatch-name">{name}</span>
+            <bdi dir="ltr">RAL {code}</bdi>
+          </li>
+        ))}
+      </ul>
+      <p className="finish-swatch-note">הגוונים על המסך משוערים. לפני הזמנה מאשרים דוגמה צבועה בגוון ובגימור שנבחרו.</p>
+    </section>
+  )
+}
+
 function ArticleCta() {
   return (
     <section className="article-cta">
@@ -1216,10 +1254,11 @@ function ArticleCta() {
         <h2>{sharedCta.title}</h2>
         <p>{sharedCta.text}</p>
       </div>
-      <CtaActions />
+      <QuoteActions />
     </section>
   )
 }
+
 
 
 function ContactPage() {
