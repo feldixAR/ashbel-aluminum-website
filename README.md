@@ -23,3 +23,6 @@ Planning and specification stage.
 - Next.js, TypeScript and Tailwind CSS unless explicitly changed later.
 - Public website only. Do not merge this repo with AshbelOS.
 - Future integration with AshbelOS through lead intake APIs is allowed, but not part of the first public website build.
+
+### Campaign measurement (paused)
+The consent UI and GA4 setup are retained in `src/Measurement.jsx` and `src/Measurement.css`, but are not mounted or bundled in production. Vercel Web Analytics has no client script in the HTML. Do not re-enable collection or add campaign tags without approval and a fresh consent/privacy review. If measurement is approved again, retire the legacy cleanup and obtain fresh consent before loading optional tags.
