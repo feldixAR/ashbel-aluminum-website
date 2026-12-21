@@ -33,7 +33,7 @@ export const siteInfo = {
   "hoursNote": "בתיאום מראש, תודה.",
   "logo": "media/site/ashbel-logo.webp",
   "logoAlt": "לוגו אשבל מערכות אלומיניום",
-  "copyright": "זכויות יוצרים © 2026 כל הזכויות שמורות - אשבל מערכות אלומיניום"
+  "copyright": "זכויות יוצרים © 2021 כל הזכויות שמורות - אשבל מערכות אלומיניום"
 }
 
 export const whatsappMessages = {
