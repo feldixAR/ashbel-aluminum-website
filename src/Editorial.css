@@ -872,3 +872,19 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
   font-size: clamp(.94rem, .86rem + .32vw, 1rem);
   line-height: 1.55;
 }
+
+/* A separate translucent band on pages without a photo behind the navigation. */
+.ed-head:not(.ed-overlay) {
+  margin-inline: 0;
+  padding-inline: var(--margin);
+  color: #fff;
+  background: rgb(44 44 47 / 76%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-block-end: 1px solid #ffffff38;
+}
+.ed-head:not(.ed-overlay) .ed-menu-btn {
+  color: inherit;
+  border-color: #ffffff9c;
+}
+.a11y-strong-contrast .ed-head:not(.ed-overlay) { background: #181818; }

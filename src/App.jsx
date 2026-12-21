@@ -394,7 +394,7 @@ function Header({ route, immersive }) {
 
   return (
     <header className={`ed-head${immersive ? ' ed-overlay' : ''}${onHome ? ' ed-head-home' : ''}${onHome && scrolled ? ' ed-head-docked' : ''}`}>
-      <Brand light={immersive} />
+      <Brand light />
       <nav className="ed-desktop-nav" aria-label="ניווט ראשי">{links(editorialNav)}</nav>
       <div className="ed-head-tools">
       <a className="ed-headcontact" dir="ltr" href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
@@ -445,7 +445,7 @@ function HomeProductBands() {
   return <section className="home-product-bands" id="products" aria-labelledby="home-product-heading">
     <header className="ed-wrap home-product-heading">
       <h2 id="home-product-heading">מערכות אלומיניום לבית</h2>
-      <p>בחרו סגנון לחלונות, לדלתות ולוויטרינות, או עברו לפתרונות הצללה ומסתורי אלומיניום.</p>
+      <p>הכירו את הסגנונות והסדרות ומצאו מה מתאים לבית שלכם.</p>
     </header>
     <ul className="home-product-band-list">
       {homeProductTiles.map(({ title, slug, image, medium, width, height, position }) => <li key={slug}>
