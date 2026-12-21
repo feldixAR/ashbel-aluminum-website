@@ -1,3 +1,4 @@
+import { productFamilies } from './productFamilies.js'
 import { families } from './families.js'
 export const trustItems = [
   "עבודה מול תוכניות",
@@ -318,6 +319,7 @@ const catalog = [
 ]
 
 export const solutions = [
+  ...productFamilies.map(item => ({...item, productFamily: true, showHeroImage: false, seoDescription: item.text})),
   ...families.map((family, index) => ({
     image: 'media/projects/hero-wide-openings.webp',
     alt: 'ויטרינות בבית פרטי מתוך עבודות אשבל',
@@ -336,76 +338,20 @@ export const solutions = [
 ]
 
 export const productFinder = [
-  {
-    "id": "windows",
-    "title": "חלונות",
-    "text": "לחדרים, למטבח ולחדרי רחצה. מתחילים מצורת הפתיחה ומהצורך באור, באוורור ובפרטיות.",
-    "links": [
-      {
-        "title": "חלונות ציר וקיפ",
-        "slug": "סגנון-מודרני",
-        "anchor": "modern-windows"
-      },
-      {
-        "title": "חלונות בלגיים",
-        "slug": "סגנון-כפרי-בלגי",
-        "anchor": "belgian-windows"
-      }
-    ]
-  },
-  {
-    "id": "vitrines",
-    "title": "ויטרינות והזזה",
-    "text": "לסלון וליציאה למרפסת או לגינה. בודקים איך מתכננים את המסילה והסף.",
-    "links": [
-      {
-        "title": "ויטרינות ומערכות הזזה",
-        "slug": "סגנון-מודרני",
-        "anchor": "sliding-systems"
-      }
-    ]
-  },
-  {
-    "id": "doors",
-    "title": "דלתות",
-    "text": "דלתות אלומיניום לפנים ולחוץ, לפי כיוון הפתיחה והזיגוג.",
-    "links": [
-      {
-        "title": "דלתות אלומיניום",
-        "slug": "סגנון-כפרי-בלגי",
-        "anchor": "belgian-doors"
-      }
-    ]
-  },
-  {
-    "id": "shading",
-    "title": "תריסים והצללה",
-    "text": "תריסי גלילה ורפפות לפי הצורך באור ובפרטיות וההכנות שכבר קיימות.",
-    "links": [
-      {
-        "title": "תריסי גלילה",
-        "slug": "תריסים-ופתרונות-הצללה",
-        "anchor": "roller-shutters"
-      },
-      {
-        "title": "רפפות",
-        "slug": "תריסים-ופתרונות-הצללה",
-        "anchor": "louvers"
-      }
-    ]
-  },
-  {
-    "id": "outdoor",
-    "title": "מסתורי כביסה ופתרונות חוץ",
-    "text": "מסתורים לפי מידה לכביסה, למזגנים ולדודים, עם אוורור וגישה לתחזוקה.",
-    "links": [
-      {
-        "title": "מסתורים ותשתיות חוץ",
-        "slug": "פתרונות-היקפיים-מאלומיניום",
-        "anchor": "outdoor-screens"
-      }
-    ]
-  }
+  ...productFamilies.map(item => ({
+    id: item.id, title: item.nav, slug: item.slug, text: item.text,
+    links: item.id === 'windows'
+      ? [{title:'חלונות ציר וקיפ',slug:item.slug,anchor:'hinged-windows'},
+         {title:'חלונות הזזה',slug:item.slug,anchor:'sliding-windows'}]
+      : [{title:item.id === 'doors' ? 'דלתות ציר מזוגגות' : item.nav,slug:item.slug}],
+  })),
+  {id:'shading',title:'תריסים והצללה',slug:'תריסים-ופתרונות-הצללה',
+    text:'תריסי גלילה, רפפות ופתרונות הצללה.',
+    links:[{title:'תריסי גלילה',slug:'תריסים-ופתרונות-הצללה',anchor:'roller-shutters'},
+           {title:'רפפות',slug:'תריסים-ופתרונות-הצללה',anchor:'louvers'}]},
+  {id:'outdoor',title:'מסתורי כביסה',slug:'פתרונות-היקפיים-מאלומיניום',
+    text:'מסתורים לפי מידה עם אוורור וגישה לתחזוקה.',
+    links:[{title:'מסתורי כביסה',slug:'פתרונות-היקפיים-מאלומיניום',anchor:'outdoor-screens'}]},
 ]
 
 export const factoryLink = {

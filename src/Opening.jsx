@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 const hinges = [4500,4300,5600,5800,5400]
 const small = [7000,1700,1600,1400]
 const triples = [9200,2600,9400]
@@ -15,18 +17,18 @@ function configuration(n) {
 
 export function Configuration({ n }) { return configuration(n) }
 
-export default function Opening({ n }) {
+export default function Opening({ n, tall = false, decorative = false }) {
   const pivot = hinges.includes(n)
   const grid = [4300,1700,7300].includes(n)
   const thin = [1400,5400,7400,9400].includes(n)
   const count = pivot ? 1 : triples.includes(n) ? 3 : 2
-  const width = pivot ? 140 : small.includes(n) ? 316 : count === 3 ? 432 : 390
-  const height = small.includes(n) ? 158 : 216
+  const width = pivot ? (tall ? 126 : 165) : small.includes(n) && !tall ? 316 : count === 3 ? 432 : 390
+  const height = !tall && (small.includes(n) || pivot) ? 158 : 216
   const x = (500-width)/2, y = 130-height/2
   const span = width/count, edge = thin ? 4 : grid ? 6 : 8
   const parts = Array.from({length:count},(_,i)=>i)
-  const glass = 'pane-' + n
-  return <svg viewBox="0 0 500 366" role="img" aria-label={`סדרה ${n}, חזית ומבט על להמחשת פתיחה של ${configuration(n)}`} xmlns="http://www.w3.org/2000/svg">
+  const glass = 'pane-' + useId()
+  return <svg viewBox="0 0 500 366" role={decorative ? undefined : "img"} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : `סדרה ${n}, חזית ומבט על: ${configuration(n)}`} xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id={glass} x1="0" y1="0" x2=".96" y2="1">
         <stop stopColor="#c7dde3"/><stop offset=".48" stopColor="#f6fbfc"/><stop offset=".49" stopColor="#e4f0f3"/><stop offset="1" stopColor="#c4dbe1"/>

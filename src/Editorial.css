@@ -655,3 +655,26 @@ html:has(.ed-head-home) { scroll-padding-top: 92px; }
   }
   .sketch-tiles a:hover .sketch-outline, .sketch-tiles a:focus-visible .sketch-outline { text-shadow: none; }
 }
+
+/* On the home page, keep the caption centered without covering the opening. */
+@media (min-width: 1000px) {
+  .sketch-products .sketch-tile-caption {
+    inset-block-start: auto;
+    padding-block: .4rem clamp(.75rem, 1.4vw, 1.3rem);
+    gap: .35rem;
+    text-align: center;
+  }
+  .sketch-products .sketch-tiles a::after {
+    background: linear-gradient(180deg, transparent 35%, #1113 55%, #111d 100%);
+  }
+  .sketch-products .sketch-tile-caption strong { line-height: 1.25; }
+}
+@media (max-width: 999px) {
+  .sketch-products .home-product-title {
+    color: var(--ink);
+    text-align: start;
+    line-height: 1.3;
+    align-self: center;
+    padding-inline-start: .2rem;
+  }
+}

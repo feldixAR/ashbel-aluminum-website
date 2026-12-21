@@ -1,4 +1,4 @@
-import { FamilyPage, FamilyMenu } from './Family'
+import { FamilyPage, FamilyMenu, ProductFamilyPage } from './Family'
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   Accessibility,
@@ -27,7 +27,7 @@ import {
 } from 'lucide-react'
 import { articles, articleRoute, getArticle } from './content/articles'
 import { guideSlugs, knowledgeStages, nextGuide } from './content/knowledgeJourney'
-import { seriesSpecs, recommendedFinishSamples, belgianFinishSamples } from './content/seriesSpecs'
+import { seriesSpecs } from './content/seriesSpecs'
 import { courtyardHomeProject, galleryItems, herzliyaRenovationProject, petahTikvaProject } from './content/gallery'
 import { homeContent, pages, sharedCta } from './content/pages'
 import * as catalog from './content/solutions'
@@ -459,16 +459,14 @@ function HomePage() {
         <h2>מוצרים</h2>
         <ul className="ed-list sketch-mobile-products">
           {getProductFinder().map((group) => {
-            const entry = group.links[0]
-            return <li key={group.id}><a href={`${href(`${routes.systems}/${entry.slug}`)}${entry.anchor ? `#${entry.anchor.replace(/^#/, '')}` : ''}`}><ProductThumbnail kind={group.id} /><span>{group.id === 'outdoors' ? 'מסתורי כביסה' : group.title}</span><ChevronLeft aria-hidden="true" /></a></li>
+            return <li key={group.id}><a href={href(`${routes.systems}/${group.slug}`)}><ProductThumbnail kind={group.id} /><span className="home-product-title">{group.title}</span><ChevronLeft aria-hidden="true" /></a></li>
           })}
           <li className="ed-list-all"><a href={href(routes.systems)}>כל המוצרים <ChevronLeft aria-hidden="true" /></a></li>
         </ul>
         <ul className="sketch-tiles">
           {getProductFinder().map((group) => {
-            const entry = group.links[0]
             return <li key={group.id} data-kind={group.id}>
-              <a href={`${href(`${routes.systems}/${entry.slug}`)}${entry.anchor ? `#${entry.anchor.replace(/^#/, '')}` : ''}`}>
+              <a href={href(`${routes.systems}/${group.slug}`)}>
                 <img src={asset(group.id === 'shading' ? 'media/projects/herzliya-pituach/herzliya-pituach-louver-closeup-10.jpg' : productThumbnails[group.id] || productThumbnails.outdoor)} alt="" loading="lazy" width="480" height="330" />
                 <span className="sketch-tile-caption">
                   <strong>{group.id === 'outdoors' ? 'מסתורי כביסה' : group.title}</strong>
@@ -545,16 +543,8 @@ function ProcessSection() {
   )
 }
 
-const fallbackFinder = [
-  { id: 'windows', title: 'חלונות', links: [{ slug: 'סגנון-מודרני', title: 'חלונות בקווים נקיים' }, { slug: 'סגנון-כפרי-בלגי', title: 'חלונות בלגיים' }] },
-  { id: 'vitrines', title: 'ויטרינות והזזה', links: [{ slug: 'סגנון-מודרני', title: 'ויטרינות רחבות' }] },
-  { id: 'doors', title: 'דלתות', links: [{ slug: 'סגנון-כפרי-בלגי', title: 'דלתות אלומיניום' }] },
-  { id: 'shading', title: 'תריסים והצללה', links: [{ slug: 'תריסים-ופתרונות-הצללה', title: 'תריסים ופתרונות הצללה' }] },
-  { id: 'outdoors', title: 'מסתורי כביסה ופתרונות חוץ', links: [{ slug: 'פתרונות-היקפיים-מאלומיניום', title: 'מסתורי כביסה ופתרונות חוץ' }] },
-]
-
 function getProductFinder() {
-  return catalog.productFinder || fallbackFinder
+  return catalog.productFinder
 }
 
 function ProductLink({ entry }) {
@@ -569,13 +559,14 @@ function SystemsPage() {
     <>
       <section className="editorial-intro">
         <h1>מוצרי אלומיניום</h1>
-        <p>בחרו מה אתם מחפשים: חלון, ויטרינה, דלת, תריס או מסתור כביסה. לכל מוצר יש הסבר על האפשרויות ומה כדאי לבדוק לפני שמזמינים.</p>
+        <p>בחרו לפי מה שצריך בפתח, או לפי הסגנון שמתכננים לכל הבית.</p>
+        <nav className="inline-links catalog-jumps" aria-label="ניווט בקטלוג"><a href="#by-product">לפי מוצר</a><a href="#by-style">לפי סגנון</a></nav>
       </section>
-      <div className="af-width"><FamilyMenu /></div>
-      <section className="section product-finder sketch-finder" aria-label="מוצרים לפי שימוש">
+      <section className="section product-finder sketch-finder catalog-block" id="by-product" aria-labelledby="catalog-products">
+        <h2 id="catalog-products">לפי מוצר</h2>
         {groups.map((group) => (
           <div key={group.id} id={group.id} className="product-finder-row">
-            <h2><ProductThumbnail kind={group.id} />{group.title}</h2>
+            <h3><a href={href(`${routes.systems}/${group.slug}`)}><ProductThumbnail kind={group.id} />{group.title}</a></h3>
             <div>
               {group.text ? <p>{group.text}</p> : null}
               <div className="inline-links">{group.links.map((entry) => <ProductLink key={entry.title} entry={entry} />)}</div>
@@ -584,28 +575,40 @@ function SystemsPage() {
         ))}
         {factory ? (
           <div className="product-finder-row" id="factory">
-            <h2><TopicIcon kind="factory" />שירותי מפעל</h2>
+            <h3><TopicIcon kind="factory" />שירותי מפעל</h3>
             <div><p>{factory.text}</p><div className="inline-links"><ProductLink entry={factory} /></div></div>
           </div>
         ) : null}
       </section>
+      <section className="af-width catalog-block catalog-styles" id="by-style" aria-labelledby="catalog-styles"><h2 id="catalog-styles">לפי סגנון</h2><p>אותו קו עיצובי בחלונות, בוויטרינות ובדלתות.</p><FamilyMenu /></section>
       <ContactCta />
     </>
   )
 }
 
 function ProductPage({ solution }) {
-  if (solution.entries) {
-    const home = solution.id === 'modern' ? petahTikvaProject : solution.id === 'belgian' ? courtyardHomeProject : null
+  if (solution.productFamily) {
+    const guides = solution.guides.map(getArticle).filter(Boolean)
+    const example = solution.id === 'windows' ? {
+      image: 'media/projects/standalone/window-lower-fixed-panel.webp', alt: 'חלון עם חלק תחתון קבוע', label: 'חלון עם חלק תחתון קבוע'
+    } : solution.id === 'vitrines' ? {
+      image: 'media/projects/standalone/white-sliding-balcony.webp', alt: 'ויטרינת הזזה ביציאה למרפסת', label: 'ויטרינת הזזה למרפסת'
+    } : null
     return <>
-      <FamilyPage family={solution} />
-      {home && <section className="section product-examples" aria-label="עבודות לדוגמה">
-        <h2>{home.title}</h2>
-        <ProjectGrid items={home.photos.slice(0,3)} showCaptions={false} />
+      <ProductFamilyPage product={solution} />
+      {example && <section className="af-width af-example" aria-labelledby="product-example-heading">
+        <h2 id="product-example-heading">דוגמה מהעבודה</h2>
+        <figure><img src={asset(example.image)} alt={example.alt} loading="lazy" /><figcaption>{example.label}</figcaption></figure>
+        <a className="text-link" href={href(routes.projects)}>לעבודות נוספות <ArrowLeft aria-hidden="true" /></a>
       </section>}
-      <ContactCta />
+      <ArticleLinks items={guides} title="מה כדאי לבדוק לפני שמזמינים" />
+      <section className="af-width af-product-cta"><h2>מתכננים פתחים לפרויקט?</h2>
+        <p>עם תוכנית או מפרט אפשר להתחיל בבדיקה. אם עוד אין מפרט, אפשר להתחיל בשיחה.</p>
+        <div className="inline-links"><WhatsAppLink message={whatsappMessages.plans} label="יש לי תוכנית או מפרט" wide /><a href={href(routes.contact)}>אני צריך עזרה בבחירה <ArrowLeft aria-hidden="true" /></a></div>
+      </section>
     </>
   }
+  if (solution.entries) return <><FamilyPage family={solution} /><ContactCta /></>
   const isVitrinePage = solution.id === 'modern'
   const cover = isVitrinePage ? courtyardHomeProject.photos[0] : null
   const isShadingPage = solution.id === 'shading'
@@ -627,7 +630,7 @@ function ProductPage({ solution }) {
           <section className="editorial-intro product-intro product-intro-text">
             <a className="text-link" href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a>
             <h1>{solution.title}</h1>
-            <p>תריסי גלילה חשמליים עם ארגז סמוי או חיצוני</p>
+            <p>תריסי גלילה, רפפות ופתרונות הצללה לפי הפתח וההכנות בשטח.</p>
             <WhatsAppLink message={whatsappMessages.plans} />
           </section>
           <section className="section product-examples shutter-portraits" aria-label="תמונות תריסי גלילה מהעבודה">
@@ -859,7 +862,7 @@ function ProjectDetailPage({ project }) {
       </section>
       <div className="section inline-links project-product-links" aria-label="מוצרים שמופיעים בבית">
         {project.id === 'petah-tikva' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>על אפשרויות הצללה <ArrowLeft aria-hidden="true" /></a> : null}
-        {project.id === 'belgian-home' ? <a href={`${href(`${routes.systems}/סגנון-מודרני`)}#wide-vitrines`}>מה בודקים בוויטרינה ליציאה לחצר <ArrowLeft aria-hidden="true" /></a> : null}
+        {project.id === 'belgian-home' ? <a href={href(`${routes.systems}/ויטרינות-הזזה`)}>מה בודקים בוויטרינה ליציאה לחצר <ArrowLeft aria-hidden="true" /></a> : null}
         {project.id === 'herzliya' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>ארגז תריס חיצוני או סמוי <ArrowLeft aria-hidden="true" /></a> : null}
       </div>
       <ContactCta />
@@ -1104,7 +1107,7 @@ function SeriesGuide({ article, related, products }) {
           <h2>איך שומרים על מראה בלגי במטבח וביציאה לחצר?</h2>
           <p>בחלון ציר אפשר לבחון את 4300, בחלון הזזה מעל השיש את 1700 ובוויטרינת הזזה את 7300. בקשו חזית אחת של כל הפתחים הסמוכים. סמנו עליה את גובה הקווים האופקיים ביחס לריצוף, כדי לראות אם החלוקות ממשיכות זו את זו גם כשאדן החלון גבוה מסף הדלת.</p>
         </section>
-        <section className="series-note"><h2>חלונות ודלתות לפי סגנון</h2><FamilyMenu compact /></section>
+        <section className="series-note"><h2>ממשיכים לפי סוג הפתח</h2><nav className="inline-links" aria-label="מוצרים לפי סוג פתח"><a href={href(routes.systems+'/חלונות')}>חלונות</a><a href={href(routes.systems+'/ויטרינות-הזזה')}>ויטרינות הזזה</a><a href={href(routes.systems+'/דלתות')}>דלתות</a></nav><h2>חלונות ודלתות לפי סגנון</h2><FamilyMenu compact /><a className="text-link" href={href(routes.knowledge+'/גימור-וצבע-לאלומיניום')}>מדריך לבחירת גוון וגימור</a></section>
         <section className="series-note">
           <h2>מה לבקש בהצעת המחיר לכל פתח?</h2>
           <p>מבקשים מידת פתח גמורה, חלוקת כנפיים והרכב זכוכית. מוסיפים לשרטוט רשת, תריס או קבועים לפי הצורך. לפני הזמנה מאשרים את היצרן, הדגם והתצורה לפי הפתח בפועל.</p>
@@ -1119,7 +1122,6 @@ function SeriesGuide({ article, related, products }) {
 
 function SeriesSpecCard({ item }) {
   const spec = seriesSpecs[item.series]
-  const finishSamples = item.family === 'בלגי' ? belgianFinishSamples : recommendedFinishSamples
   return (
     <section className="series-record series-spec-record" id={`klil-${item.series}`}>
       <h3>{item.title}</h3>
@@ -1146,14 +1148,6 @@ function SeriesSpecCard({ item }) {
           </table>
           <p className="series-source-note"><a className="text-link" href={item.source}>מפרט קליל {item.series}</a> · עובי הזיגוג תלוי בדגם הכנף. הטווחים אינם המלצה לעובי זכוכית בפתח מסוים.</p>
         </div>
-      </div>
-      <div className="series-colors">
-        <h4>צבע וגימור</h4>
-        
-          <ul className="series-color-list">
-            {finishSamples.map(({ name, code, tone }) => <li key={code}><span className="series-color-sample" style={{ backgroundColor: tone }} aria-hidden="true" /><strong>{name}</strong><span dir="ltr">{code}</span></li>)}
-          </ul>
-        <p>דוגמאות לגימורי איירון ופיין איירון ממניפת היצרן. הגוונים על המסך משוערים; לפני הזמנה בודקים דוגמה צבועה.</p>
       </div>
       <p className="series-site-check"><strong>מה בודקים בפתח שלכם?</strong> {item.body[1]}</p>
     </section>
