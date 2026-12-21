@@ -33,8 +33,8 @@ export const seriesRenders = {
   ],
   "9000": [
     [
-      "9000-vitrines-upper-lower-fixed.webp",
-      "ויטרינת הזזה עם קבוע עליון וקבוע תחתון בצד",
+      "9000-vitrines-light-grey.webp",
+      "ויטרינת הזזה באפור בהיר, עם קבוע עליון וחלוקה תחתונה בכנפיים",
       "vitrines",
       1120,
       747

@@ -1214,7 +1214,7 @@ function ContactCta() {
 function CtaActions({ showWhatsApp = true, compact = false }) {
   return (
     <div className="ed-contact-actions" aria-label="דרכי התקשרות">
-      {showWhatsApp ? <WhatsAppLink wide label={compact ? 'וואטסאפ' : undefined} /> : null}
+      {showWhatsApp ? <WhatsAppLink wide outline={compact} label={compact ? 'וואטסאפ' : undefined} /> : null}
       <a href={`tel:${siteInfo.phone}`} className="ed-contact-utility"><Phone aria-hidden="true" />{compact ? 'טלפון' : 'התקשרו אלינו'}</a>
       <a href={`mailto:${siteInfo.email}`} className="ed-contact-utility"><Mail aria-hidden="true" />{compact ? 'מייל' : 'שליחת מייל'}</a>
     </div>
@@ -1229,18 +1229,17 @@ function Footer({ contactInPage }) {
           <Brand light />
           <p>{siteInfo.location}</p>
         </div>
-        <div className="ed-foot-navigation">
-          <h2>ניווט באתר</h2>
-          <nav aria-label="קישורי תחתית">{footerNavItems.filter((item) => item.route !== routes.home).map((item) => (
-            <a key={item.route} href={href(item.route)}>{item.label}</a>
-          ))}</nav>
-        </div>
         {contactInPage ? null : (
           <div className="ed-foot-contact">
-            <h2>צור קשר</h2>
             <CtaActions compact />
           </div>
         )}
+        <details className="ed-foot-navigation">
+          <summary>קישורים באתר <ChevronLeft aria-hidden="true" /></summary>
+          <nav aria-label="קישורי תחתית">{footerNavItems.filter((item) => item.route !== routes.home).map((item) => (
+            <a key={item.route} href={href(item.route)}>{item.label}</a>
+          ))}</nav>
+        </details>
       </div>
       <div className="ed-foot-bottom">
         <a href={href(routes.accessibility)}>הצהרת נגישות</a>

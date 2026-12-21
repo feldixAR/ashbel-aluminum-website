@@ -1,5 +1,14 @@
 @import url("./plex-fonts.css");
 
+@font-face {
+  font-family: Heebo;
+  src: url('/fonts/Heebo-hebrew.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+0590-05FF, U+200C-2010, U+20AA, U+FB1D-FB4F;
+}
+
 :root {
   --ink: #262628;
   --copy: #444449;
@@ -7,12 +16,14 @@
   --line: #d4d1ce;
   --line-strong: #a09a97;
   --surface-muted: #eeece9;
-  --cta: #343b50;
+  --brand-accent: #486471;
+  --cta: var(--brand-accent);
   --shadow-sm: 0 14px 32px rgba(15, 23, 42, 0.08);
   --shadow-md: 0 18px 44px rgba(15, 23, 42, 0.13);
   --shadow-lg: 0 28px 70px rgba(15, 23, 42, 0.18);
   font-family: "IBM Plex Sans Hebrew", Arial, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
+  font-weight: 400;
   background: #f7f6f4;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
