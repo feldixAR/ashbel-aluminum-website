@@ -182,6 +182,7 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
       <div className="af-copy">
         <p>{spec.copy}</p>
         {kind && n === 7000 && <a className="af-context" href={productURL(kind === 'windows' ? 'ויטרינות-הזזה' : 'חלונות')+'#series-7000'}>סדרה <bdi dir="ltr">7000</bdi> גם {kind === 'windows' ? 'לוויטרינות' : 'לחלונות'}</a>}
+        <a className="af-context" href="#series-quote">להצעת מחיר או לפגישת ייעוץ</a>
       </div>
       <div className="af-opening-media">
         <figure className="af-opening-diagram">
@@ -302,6 +303,7 @@ export function ProductFamilyPage({ product }) {
     </section>)}
     <div className="af-width af-more">
       <h2>ממשיכים לפי סגנון</h2><FamilyMenu compact />
+      <a className="text-link" href={guide}>להשוואת סדרות קליל לפי סוג הפתח</a>
       <nav className="af-links" aria-label="מוצרים משלימים">{productFamilies.filter(item=>item.id!==product.id).map(item=><a key={item.id} href={productURL(item.slug)}>{item.nav}</a>)}</nav>
     </div>
   </article>

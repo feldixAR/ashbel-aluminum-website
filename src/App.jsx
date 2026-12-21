@@ -30,6 +30,7 @@ import { articles, articleRoute, getArticle } from './content/articles'
 import { guideSlugs, knowledgeStages, nextGuide } from './content/knowledgeJourney'
 import { familySeries } from './content/familySeries'
 import Opening from './Opening'
+import { recordWhatsAppClick } from './siteMeasurement'
 import { courtyardHomeProject, galleryItems, herzliyaRenovationProject, petahTikvaProject } from './content/gallery'
 import { homeContent, pages, sharedCta } from './content/pages'
 import * as catalog from './content/solutions'
@@ -49,6 +50,8 @@ import './Editorial.css'
 import './HomeProducts.css'
 
 const { processSteps, solutions } = catalog
+const seriesGuideHref = href(`${routes.knowledge}/${guideSlugs.series}`)
+const quoteHref = `${href(routes.contact)}#quote-or-consultation`
 
 const topicIcons = {
   windows: PanelTop,
@@ -261,9 +264,13 @@ function resolvePage(route) {
   return { meta: pages[routes.home], node: <HomePage /> }
 }
 
-function WhatsAppLink({ message, label = 'שלחו לנו הודעה בוואטסאפ', onClick, wide = false, outline = false }) {
+function WhatsAppLink({ message, label = 'שלחו לנו הודעה בוואטסאפ', onClick, wide = false, outline = false, intent = 'general' }) {
+  function handleClick(event) {
+    onClick?.(event)
+    if (!event.defaultPrevented && event.nativeEvent.isTrusted) recordWhatsAppClick(intent)
+  }
   return (
-    <a className={wide ? "wa-icon-link wa-wide" : "wa-icon-link"} href={whatsappHref(message)} aria-label={label} title={label} onClick={onClick}>
+    <a className={wide ? "wa-icon-link wa-wide" : "wa-icon-link"} href={whatsappHref(message)} aria-label={label} title={label} onClick={handleClick}>
       <img src={asset(outline ? 'media/site/whatsapp-outline-white.svg' : 'media/site/whatsapp.svg')} alt="" width="40" height="40" />
       {wide ? <span>{label}</span> : null}
     </a>
@@ -579,7 +586,7 @@ function SystemsPage() {
         <header className="af-width catalog-heading">
           <h1>מוצרי אלומיניום</h1>
           <p>בחרו לפי סוג הפתח או לפי הסגנון של הבית.</p>
-          <nav className="catalog-jump-nav" aria-label="ניווט בקטלוג"><a href="#by-product">לפי מוצר</a><a href="#by-style">לפי סגנון</a></nav>
+          <nav className="catalog-jump-nav" aria-label="ניווט בקטלוג"><a href="#by-product">לפי מוצר</a><a href="#by-style">לפי סגנון</a><a href={seriesGuideHref}>השוואת סדרות קליל</a></nav>
         </header>
         <section className="af-width catalog-block" id="by-product" aria-labelledby="catalog-products">
           <h2 id="catalog-products">לפי מוצר</h2>
@@ -612,7 +619,7 @@ function SystemsPage() {
 }
 
 function ProductPage({ solution }) {
-  if (solution.id === catalog.combinedModern.id) return <><CombinedModernPage /><ContactCta /></>
+  if (solution.id === catalog.combinedModern.id) return <><CombinedModernPage /><ContactCta quoteFlow /></>
   if (solution.productFamily) {
     const guides = solution.guides.map(getArticle).filter(Boolean)
     const example = solution.id === 'windows' ? {
@@ -628,13 +635,10 @@ function ProductPage({ solution }) {
         <a className="text-link" href={href(routes.projects)}>לעבודות נוספות <ArrowLeft aria-hidden="true" /></a>
       </section>}
       <ArticleLinks items={guides} title="מה כדאי לבדוק לפני שמזמינים" />
-      <section className="af-width af-product-cta"><h2>מתכננים פתחים לפרויקט?</h2>
-        <p>עם תוכנית או מפרט אפשר להתחיל בבדיקה. אם עוד אין מפרט, אפשר להתחיל בשיחה.</p>
-        <div className="inline-links"><WhatsAppLink message={whatsappMessages.plans} label="יש לי תוכנית או מפרט" wide /><a href={href(routes.contact)}>אני צריך עזרה בבחירה <ArrowLeft aria-hidden="true" /></a></div>
-      </section>
+      <ContactCta quoteFlow />
     </>
   }
-  if (solution.entries) return <><FamilyPage family={solution} /><ContactCta /></>
+  if (solution.entries) return <><FamilyPage family={solution} /><ContactCta quoteFlow /></>
   const isVitrinePage = solution.id === 'modern'
   const cover = isVitrinePage ? courtyardHomeProject.photos[0] : null
   const isShadingPage = solution.id === 'shading'
@@ -887,11 +891,11 @@ function ProjectDetailPage({ project }) {
         <ProjectGrid items={project.photos} showCaptions={false} />
       </section>
       <div className="section inline-links project-product-links" aria-label="מוצרים שמופיעים בבית">
-        {project.id === 'petah-tikva' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>על אפשרויות הצללה <ArrowLeft aria-hidden="true" /></a> : null}
-        {project.id === 'belgian-home' ? <a href={href(`${routes.systems}/ויטרינות-הזזה`)}>מה בודקים בוויטרינה ליציאה לחצר <ArrowLeft aria-hidden="true" /></a> : null}
-        {project.id === 'herzliya' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>ארגז תריס חיצוני או סמוי <ArrowLeft aria-hidden="true" /></a> : null}
+        {project.id === 'petah-tikva' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>לתריסים ופתרונות הצללה <ArrowLeft aria-hidden="true" /></a> : null}
+        {project.id === 'belgian-home' ? <a href={href(`${routes.systems}/ויטרינות-הזזה`)}>לכל ויטרינות ההזזה <ArrowLeft aria-hidden="true" /></a> : null}
+        {project.id === 'herzliya' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>לתריסי גלילה וארגזי תריס <ArrowLeft aria-hidden="true" /></a> : null}
       </div>
-      <ContactCta />
+      <ContactCta quoteFlow />
     </>
   )
 }
@@ -1135,6 +1139,12 @@ function SeriesGuide({ article, related, products }) {
           <nav className="series-index" aria-label="מעבר לפי סוג פתח">
             {article.seriesGroups.map((group) => <a key={group.id} href={`#series-${group.id}`}>{group.title}<ChevronLeft aria-hidden="true" /></a>)}
           </nav>
+          <nav className="inline-links" aria-label="השוואות נפוצות">
+            <a href="#compare-9000-9200"><bdi dir="ltr">9000</bdi> מול <bdi dir="ltr">9200</bdi></a>
+            <a href="#compare-1700-7000"><bdi dir="ltr">1700</bdi> מול <bdi dir="ltr">7000</bdi></a>
+            <a href="#compare-belgian">מערכות בסגנון כפרי בלגי</a>
+            <a href={quoteHref}>להצעת מחיר או לפגישת ייעוץ <ArrowLeft aria-hidden="true" /></a>
+          </nav>
         </header>
         {article.seriesGroups.map((group) => (
           <section className="series-group" key={group.id} id={`series-${group.id}`}>
@@ -1146,16 +1156,16 @@ function SeriesGuide({ article, related, products }) {
             </div>
           </section>
         ))}
-        <section className="series-note">
+        <section className="series-note" id="compare-9000-9200">
           <h2>קליל 9000 או 9200 לוויטרינה בסלון?</h2>
           <p>קליל 9000 מיועדת למפתחים בינוניים וגדולים. בפתח גדול וחשוף לרוח או כשמתכננים צלון בתוך הזכוכית, כדאי לבדוק גם את 9200. כדי להבין מה מקבלים בתוספת המחיר, בקשו שתי הצעות לאותה חלוקת כנפיים ולאותו הרכב זכוכית. אם אחת המערכות אינה מתאימה, בקשו לציין איזו דרישה חייבה את השינוי.</p>
           <p>השוו גם את <a className="text-link" href={href(articleRoute(getArticle('עומק-פתח-מסילות-רשת-ותריס')))}>העומק הדרוש למסילות, לרשת ולתריס</a>.</p>
         </section>
-        <section className="series-note">
+        <section className="series-note" id="compare-1700-7000">
           <h2>קליל 1700 או 7000 לחלון בחדר?</h2>
           <p>שתיהן מערכות הזזה. סדרה 1700 מציעה מראה בלגי, ואילו סדרה 7000 מציעה קווים ישרים. נניח שבתוכנית נדרשת יחידת זכוכית בידודית בעובי 18 מ״מ. בנתונים הטכניים שלמעלה העובי הזה מופיע בטווח של 7000, ואילו בסדרה 1700 מוצגת יחידה של 14 מ״מ. במקרה כזה בדקו את הדגם עם הספק לפני שינוי במפרט הזכוכית.</p>
         </section>
-        <section className="series-note">
+        <section className="series-note" id="compare-belgian">
           <h2>איך שומרים על מראה בלגי במטבח וביציאה לחצר?</h2>
           <p>בחלון ציר אפשר לבחון את 4300, בחלון הזזה מעל השיש את 1700 ובוויטרינת הזזה את 7300. בקשו חזית אחת של כל הפתחים הסמוכים. סמנו עליה את גובה הקווים האופקיים ביחס לריצוף, כדי לראות אם החלוקות ממשיכות זו את זו גם כשאדן החלון גבוה מסף הדלת.</p>
         </section>
@@ -1167,7 +1177,7 @@ function SeriesGuide({ article, related, products }) {
       </article>
       <KnowledgeNext article={article} />
       <ArticleLinks items={related.filter((item) => item.slug !== nextGuide[article.slug])} products={products} />
-      <ArticleCta />
+      <ContactCta quoteFlow />
     </>
   )
 }
@@ -1214,11 +1224,11 @@ function ArticleCta() {
 
 function ContactPage() {
   return (
-    <section className="contact-direct section">
+    <section className="contact-direct section" id="quote-or-consultation">
       <div>
         <h1>{sharedCta.title}</h1>
         <p>{sharedCta.text}</p>
-        <CtaActions />
+        <QuoteActions utilities />
         <p className="contact-direct-note">וואטסאפ ייפתח עם הודעה מוכנה. ההודעה תישלח רק אחרי שתלחצו על שליחה.</p>
       </div>
       <aside>
@@ -1232,24 +1242,43 @@ function ContactPage() {
   )
 }
 
-function ContactCta() {
+function ContactCta({ quoteFlow = false } = {}) {
   return (
-    <section className="contact-cta">
+    <section className="contact-cta" id={quoteFlow ? 'series-quote' : undefined}>
       <div>
         <h2>{sharedCta.title || homeContent.contactCtaTitle}</h2>
-        <p>{sharedCta.text || homeContent.contactCtaText}</p>
+        <p>{quoteFlow ? 'יש לכם תוכנית או מפרט? אפשר לצרף אותם בוואטסאפ. אם אתם עדיין בשלב הבחירה, אפשר לתאם פגישת ייעוץ ותכנון.' : sharedCta.text || homeContent.contactCtaText}</p>
       </div>
-      <CtaActions />
+      {quoteFlow ? <QuoteActions utilities /> : <CtaActions />}
     </section>
   )
+}
+
+function QuoteActions({ utilities = false }) {
+  return (
+    <div className="ed-contact-actions quote-actions" aria-label="הצעת מחיר או פגישת ייעוץ">
+      <WhatsAppLink wide message={whatsappMessages.quote} intent="quote_with_plans" label="שליחת תוכנית או מפרט" />
+      <a href={whatsappHref(whatsappMessages.consultation)} className="ed-contact-utility quote-consult"
+        onClick={event => { if (event.nativeEvent.isTrusted) recordWhatsAppClick('planning_consultation') }}>
+        לפגישת ייעוץ ותכנון <ArrowLeft aria-hidden="true" />
+      </a>
+      {utilities && <ContactUtilityLinks />}
+    </div>
+  )
+}
+
+function ContactUtilityLinks({ compact = false }) {
+  return <>
+    <a href={`tel:${siteInfo.phone}`} className="ed-contact-utility"><Phone aria-hidden="true" />{compact ? 'טלפון' : 'התקשרו אלינו'}</a>
+    <a href={`mailto:${siteInfo.email}`} className="ed-contact-utility"><Mail aria-hidden="true" />{compact ? 'מייל' : 'שליחת מייל'}</a>
+  </>
 }
 
 function CtaActions({ showWhatsApp = true, compact = false }) {
   return (
     <div className="ed-contact-actions" aria-label="דרכי התקשרות">
       {showWhatsApp ? <WhatsAppLink wide outline={compact} label={compact ? 'וואטסאפ' : undefined} /> : null}
-      <a href={`tel:${siteInfo.phone}`} className="ed-contact-utility"><Phone aria-hidden="true" />{compact ? 'טלפון' : 'התקשרו אלינו'}</a>
-      <a href={`mailto:${siteInfo.email}`} className="ed-contact-utility"><Mail aria-hidden="true" />{compact ? 'מייל' : 'שליחת מייל'}</a>
+      <ContactUtilityLinks compact={compact} />
     </div>
   )
 }

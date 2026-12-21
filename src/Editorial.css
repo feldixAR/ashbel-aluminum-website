@@ -952,3 +952,8 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 .process-flow-photo img { border-radius: 4px; }
 .process-flow-photo figcaption { margin-block-start: 0; }
 .process-flow-photo .about-detail-link { color: var(--brand-accent); }
+
+.quote-actions .quote-consult { grid-column: 1 / -1; }
+.series-note[id], #series-quote, #quote-or-consultation { scroll-margin-block-start: 6rem; }
+
+.af-copy .af-context + .af-context { margin-inline-start: 1rem; }
