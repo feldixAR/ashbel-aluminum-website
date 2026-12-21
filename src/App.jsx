@@ -938,26 +938,35 @@ function AboutPage() {
       <section className="editorial-intro about-direct">
         <div>
           <h1>אודותינו</h1>
-          <p>אנחנו מייצרים ומתקינים חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים. חלק מאנשי הצוות שלנו עובדים בתחום כבר 40 שנה, וחלקם דור שני במקצוע.</p>
-          <p>בבית פרטי או בבניין מגורים, אנחנו עוברים על התוכנית והמפרט לפני שמכינים הצעה. בהצעה מפרטים לפי פתחים מה כלול, ומה עוד צריך להחליט או לתאם בשטח.</p>
+          <p>אשבל אלומיניום מייצרת ומתקינה חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים.</p>
+          <p>החברה מלווה בעלי בתים, קבלנים ויזמים מבדיקת התוכניות ועד למסירה. הצעת המחיר מפורטת לפי פתחים, כך שאפשר לראות מה כלול ומה עדיין דורש החלטה או תיאום.</p>
         </div>
         <figure>
           <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 44vw" />
-          <figcaption>התקנת ויטרינות בבית בשיפוץ בהרצליה. <a href={caseHref(projectCases[2])}>לפרויקט בהרצליה</a></figcaption>
+          <figcaption><a href={caseHref(projectCases[2])}>לפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a></figcaption>
         </figure>
       </section>
-      <section className="section decision-section">
-        <h2>מהתוכנית עד המסירה</h2>
-        <div className="decision-list">
-          <article><h3>מתאימים את המפרט</h3><p>כדאי להבין מה ההבדל בין האפשרויות לפני שבוחרים. אם משהו בתוכנית לא מתאים לפתח בפועל, נסביר מה אפשר לעשות אחרת.</p></article>
-          <article><h3>מודדים ומתאמים</h3><p>לפני הייצור נבדוק את המידות באתר ונתאם עם בעלי המקצוע את ההכנות הנדרשות.</p></article>
-          <article><h3>מייצרים, מתקינים ומוסרים</h3><p>הייצור וההתקנה נעשים לפי המידות והמפרט שסיכמנו. במסירה נעבור איתכם על הפתיחה, הסגירה והגימור.</p></article>
+      <section className="section decision-section about-production" aria-labelledby="about-production-title">
+        <div className="about-production-copy">
+          <h2 id="about-production-title">מהתוכנית עד המסירה</h2>
+          <div className="decision-list">
+            <article><h3>בדיקת המפרט</h3><p>בודקים את המערכת, סוג הפתיחה והזיגוג לכל פתח. אם נדרשת חלופה, מציגים אותה לפני שמאשרים את ההצעה.</p></article>
+            <article><h3>מדידה ותיאום</h3><p>מאמתים מידות בשטח ומתאמים את ההכנות עם בעלי המקצוע לפני הייצור.</p></article>
+            <article><h3>ייצור, התקנה ומסירה</h3><p>מייצרים ומתקינים לפי המפרט שאושר. במסירה בודקים את פעולת החלונות והדלתות ואת הגימור.</p></article>
+          </div>
+          <a className="text-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
         </div>
-        <a className="text-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
+        <figure className="about-production-photo">
+          <img src={asset('media/site/aluminum-production-equipment.webp')}
+            srcSet={`${asset('media/site/aluminum-production-equipment-720.webp')} 720w, ${asset('media/site/aluminum-production-equipment.webp')} 1402w`}
+            sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1200px) 40vw, 495px"
+            width="1402" height="1071" alt="מכבש לעיבוד אלומיניום עם מיגון צהוב" loading="lazy" decoding="async" />
+          <figcaption>ציוד לעיבוד אלומיניום</figcaption>
+        </figure>
       </section>
-      <section className="section decision-section">
+      <section className="section decision-section about-standards">
         <h2>יבוא ישיר ותקינה</h2>
-        <p>אנחנו מייבאים מוצרים ישירות. לפי הדגם שנבחר לפרויקט אפשר לעיין במסמכים המעידים על התאמתו לדרישות התקינה הישראלית הרלוונטיות לו.</p>
+        <p>אשבל מייבאת מוצרים ישירות. לאחר בחירת הדגם אפשר לעיין במסמכי ההתאמה לדרישות התקינה הישראלית הרלוונטיות לו.</p>
       </section>
       <ContactCta />
     </>
