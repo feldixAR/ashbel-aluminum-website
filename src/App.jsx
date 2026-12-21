@@ -500,7 +500,6 @@ function HomePage() {
         </div>
         <figure>
           <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 42vw" />
-          <figcaption>הצוות שלנו מתקין ויטרינות בבית בשיפוץ בהרצליה.</figcaption>
         </figure>
       </section>
     </>

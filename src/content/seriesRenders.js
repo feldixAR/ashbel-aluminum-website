@@ -33,8 +33,8 @@ export const seriesRenders = {
   ],
   "9000": [
     [
-      "9000-vitrines.webp",
-      "ויטרינה עם חלק זכוכית קבוע",
+      "9000-vitrines-upper-lower-fixed.webp",
+      "ויטרינת הזזה עם קבוע עליון וקבוע תחתון בצד",
       "vitrines",
       1120,
       747

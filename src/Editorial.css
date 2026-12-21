@@ -703,3 +703,19 @@ html:has(.ed-head-home) { scroll-padding-top: 92px; }
 @media (min-width:1000px) {
   .sketch-products .sketch-tiles img { aspect-ratio: .90; }
 }
+
+.ed-drawer .ed-drawer-head > button {
+  flex: 0 0 44px;
+  min-width: 44px;
+  min-height: 44px;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+.ed-drawer .ed-drawer-head > button > svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
