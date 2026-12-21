@@ -765,7 +765,7 @@ function ProjectsPage() {
       </div>
       <section className="section section-light product-examples" aria-label="גלריית עבודות לדוגמה">
         <SectionTitle title="חלונות ופתחים" align="start" />
-        <ProjectCarousel items={items} label="כל תמונות העבודות לדוגמה" captions="gallery" />
+        <ProjectCarousel items={items} label="כל תמונות העבודות לדוגמה" captions="gallery" showcase />
       </section>
       <ContactCta />
     </>
@@ -806,7 +806,7 @@ function ProjectDetailPage({ project }) {
   )
 }
 
-function ProjectCarousel({ items, label, captions }) {
+function ProjectCarousel({ items, label, captions, showcase = false }) {
   const track = useRef(null)
   const id = useId()
   const [active, setActive] = useState(0)
@@ -837,7 +837,7 @@ function ProjectCarousel({ items, label, captions }) {
 
   if (!items.length) return null
   return (
-    <div className="ash-album">
+    <div className={`ash-album${showcase ? ' ash-album-showcase' : ''}`}>
       <div id={id} className="ash-album-track" ref={track} role="region" aria-label={label} tabIndex={items.length > 1 ? 0 : undefined}
         onScroll={() => setActive(nearestSlide())} onKeyDown={(event) => {
           if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return
@@ -846,10 +846,14 @@ function ProjectCarousel({ items, label, captions }) {
         }}>
         {items.map((item) => {
           const caption = captions === 'gallery' ? (item.galleryCaption || item.title) : captions === 'details' ? item.detailCaption : captions === 'titles' ? item.title : null
+          const photo = <ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" />
+          const displayed = item.rotateLeft ? <div className="ash-album-rotated">{photo}</div> : photo
+          const colors = item.galleryTone || []
           return <figure className="ash-album-slide" key={item.image}>
-            {item.rotateLeft ? (
-              <div className="ash-album-rotated"><ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" /></div>
-            ) : <ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" />}
+            {showcase ? <div className="ash-album-stage" style={{ '--album-edge-a': colors[0], '--album-edge-b': colors[1] }}>
+              <ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" decorative />
+              {displayed}
+            </div> : displayed}
             {caption && <figcaption className="project-opening-caption">{caption}</figcaption>}
           </figure>
         })}
@@ -872,7 +876,7 @@ function ProjectGrid({ items, showCaptions = true }) {
   </div>
 }
 
-function ProjectPhoto({ item, sizes }) {
+function ProjectPhoto({ item, sizes, decorative = false }) {
   return (
     <img
       src={asset(item.image)}
@@ -880,7 +884,8 @@ function ProjectPhoto({ item, sizes }) {
       sizes={item.mediumImage ? sizes : undefined}
       width={item.width}
       height={item.height}
-      alt={item.alt}
+      className={decorative ? "ash-album-ambience" : undefined}
+      alt={decorative ? "" : item.alt}
       loading="lazy"
     />
   )
