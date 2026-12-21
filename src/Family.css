@@ -185,8 +185,15 @@
 .af-tech-rows dd>span+span{margin-top:.16rem}
 .af-tech-rows p{margin:.55rem 0 0;font-size:.92rem;color:#495b62}
 
-.af-render-stack{grid-area:art;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;min-width:0;width:100%;align-items:start}
+.af-render-stack{grid-area:gallery;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;min-width:0;width:100%;align-items:start}
 .af-grid .af-render{grid-area:auto;width:100%;max-width:none;align-self:start;padding:0;background:transparent}
 .af-render img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:var(--panel)}
 .af-render figcaption{padding-block:7px 0;text-align:start}
 @media(max-width:560px){.af-render-stack{grid-template-columns:minmax(0,1fr)}}
+
+.af-grid.af-grid--with-renders,.af-row:nth-of-type(even) .af-grid.af-grid--with-renders{grid-template-rows:auto auto 1fr auto}
+.af-grid.af-grid--with-renders{grid-template-areas:"title art" "copy art" "gallery art" "details details"}
+.af-row:nth-of-type(even) .af-grid.af-grid--with-renders{grid-template-areas:"art title" "art copy" "art gallery" "details details"}
+@media(max-width:820px){
+ .af-grid.af-grid--with-renders,.af-row:nth-of-type(even) .af-grid.af-grid--with-renders{grid-template-areas:"title" "copy" "art" "gallery" "details";grid-template-rows:auto}
+}

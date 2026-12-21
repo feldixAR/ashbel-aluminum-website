@@ -140,21 +140,22 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
   const Heading = 'h'+level
   const renders = (seriesRenders[n] || []).filter(([, , use]) => !kind || use === kind)
   return <section className="af-row" id={'series-'+n}>
-    <div className="af-width af-grid" id={alias}>
+    <div className={renders.length ? "af-width af-grid af-grid--with-renders" : "af-width af-grid"} id={alias}>
       <Heading className="af-series-title"><SeriesStyleLabel n={n} /><span className="af-series-kicker">סדרה <bdi dir="ltr">{n}</bdi></span><span>{spec.title}</span></Heading>
       <div className="af-copy">
         <p>{spec.copy}</p>
         {kind && n === 7000 && <a className="af-context" href={productURL(kind === 'windows' ? 'ויטרינות-הזזה' : 'חלונות')+'#series-7000'}>סדרה <bdi dir="ltr">7000</bdi> גם {kind === 'windows' ? 'לוויטרינות' : 'לחלונות'}</a>}
       </div>
-      {renders.length ? <div className="af-render-stack">
+      <figure className="af-opening-diagram">
+        <span aria-hidden="true">חזית</span><Opening n={n} tall={kind === 'vitrines' || kind === 'doors'}/><span aria-hidden="true">מבט על</span>
+        <figcaption>המחשת פתיחה, לא שרטוט לביצוע</figcaption>
+      </figure>
+      {renders.length > 0 && <div className="af-render-stack">
         {renders.map(([file, label, , width, height]) => <figure className="af-render" key={file}>
           <img src={'/media/catalog/'+file} alt={label} width={width} height={height} loading="lazy" decoding="async" />
           <figcaption>{label}</figcaption>
         </figure>)}
-      </div> : <figure>
-        <span aria-hidden="true">חזית</span><Opening n={n} tall={kind === 'vitrines' || kind === 'doors'}/><span aria-hidden="true">מבט על</span>
-        <figcaption>המחשת פתיחה, לא שרטוט לביצוע</figcaption>
-      </figure>}
+      </div>}
       <details className="af-details">
         <summary>נתונים טכניים</summary>
         <ProductTechnicalRows n={n} kind={kind} />
