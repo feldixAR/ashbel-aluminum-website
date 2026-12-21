@@ -6,6 +6,13 @@ export const seriesRenders = {
       "windows",
       1120,
       840
+    ],
+    [
+      "4500-doors.webp",
+      "דלת ציר מזוגגת בלבן",
+      "doors",
+      747,
+      1120
     ]
   ],
   "7000": [
@@ -29,6 +36,13 @@ export const seriesRenders = {
       "9000-vitrines.webp",
       "ויטרינה עם חלק זכוכית קבוע",
       "vitrines",
+      1120,
+      747
+    ],
+    [
+      "9000-windows.webp",
+      "חלון הזזה בשתי כנפיים",
+      "windows",
       1120,
       747
     ]
@@ -69,8 +83,15 @@ export const seriesRenders = {
   ],
   "7300": [
     [
-      "7300-vitrines.webp",
-      "ויטרינה בלגית",
+      "7300-windows-mocha.webp",
+      "חלון הזזה בגוון מוקה",
+      "windows",
+      1120,
+      560
+    ],
+    [
+      "7300-vitrines-mocha.webp",
+      "ויטרינת הזזה בגוון מוקה",
       "vitrines",
       1120,
       560
@@ -92,6 +113,13 @@ export const seriesRenders = {
       "windows",
       747,
       1120
+    ],
+    [
+      "5600-doors.webp",
+      "דלת ציר עם קבוע צד",
+      "doors",
+      747,
+      1120
     ]
   ],
   "7600": [
@@ -99,6 +127,13 @@ export const seriesRenders = {
       "7600-vitrines.webp",
       "ויטרינת הזזה באוהאוס",
       "vitrines",
+      1120,
+      630
+    ],
+    [
+      "7600-windows.webp",
+      "חלון הזזה עם חלק קבוע בצד",
+      "windows",
       1120,
       630
     ]
@@ -119,6 +154,13 @@ export const seriesRenders = {
       "windows",
       747,
       1120
+    ],
+    [
+      "5800-doors.webp",
+      "דלת ציר עם נתק תרמי",
+      "doors",
+      747,
+      1120
     ]
   ],
   "7800": [
@@ -128,6 +170,13 @@ export const seriesRenders = {
       "vitrines",
       1120,
       747
+    ],
+    [
+      "7800-windows.webp",
+      "חלון הזזה עם נתק תרמי",
+      "windows",
+      1120,
+      630
     ]
   ],
   "1400": [
@@ -162,6 +211,13 @@ export const seriesRenders = {
       "9400-vitrines.webp",
       "ויטרינת הזזה מינימליסטית",
       "vitrines",
+      1120,
+      747
+    ],
+    [
+      "9400-windows.webp",
+      "חלון הזזה בקווים מינימליסטיים",
+      "windows",
       1120,
       747
     ]
