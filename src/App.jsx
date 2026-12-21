@@ -1296,10 +1296,10 @@ function ContactCta({ quoteFlow = false } = {}) {
 function QuoteActions({ utilities = false }) {
   return (
     <div className="ed-contact-actions quote-actions" aria-label="הצעת מחיר או פגישת ייעוץ">
-      <WhatsAppLink wide message={whatsappMessages.quote} intent="quote_with_plans" label="שליחת תוכנית או מפרט" />
+      <WhatsAppLink wide message={whatsappMessages.quote} intent="quote_with_plans" label="שלחו מפרט לקבלת הצעה" />
       <a href={whatsappHref(whatsappMessages.consultation)} className="ed-contact-utility quote-consult"
         onClick={event => { if (event.nativeEvent.isTrusted) recordWhatsAppClick('planning_consultation') }}>
-        לפגישת ייעוץ ותכנון <ArrowLeft aria-hidden="true" />
+        תאמו פגישת ייעוץ <ArrowLeft aria-hidden="true" />
       </a>
       {utilities && <ContactUtilityLinks />}
     </div>
