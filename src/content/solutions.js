@@ -157,13 +157,14 @@ const catalog = [
   },
   {
     "id": "shading",
+    "showHeroImage": false,
     "seoTitle": "תריסי אלומיניום, רפפות ופתרונות הצללה | אשבל",
     "slug": "תריסים-ופתרונות-הצללה",
     "title": "תריסים ופתרונות הצללה",
     "displayTitle": "הצללה",
     "text": "תריסים, רפפות ומערכות הצללה לשליטה באור ופרטיות.",
-    "image": "media/projects/exterior-shutters.webp",
-    "alt": "תריסים כהים בחזית אבן בהירה",
+    "image": "media/projects/standalone/roller-shutter-recessed-stone.webp",
+    "alt": "תריס גלילה כהה במפתח גבוה בחזית אבן",
     "includes": [
       "תריסי גלילה",
       "רפפות",
@@ -180,16 +181,12 @@ const catalog = [
       {
         "title": "תריסי גלילה",
         "text": "לפני שבוחרים תריס ידני או חשמלי בודקים רוחב וגובה, מקום לארגז וגישה לתחזוקה.",
-        "image": "media/projects/exterior-shutters.webp",
-        "alt": "תריסים כהים בחזית אבן בהירה",
         "order": 1,
         "id": "roller-shutters",
       },
       {
         "title": "רפפות",
         "text": "שליטה באור, אוורור ופרטיות עם מראה נקי ומתוכנן.",
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg",
-        "alt": "תקריב של שלבי רפפה מאלומיניום",
         "order": 2,
         "id": "louvers",
       },
@@ -205,28 +202,20 @@ const catalog = [
     "legacySlugs": [],
     "gallery": [
       {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-shutter-front-04.jpg",
-        "alt": "תריס אלומיניום חום עם שלבים אופקיים בחזית בית",
-        "title": "תריס אלומיניום בחזית",
+        "image": "media/projects/standalone/roller-shutter-recessed-stone.webp",
+        "alt": "תריס גלילה כהה במפתח גבוה, מתחת לחיפוי בגוון עץ",
+        "title": "תריס גלילה במפתח גבוה",
+        "width": 1053,
+        "height": 1404,
         "order": 1
       },
       {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-shutters-05.jpg",
-        "alt": "חדר בשיפוץ עם חלונות ותריסי אלומיניום כהים",
-        "title": "חלונות ותריסים בחדר בשיפוץ",
+        "image": "media/projects/standalone/roller-shutter-stone-facade.webp",
+        "alt": "תריסי גלילה כהים בשתי קומות בחזית אבן",
+        "title": "תריסי גלילה בחזית אבן",
+        "width": 1049,
+        "height": 1399,
         "order": 2
-      },
-      {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg",
-        "alt": "תקריב של שלבי רפפה מאלומיניום בגוון כהה",
-        "title": "פרט רפפה מאלומיניום",
-        "order": 3
-      },
-      {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-louver-closeup-10.jpg",
-        "alt": "חלון רפפה מאלומיניום כהה בתוך חדר בשיפוץ",
-        "title": "רפפה פנימית כהה",
-        "order": 4
       }
     ],
   },

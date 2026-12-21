@@ -609,35 +609,49 @@ function ProductPage({ solution }) {
   }
   const isVitrinePage = solution.id === 'modern'
   const cover = isVitrinePage ? courtyardHomeProject.photos[0] : null
-  const shutterPhoto = solution.id === 'shading' ? herzliyaRenovationProject.photos[1] : null
+  const isShadingPage = solution.id === 'shading'
   const gallery = isVitrinePage
     ? ['window-lower-fixed-panel.webp', 'home-step-04-tilt-window.webp'].map((image) => galleryItems.find((item) => item.image.endsWith('/' + image))).filter(Boolean)
-    : shutterPhoto ? [shutterPhoto, ...sortByOrder(solution.gallery || [])] : sortByOrder(solution.gallery || [])
+    : sortByOrder(solution.gallery || [])
   const preferredGuides = isVitrinePage
     ? ['עומק-פתח-מסילות-רשת-ותריס', 'סוגי-פרופילים-ופתחים-המדריך-המלא-לבחירה-חכמה-בבית-הפרטי', 'סדרות-קליל-לפי-פתח'].map(getArticle).filter(Boolean)
     : solution.id === 'belgian' ? [getArticle('סדרות-קליל-לפי-פתח')].filter(Boolean) : []
   const options = sortByOrder(solution.options || [])
   const relatedArticles = [...new Set([...preferredGuides, ...articles.filter((article) => article.productSlugs?.includes(solution.slug))])].slice(0, 3)
   const dedupedGallery = gallery.filter((item, index, all) =>
-    item.image !== solution.image && all.findIndex((entry) => entry.image === item.image) === index,
+    (isShadingPage || item.image !== solution.image) && all.findIndex((entry) => entry.image === item.image) === index,
   )
   return (
     <>
-      {solution.image && solution.showHeroImage !== false ? (
+      {isShadingPage ? (
         <>
-          <section className={`ed-hero ed-internal${shutterPhoto ? ' ed-shading-hero' : ''}`}>
-            <img className="ed-heroimage" src={asset(cover?.image || shutterPhoto?.image || solution.image)} srcSet={cover ? `${asset(cover.mediumImage)} 640w, ${asset(cover.image)} ${cover.width}w` : undefined} sizes={cover ? '100vw' : undefined} alt={cover?.alt || shutterPhoto?.alt || solution.alt} fetchPriority="high" />
-            <div className="ed-hero-inner"><h1>{shutterPhoto ? 'תריסים והצללה' : cover ? 'ויטרינות הזזה וחלונות אלומיניום' : solution.title}{shutterPhoto ? <small>תריסי גלילה חשמליים עם ארגז סמוי או חיצוני</small> : null}</h1><WhatsAppLink message={whatsappMessages.plans} /></div>
+          <section className="editorial-intro product-intro product-intro-text">
+            <a className="text-link" href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a>
+            <h1>{solution.title}</h1>
+            <p>תריסי גלילה חשמליים עם ארגז סמוי או חיצוני</p>
+            <WhatsAppLink message={whatsappMessages.plans} />
           </section>
-          <div className="ed-product-caption ed-wrap"><a className="ed-line" href={href(routes.systems)}>למוצרים ←</a>{cover ? <a href={caseHref(projectCases[1])}>לתמונות מהבית עם הפרופיל הבלגי</a> : shutterPhoto ? <a href={caseHref(projectCases[2])}>ויטרינה עם ארגז תריס חיצוני, הרצליה</a> : solution.imageCaption ? <span>{solution.imageCaption}</span> : null}</div>
-          {shutterPhoto ? <section className="ed-product-copy ed-wrap">
+          <section className="section product-examples shutter-portraits" aria-label="תמונות תריסי גלילה מהעבודה">
+            <ProjectGrid items={dedupedGallery} nameImages />
+            <a className="text-link" href={caseHref(projectCases[2])}>דוגמה לארגז תריס חיצוני בפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a>
+          </section>
+          <section className="ed-product-copy ed-wrap">
             <h2>מה נכנס בפתח?</h2>
             <div>
               <details open><summary>מה ההבדל בין ארגז סמוי לחיצוני?</summary><p>ארגז סמוי משתלב בגמר מעל הפתח, וצריך לתכנן לו מקום וגישה לתחזוקה. ארגז חיצוני נשאר גלוי ועשוי להתאים כשאין הכנה לסמוי.</p></details>
               <details><summary>מה קובע את גודל הארגז?</summary><p>גובה הפתח וסוג השלבים משפיעים על המקום שהתריס תופס כשהוא מגולגל. בודקים את רוחב התריס ואת העומק הפנוי לפי המערכת שנבחרה, לא לפי עובי הקיר לבדו.</p></details>
               <details><summary>מה נכלל בהצעה?</summary><p>מפרטים את הארגז, התריס, המסילות, המנוע וההתקנה לפי הפתרון. את ההכנה ואת חיבור החשמל מתאמים בנפרד עם החשמלאי.</p></details>
             </div>
-          </section> : <div className="ed-product-opening ed-wrap"><p>{solution.text}</p></div>}
+          </section>
+        </>
+      ) : solution.image && solution.showHeroImage !== false ? (
+        <>
+          <section className="ed-hero ed-internal">
+            <img className="ed-heroimage" src={asset(cover?.image || solution.image)} srcSet={cover ? `${asset(cover.mediumImage)} 640w, ${asset(cover.image)} ${cover.width}w` : undefined} sizes={cover ? '100vw' : undefined} alt={cover?.alt || solution.alt} fetchPriority="high" />
+            <div className="ed-hero-inner"><h1>{cover ? 'ויטרינות הזזה וחלונות אלומיניום' : solution.title}</h1><WhatsAppLink message={whatsappMessages.plans} /></div>
+          </section>
+          <div className="ed-product-caption ed-wrap"><a className="ed-line" href={href(routes.systems)}>למוצרים ←</a>{cover ? <a href={caseHref(projectCases[1])}>לתמונות מהבית עם הפרופיל הבלגי</a> : solution.imageCaption ? <span>{solution.imageCaption}</span> : null}</div>
+          <div className="ed-product-opening ed-wrap"><p>{solution.text}</p></div>
 
         </>
       ) : (
@@ -648,7 +662,7 @@ function ProductPage({ solution }) {
         </section>
       )}
       <section className="section decision-section">
-        <h2>{solution.id === 'factory' ? 'מה אפשר להזמין?' : shutterPhoto ? 'אפשרויות הצללה' : 'מה נכנס בפתח?'}</h2>
+        <h2>{solution.id === 'factory' ? 'מה אפשר להזמין?' : isShadingPage ? 'אפשרויות הצללה' : 'מה נכנס בפתח?'}</h2>
         <div className="decision-list">
           {options.map((option) => (
             <article id={option.id} key={option.id || option.title} className="product-option-row">
@@ -683,7 +697,7 @@ function ProductPage({ solution }) {
         <ul className="plain-checks">{solution.checks.map((item) => <li key={item}>{item}</li>)}</ul>
         {solution.includes?.length ? <p className="decision-includes">פרטים לתיאום: {solution.includes.join(' · ')}</p> : null}
       </section>
-      {!isVitrinePage && dedupedGallery.length ? (
+      {!isVitrinePage && !isShadingPage && dedupedGallery.length ? (
         <section className="section product-examples" aria-label="תמונות מהעבודה">
           <ProjectGrid items={dedupedGallery} showCaptions={false} />
           <a className="text-link" href={href(routes.projects)}>תמונות מהשטח <ArrowLeft aria-hidden="true" /></a>

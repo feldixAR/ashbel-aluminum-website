@@ -455,7 +455,26 @@
 
 /* Preserve the entire opening in a consistent project-cover frame. */
 .ed-case-link > img { height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--surface-muted); }
-.ed-shading-hero .ed-heroimage { object-position: center top; }
+/* Shutter photos retain their original portrait framing. */
+.shutter-portraits .project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.shutter-portraits .project-grid .ed-photo-tile > img {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+@media (max-width: 540px) {
+  .shutter-portraits .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 22rem;
+  }
+}
 #belgian-doors > img { object-fit: contain; aspect-ratio: auto; }
 .ed-photo-position { font-size: .92rem; white-space: nowrap; color: inherit; }
 .series-group-media > .series-drawing { margin-block-start: 0; }
