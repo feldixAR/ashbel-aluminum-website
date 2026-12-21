@@ -71,6 +71,8 @@ function TechValue({value}) {
   return value.split(/(\d[\d–, ]*\d|\d)/g).map((part,i)=>i%2 ? <bdi className="af-number" dir="ltr" key={i}>{part}</bdi> : part)
 }
 
+const seriesAdvantages = {"1400":"נוכחות מינימלית של המסגרת","1600":"פרופילים צרים ושטח זכוכית מוגדל","1700":"שמירה על הסגנון הבלגי בחלונות הזזה","2600":"משטחי זכוכית גדולים עם פחות חלוקות","4300":"מגוון חלוקות ומראה בלגי מסורתי","4500":"גמישות תכנונית ומגוון אפשרויות פתיחה","5400":"חלונות ציר גדולים במראה מינימליסטי","5600":"כנפיים גדולות במראה עדין","5800":"נתק תרמי בפרופיל","7000":"ניצול יעיל של שטח החדר","7300":"חזיתות זכוכית במראה בלגי אחיד","7400":"רציפות חזותית בין פנים לחוץ","7600":"מפתחים גבוהים ופרופילים עדינים","7800":"מפתחים גדולים עם נתק תרמי","9000":"התאמה למפתחים רחבים ומגוון חלוקות","9200":"שילוב מפתחים גדולים עם בידוד והצללה","9400":"מפתחים גדולים עם אפשרויות בידוד והצללה"}
+
 function SeriesCard({ n, alias, kind, level = 2 }) {
   const spec = cardspec(n,kind)
   const Heading = 'h'+level
@@ -86,6 +88,8 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
           <div><dt>רוחב × גובה כנף</dt><dd>
             {spec.sizes.length ? spec.sizes.map(([use, size]) => <span key={use}>{use}: {size.split(' או ').map((pair,i) => <span key={pair}>{i > 0 && ' או '}<span className="af-number"><bdi dir="ltr">{pair}</bdi>{i === size.split(' או ').length-1 && ' ס״מ'}</span></span>)}</span>) : 'לפי התצורה והזיגוג'}
           </dd></div>
+          <div><dt>אפשרויות זיגוג</dt><dd>{spec.glass.map(([type,value]) => <span key={type}>{type}: <TechValue value={value} /></span>)}</dd></div>
+          <div><dt>יתרון מרכזי</dt><dd>{seriesAdvantages[n]}</dd></div>
         </dl>
       </div>
       <figure>
@@ -93,12 +97,7 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
         <figcaption>המחשת פתיחה, לא שרטוט לביצוע</figcaption>
       </figure>
       <details className="af-details">
-        <summary>פרטי סדרה</summary>
-        <table className="af-table">
-          <caption>סוגי זיגוג ועובי כולל</caption>
-          <thead><tr><th scope="col">סוג או תצורה</th><th scope="col">עובי</th></tr></thead>
-          <tbody>{spec.glass.map(([type,value])=><tr key={type}><th scope="row">{type}</th><td><TechValue value={value} /></td></tr>)}</tbody>
-        </table>
+        <summary>מפרט טכני מורחב</summary>
         {spec.details.map(note => <p key={note}><TechValue value={note} /></p>)}
         {kind && n === 7000 && <p><a href={productURL(kind === 'windows' ? 'ויטרינות-הזזה' : 'חלונות')+'#series-7000'}>סדרה 7000 גם {kind === 'windows' ? 'לוויטרינות' : 'לחלונות'}</a></p>}
         <p><a href={spec.source}>מפרט היצרן</a>{spec.extraSource && <> · <a href={spec.extraSource}>קטלוג היצרן</a></>}</p>
@@ -108,7 +107,7 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
 }
 
 function SizeNote() {
-  return <p className="af-size-note">המידות הן של כנף בודדת, לא של הפתח או המעבר. ההתאמה הסופית תלויה בתצורה, בזיגוג, בעומסי הרוח ובהוראות היצרן.</p>
+  return <p className="af-size-note">המידות המוצגות מתייחסות לכנף בודדת ומובאות לצורך תכנון ראשוני. המידות הסופיות נקבעות בהתאם לתצורת המערכת, סוג הזכוכית, משקל הכנף, עומסי הרוח, מיקום המבנה והנחיות היצרן.</p>
 }
 
 export function FamilyPage({ family }) {
