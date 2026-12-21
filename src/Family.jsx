@@ -45,7 +45,7 @@ const views = {
     9400: ['חלונות הזזה מינימליסטיים', 'חלונות הזזה במפתחים גדולים לפי התצורה'],
   },
   vitrines: {
-    7000: ['ויטרינות הזזה', 'יציאה למרפסת או לחצר במפתח בינוני'],
+    7000: ['ויטרינות הזזה', 'פתחי יציאה לפי חלוקת הכנפיים'],
     9000: ['ויטרינות הזזה', 'יציאה מהסלון למרפסת או לגינה'],
     7300: ['ויטרינות הזזה בלגיות', 'פתחי יציאה במראה בלגי'],
     7600: ['ויטרינות הזזה', 'ויטרינות לסלון ולמרפסת'],
@@ -138,7 +138,37 @@ export function SeriesFacts({ n, kind }) {
   </dl>
 }
 
-function SeriesCard({ n, alias, kind, level = 2, factsInDetails = false }) {
+function ProductTechnicalRows({ spec }) {
+  const plain = (text) => text
+    .replaceAll('צלון כלוא', 'צלון פנימי')
+    .replaceAll('תצורת הכנף', 'דגם הכנף')
+    .replaceAll('תצורת המערכת', 'מבנה המפתח')
+    .replaceAll('בתצורות המתאימות', 'בדגמים המתאימים')
+    .replaceAll('בתצורות מתאימות', 'בדגמים מתאימים')
+    .replaceAll('בתצורה מתאימה', 'בדגם מתאים')
+    .replaceAll('לפי רכיב ותצורה', 'לפי הרכיב והדגם')
+    .replaceAll('לפי התצורה', 'לפי דגם המערכת')
+    .replaceAll('לפי תצורה', 'לפי הדגם')
+  return <div className="af-tech-rows">
+    <dl>
+      <div><dt>פתיחה</dt><dd>{plain(spec.opening)}</dd></div>
+      <div><dt>מידות כנף</dt><dd>
+        {spec.sizes.length
+          ? spec.sizes.map(([use,size]) => <span key={use}>{use}: <DimensionPairs size={size} /></span>)
+          : 'נקבעות לפי סוג הכנף ומשקל הזכוכית'}
+      </dd></div>
+      <div><dt>זיגוג</dt><dd>
+        {spec.glass.map(([label,value]) => <span key={label}>{plain(label)}: <TechValue value={plain(value)} /></span>)}
+      </dd></div>
+      {spec.details.length > 0 && <div><dt>פרטים נוספים</dt><dd>
+        {spec.details.map(note => <span key={note}><TechValue value={plain(note)} /></span>)}
+      </dd></div>}
+    </dl>
+    <p>המידות הן רוחב × גובה של כנף אחת, לא של כל הפתח. עובי הזיגוג הוא עובי יחידת הזכוכית כולה.</p>
+  </div>
+}
+
+function SeriesCard({ n, alias, kind, level = 2 }) {
   const spec = cardspec(n,kind)
   const Heading = 'h'+level
   return <section className="af-row" id={'series-'+n}>
@@ -146,7 +176,6 @@ function SeriesCard({ n, alias, kind, level = 2, factsInDetails = false }) {
       <Heading className="af-series-title"><SeriesStyleLabel n={n} /><span className="af-series-kicker">סדרה <bdi dir="ltr">{n}</bdi></span><span>{spec.title}</span></Heading>
       <div className="af-copy">
         <p>{spec.copy}</p>
-        {!factsInDetails && <SeriesFacts n={n} kind={kind} />}
         {kind && n === 7000 && <a className="af-context" href={productURL(kind === 'windows' ? 'ויטרינות-הזזה' : 'חלונות')+'#series-7000'}>סדרה <bdi dir="ltr">7000</bdi> גם {kind === 'windows' ? 'לוויטרינות' : 'לחלונות'}</a>}
       </div>
       <figure>
@@ -154,8 +183,8 @@ function SeriesCard({ n, alias, kind, level = 2, factsInDetails = false }) {
         <figcaption>המחשת פתיחה, לא שרטוט לביצוע</figcaption>
       </figure>
       <details className="af-details">
-        <summary>{factsInDetails ? 'נתונים טכניים' : 'מפרט טכני מורחב'}</summary>
-        <SeriesTechnicalData n={n} kind={kind} />
+        <summary>נתונים טכניים</summary>
+        <ProductTechnicalRows spec={spec} />
       </details>
     </div>
   </section>
@@ -179,7 +208,7 @@ export function CombinedModernPage() {
         <h2 className="af-group-heading" id={f.id+'-heading'}>{f.title}</h2>
         <p>{f.text}</p>
       </header>
-      {f.entries.map(([n]) => <SeriesCard n={n} key={n} level={3} factsInDetails />)}
+      {f.entries.map(([n]) => <SeriesCard n={n} key={n} level={3} />)}
     </section>)}
     <div className="af-width af-more">
       <h2>סגנונות נוספים</h2><FamilyMenu current={combinedModern.id} compact combined />

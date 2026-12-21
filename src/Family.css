@@ -176,3 +176,11 @@
 .af-modern-family>header .af-group-heading{width:auto;margin:0}
 .af-modern-family>header p{margin:.4rem 0 0}
 @media(min-width:820px){.catalog-style-grid.catalog-style-combined{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.af-tech-rows{max-width:48rem;padding:.25rem .65rem .65rem;color:var(--ink)}
+.af-tech-rows dl{margin:.4rem 0}
+.af-tech-rows dl>div{display:grid;grid-template-columns:minmax(5.1rem,24%) minmax(0,1fr);gap:.15rem .7rem;padding:.48rem 0;border-bottom:1px solid #d6e0e3}
+.af-tech-rows dt{font-weight:650}
+.af-tech-rows dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.af-tech-rows dd>span{display:block}
+.af-tech-rows dd>span+span{margin-top:.16rem}
+.af-tech-rows p{margin:.55rem 0 0;font-size:.92rem;color:#495b62}
