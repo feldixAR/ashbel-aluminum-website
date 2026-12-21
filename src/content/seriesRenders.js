@@ -17,15 +17,15 @@ export const seriesRenders = {
   ],
   "7000": [
     [
-      "7000-windows.webp",
-      "חלון הזזה דו־כנפי",
+      "7000-windows-sage.webp",
+      "חלון הזזה דו־כנפי בגוון מרווה",
       "windows",
       1120,
       747
     ],
     [
-      "7000-vitrines.webp",
-      "ויטרינת הזזה, ארבע כנפיים",
+      "7000-vitrines-sage.webp",
+      "ויטרינת הזזה, ארבע כנפיים בגוון מרווה",
       "vitrines",
       1120,
       560
@@ -49,8 +49,8 @@ export const seriesRenders = {
   ],
   "9200": [
     [
-      "9200-vitrines.webp",
-      "ויטרינה עם צלון פנימי",
+      "9200-vitrines-natural.webp",
+      "ויטרינה בגוון אלומיניום טבעי עם צלון פנימי",
       "vitrines",
       1120,
       747
@@ -108,8 +108,8 @@ export const seriesRenders = {
   ],
   "5600": [
     [
-      "5600-windows.webp",
-      "חלון ציר וקבוע צד",
+      "5600-windows-courtyard.webp",
+      "חלון ציר עם קבוע צד",
       "windows",
       747,
       1120
@@ -124,8 +124,8 @@ export const seriesRenders = {
   ],
   "7600": [
     [
-      "7600-vitrines.webp",
-      "ויטרינת הזזה באוהאוס",
+      "7600-vitrines-terrace.webp",
+      "ויטרינת הזזה בסגנון באוהאוס",
       "vitrines",
       1120,
       630
@@ -149,11 +149,11 @@ export const seriesRenders = {
   ],
   "5800": [
     [
-      "5800-windows.webp",
-      "חלון ציר תרמי",
+      "5800-windows-frosted.webp",
+      "חלון ציר דו־כנפי עם קבוע תחתון מזכוכית חלבית",
       "windows",
-      747,
-      1120
+      1120,
+      747
     ],
     [
       "5800-doors.webp",
