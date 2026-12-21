@@ -51,7 +51,7 @@ export default function Opening({ n, tall = false, decorative = false, frontOnly
     </g>
     <path d="M22 266H478" stroke="#c7d6da"/>
     {[x-24,x+width].map(left=><g key={left} transform={`translate(${left} 311)`} stroke="#7f979f"><rect width="24" height="22" fill="#dce5e7"/><path d="M0 11L11 0M0 22L22 0M11 22L24 9"/></g>)}
-    {pivot ? <g transform="translate(180 281)">
+    {pivot ? <g transform={`translate(${x} 281) scale(${width/140} 1)`}>
       <g transform="translate(0 41)">
         <path d="M0 0H140" stroke="#a1b4bb" strokeWidth="3"/>
         <path d="M0 0H140 M140 0A140 140 0 0 1 135.23 36.23" fill="none" stroke={blue} strokeWidth="1.6" strokeDasharray="4 3"/>

@@ -1,4 +1,4 @@
-import { FamilyPage, FamilyMenu, ProductFamilyPage } from './Family'
+import { FamilyPage, FamilyMenu, ProductFamilyPage, SeriesFacts } from './Family'
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   Accessibility,
@@ -27,7 +27,8 @@ import {
 } from 'lucide-react'
 import { articles, articleRoute, getArticle } from './content/articles'
 import { guideSlugs, knowledgeStages, nextGuide } from './content/knowledgeJourney'
-import { seriesSpecs } from './content/seriesSpecs'
+import { familySeries } from './content/familySeries'
+import Opening from './Opening'
 import { courtyardHomeProject, galleryItems, herzliyaRenovationProject, petahTikvaProject } from './content/gallery'
 import { homeContent, pages, sharedCta } from './content/pages'
 import * as catalog from './content/solutions'
@@ -1143,32 +1144,20 @@ function SeriesGuide({ article, related, products }) {
 }
 
 function SeriesSpecCard({ item }) {
-  const spec = seriesSpecs[item.series]
+  const spec = familySeries[item.series]
   return (
     <section className="series-record series-spec-record" id={`klil-${item.series}`}>
-      <h3>{item.title}</h3>
+      <h3>קליל <bdi dir="ltr">{item.series}</bdi></h3>
+      <p>{spec.copy}</p>
       <div className="series-spec-layout">
         <figure className="series-render-preview">
-          <img width="480" height="241" src={asset(`media/series/${item.series}-opening.svg`)} alt={`הדמיית שרטוט: ${spec.opening}`} loading="lazy" />
-          <figcaption>המחשה של אופן הפתיחה והמסגרת</figcaption>
-          <details>
-            <summary>מבט מלמעלה</summary>
-            <img width="480" height="142" src={asset(`media/series/${item.series}-plan.svg`)} alt={item.group === 'hinge' ? 'קשת פתיחת הכנף' : 'מסלולי הכנפיים ומקומן בפתח'} loading="lazy" />
-          </details>
+          <Opening n={Number(item.series)} tall={item.group === 'door'} />
+          <figcaption>המחשת פתיחה, לא שרטוט לביצוע</figcaption>
         </figure>
         <div className="series-spec-data">
           <h4>נתונים טכניים</h4>
-          <dl className="series-spec-fields">
-            <div><dt>סוג פתיחה</dt><dd>{spec.opening}</dd></div>
-            <div><dt>תצורה</dt><dd>{spec.setup}</dd></div>
-            <div><dt>פרזול</dt><dd>{item.hardware}</dd></div>
-          </dl>
-          <table className="series-glass-table">
-            <caption>סוגי זכוכית ועובי זיגוג</caption>
-            <thead><tr><th scope="col">סוג או יישום</th><th scope="col">עובי כולל</th></tr></thead>
-            <tbody>{spec.glass.map(([type, depth]) => <tr key={type}><th scope="row">{type}</th><td>{/^[\d–]+ מ״מ$/.test(depth) ? <><bdi dir="ltr">{depth.split(" ")[0]}</bdi> מ״מ</> : depth}</td></tr>)}</tbody>
-          </table>
-          <p className="series-source-note"><a className="text-link" href={item.source}>מפרט קליל {item.series}</a> · עובי הזיגוג תלוי בדגם הכנף. הטווחים אינם המלצה לעובי זכוכית בפתח מסוים.</p>
+          <SeriesFacts n={Number(item.series)} />
+          <p className="series-source-note"><a className="text-link" href={spec.source}>מפרט היצרן</a> · המידות מתייחסות לכנף בודדת, לא למפתח כולו.</p>
         </div>
       </div>
       <p className="series-site-check"><strong>מה בודקים בפתח שלכם?</strong> {item.body[1]}</p>

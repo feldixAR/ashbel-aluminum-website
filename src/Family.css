@@ -160,3 +160,7 @@
 .catalog-style-cta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:.23rem .5rem;min-height:40px;border:1px solid #a8b9bf;border-radius:4px;font-size:clamp(.77rem,1.2vw,.95rem);font-weight:640;color:#23404a}
 .catalog-style-card:hover .catalog-style-cta{color:white;background:#23404a;border-color:#23404a}
 @media(min-width:820px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-style-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.series-spec-guide .af-facts{--hair:#c9d5da}
+.series-render-preview>svg{display:block;width:100%;height:auto}
+.af-page .af-context{display:inline-block;margin-top:.8rem;text-decoration:underline;text-underline-offset:.25em}

@@ -689,3 +689,16 @@ html:has(.ed-head-home) { scroll-padding-top: 92px; }
   .sketch-products .sketch-tile-caption strong { color: #253942; text-shadow: none; }
   .sketch-products .sketch-tiles .sketch-outline { background: transparent; color: #253942; text-shadow: none; border-color: #8ba0a9; }
 }
+
+/* Keep every desktop title and control aligned, without squeezing either on laptops. */
+@media (min-width:1000px) {
+  .sketch-products .sketch-tiles li { display: flex; min-width: 0; }
+  .sketch-products .sketch-tiles a { display: flex; flex-direction: column; width: 100%; }
+  .sketch-products .sketch-tile-caption { flex: 1; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+  .sketch-products .sketch-tile-caption strong { font-size: clamp(1rem, 1.5vw, 1.34rem); line-height: 1.2; }
+  .sketch-products .sketch-tiles .sketch-outline { min-width: 0; min-height: 38px; padding-inline: .68rem; }
+  .sketch-products .sketch-tiles [data-kind="shading"] img { object-fit: contain; background: #f4f0ec; }
+}
+@media (min-width:1000px) {
+  .sketch-products .sketch-tiles img { aspect-ratio: .90; }
+}
