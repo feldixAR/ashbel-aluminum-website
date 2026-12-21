@@ -932,41 +932,57 @@ function ProjectPhoto({ item, sizes }) {
 }
 
 
+const aboutWorkPhotos = [
+  {
+    image: 'media/site/aluminum-production-equipment.webp',
+    mediumImage: 'media/site/aluminum-production-equipment-720.webp',
+    width: 1402,
+    height: 1071,
+    title: 'עיבוד אלומיניום',
+    alt: 'מכבש לעיבוד אלומיניום עם מיגון צהוב',
+  },
+  { ...aboutInstallation, title: 'התקנת ויטרינות בהרצליה' },
+]
+
+const aboutSteps = [
+  { title: 'בדיקת המפרט והצעת מחיר', text: 'לפני אישור ההצעה נערכת בדיקה הנדסית של התאמת הסדרות לתוכניות, למידות הפתחים ולדרישות התקינה הרלוונטיות. הצעת המחיר מפרטת את המערכות ואת היקף העבודה.' },
+  { title: 'מדידה ותיאום', text: 'מאמתים מידות בשטח ומתאמים את ההכנות לפני הייצור.' },
+  { title: 'ייצור, התקנה ומסירה', text: 'מייצרים לפי המפרט שאושר ובודקים את התפעול והגימור במסירה.' },
+]
+
 function AboutPage() {
+  const viewer = usePhotoViewer(aboutWorkPhotos, true)
   return (
     <>
-      <section className="editorial-intro about-direct">
-        <div>
-          <h1>אודותינו</h1>
-          <p>אשבל אלומיניום מייצרת ומתקינה חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים.</p>
-          <p>החברה מלווה בעלי בתים, קבלנים ויזמים מבדיקת התוכניות ועד למסירה. הצעת המחיר מפורטת לפי פתחים, כך שאפשר לראות מה כלול ומה עדיין דורש החלטה או תיאום.</p>
-        </div>
-        <figure>
-          <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 44vw" />
-          <figcaption><a href={caseHref(projectCases[2])}>לפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a></figcaption>
-        </figure>
+      <section className="editorial-intro about-intro">
+        <h1>אודותינו</h1>
+        <p>אשבל אלומיניום מייצרת ומתקינה חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים.</p>
+        <p>החברה מלווה בעלי בתים, קבלנים ויזמים בייעוץ מקצועי ובתיאום עם אדריכלים ובעלי המקצוע בפרויקט.</p>
       </section>
-      <section className="section decision-section about-production" aria-labelledby="about-production-title">
-        <div className="about-production-copy">
-          <h2 id="about-production-title">מהתוכנית עד המסירה</h2>
-          <div className="decision-list">
-            <article><h3>בדיקת המפרט</h3><p>בודקים את המערכת, סוג הפתיחה והזיגוג לכל פתח. אם נדרשת חלופה, מציגים אותה לפני שמאשרים את ההצעה.</p></article>
-            <article><h3>מדידה ותיאום</h3><p>מאמתים מידות בשטח ומתאמים את ההכנות עם בעלי המקצוע לפני הייצור.</p></article>
-            <article><h3>ייצור, התקנה ומסירה</h3><p>מייצרים ומתקינים לפי המפרט שאושר. במסירה בודקים את פעולת החלונות והדלתות ואת הגימור.</p></article>
-          </div>
-          <a className="text-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
-        </div>
-        <figure className="about-production-photo">
-          <img src={asset('media/site/aluminum-production-equipment.webp')}
-            srcSet={`${asset('media/site/aluminum-production-equipment-720.webp')} 720w, ${asset('media/site/aluminum-production-equipment.webp')} 1402w`}
-            sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1200px) 40vw, 495px"
-            width="1402" height="1071" alt="מכבש לעיבוד אלומיניום עם מיגון צהוב" loading="lazy" decoding="async" />
-          <figcaption>ציוד לעיבוד אלומיניום</figcaption>
-        </figure>
+      <section className="section about-method" aria-labelledby="about-production-title">
+        <h2 id="about-production-title">מהתוכנית עד המסירה</h2>
+        <ol className="about-method-steps">
+          {aboutSteps.map(({ title, text }, index) => (
+            <li key={title}>
+              <span className="about-step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div><h3>{title}</h3><p>{text}</p></div>
+            </li>
+          ))}
+        </ol>
+        <a className="text-link about-detail-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
       </section>
-      <section className="section decision-section about-standards">
-        <h2>יבוא ישיר ותקינה</h2>
-        <p>אשבל מייבאת מוצרים ישירות. לאחר בחירת הדגם אפשר לעיין במסמכי ההתאמה לדרישות התקינה הישראלית הרלוונטיות לו.</p>
+      <section className="section about-gallery" aria-labelledby="about-gallery-title">
+        <h2 id="about-gallery-title">ייצור והתקנה</h2>
+        <div className="about-gallery-grid">
+          {aboutWorkPhotos.map((item, index) => (
+            <figure key={item.image}>
+              <PhotoTile item={item} sizes="(max-width: 760px) 45vw, 500px" onClick={(event) => viewer.openAt(index, event)} />
+              <figcaption>{item.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <a className="text-link about-detail-link" href={caseHref(projectCases[2])}>לפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a>
+        {viewer.modal}
       </section>
       <ContactCta />
     </>
