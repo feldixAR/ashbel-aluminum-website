@@ -540,7 +540,7 @@ function ProcessSection() {
       </ol>
       <figure className="process-flow-photo">
         <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 40vw" />
-        <figcaption>התקנת ויטרינות בבית בשיפוץ בהרצליה. <a href={caseHref(projectCases[2])}>לתמונות מהעבודה</a></figcaption>
+        <figcaption><a className="about-detail-link" href={caseHref(projectCases[2])}>לפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a></figcaption>
       </figure>
     </section>
   )
@@ -992,9 +992,9 @@ function AboutPage() {
 function ProcessPage() {
   return (
     <>
-      <section className="editorial-intro">
+      <section className="editorial-intro process-intro">
         <h1>תהליך העבודה</h1>
-        <p>מה שולחים כדי להתחיל, מה בודקים לפני שמכינים הצעה, ומה מאשרים לפני שמייצרים.</p>
+        <p>מהייעוץ ובדיקת התוכניות ועד לייצור, להתקנה ולמסירה.</p>
       </section>
       <ProcessSection />
       <ArticleLinks items={articles.slice(0, 2)} title="לפני ששולחים תוכניות" />
