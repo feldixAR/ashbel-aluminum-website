@@ -1,3 +1,4 @@
+import Measurement from './Measurement.jsx'
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   Accessibility,
@@ -1219,6 +1220,7 @@ function Footer({ contactInPage }) {
       </div>
       <div className="ed-foot-bottom">
         <a href={href(routes.accessibility)}>הצהרת נגישות</a>
+        <Measurement />
         <small>{siteInfo.copyright}</small>
       </div>
     </footer>

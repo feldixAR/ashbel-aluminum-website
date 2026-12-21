@@ -1,0 +1,7 @@
+.ed-foot .ga-settings { color:inherit; font:inherit; background:none; border:none; cursor:pointer; text-decoration:underline; text-underline-offset:.2em; padding:.4rem; }
+.ed-foot .ga-choice { position:fixed; z-index:30; bottom:max(12px,env(safe-area-inset-bottom)); left:12px; width:min(410px,calc(100vw - 24px)); box-sizing:border-box; padding:16px; border:1px solid #ccd4da; border-radius:10px; background:white; box-shadow:0 5px 24px #10223725; text-align:right; color:#172535; max-height:65svh; overflow:auto; }
+.ed-foot .ga-choice p { color:inherit; font-size:15px; line-height:1.5; margin:0 0 12px; }
+.ed-foot .ga-choice div { display:flex; gap:12px; }
+.ed-foot .ga-choice button { flex:1; background:#eef4f7; border:1px solid #8197a4; border-radius:6px; color:#162b3b; min-height:44px; cursor:pointer; font:inherit; font-size:16px; }
+.ed-foot .ga-choice button:hover { background:#d6e9f3; }
+.ed-foot .ga-choice button:focus-visible { outline:3px solid #196891; }
