@@ -226,22 +226,33 @@ export function CombinedModernPage() {
 }
 
 function ProductIndexDrawing({ kind }) {
-  return <svg className="af-index-drawing" viewBox="0 0 64 54" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+  return <svg className={`af-index-drawing af-index-drawing--${kind}`} viewBox="0 0 108 86" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     {kind === 'windows' && <>
-      <rect x="6" y="11" width="52" height="32" />
-      <rect x="10" y="15" width="22" height="24" />
-      <rect x="32" y="15" width="22" height="24" />
-      <path d="M27 24v6m10-6v6" />
+      <path d="M12 64V17h84v47z" className="af-index-frame" />
+      <path d="M16 21h38v39H16zm38 0h38v39H54z" className="af-index-glass" />
+      <path d="M20 25h30v31H20zm38 0h30v31H58z" className="af-index-light" />
+      <path d="M50 36v8" strokeWidth="2.4" />
+      <path d="M28 47h12m-8-3-4 3 4 3M79 47H67m8-3 4 3-4 3" />
+      <path d="M22 36l9-9m-8 14 5-5m32 1 9-9m-8 14 5-5" className="af-index-glint" />
+      <path d="M8 65h92m-88 8h84m-84-3v6m84-6v6" className="af-index-dimension" />
     </>}
     {kind === 'vitrines' && <>
-      <rect x="4" y="5" width="56" height="42" />
-      <path d="M4 50h56M23 5v42M41 5v42m-13-23v6m8-6v6" />
-      <path d="M8 9h11v34H8zm19 0h10v34H27zm18 0h11v34H45z" opacity=".55" />
+      <path d="M7 7h94v65H7z" className="af-index-frame" />
+      <path d="M11 11h28v57H11zm28 0h30v57H39zm30 0h28v57H69z" className="af-index-glass" />
+      <path d="M14 14h22v51H14zm28 0h24v51H42zm30 0h22v51H72z" className="af-index-light" />
+      <path d="M42 34v9" strokeWidth="2.1" />
+      <path d="M49 51h11m-4-3 4 3-4 3" />
+      <path d="M16 29l10-10m-9 15 5-5m52 0 10-10m-9 15 5-5" className="af-index-glint" />
+      <path d="M4 73h100M7 80h94M7 77v6m94-6v6" className="af-index-dimension" />
     </>}
     {kind === 'doors' && <>
-      <rect x="17" y="3" width="30" height="47" />
-      <rect x="21" y="7" width="22" height="39" />
-      <path d="M11 50h42m-16-23h7m-27-13h4m-4 26h4" />
+      <path d="M35 7h39v66H35z" className="af-index-frame" />
+      <path d="M39 11h31v58H39z" className="af-index-glass" />
+      <path d="M43 15h23v50H43z" className="af-index-light" />
+      <path d="M43 16 65 40 43 64" strokeDasharray="2 3" />
+      <path d="M63 42h6m-34-22h4m-4 39h4" strokeWidth="2" />
+      <path d="M46 26l8-8m-7 13 5-5" className="af-index-glint" />
+      <path d="M30 74h49m-44 6h39m-39-3v6m39-6v6" className="af-index-dimension" />
     </>}
   </svg>
 }
@@ -257,11 +268,11 @@ export function FamilyPage({ family }) {
         {productFamilies.map(product=>{
           const options = main.filter(([n])=>product.groups.some(group=>group.series.includes(n)))
           return options.length > 0 && <nav className="af-index-product" key={product.id} aria-label={product.nav}>
+            <ProductIndexDrawing kind={product.id} />
             <div className="af-index-info">
               <strong>{product.nav}</strong>
               <div className="af-index-series">{options.map(([n])=><a href={'#series-'+n} key={n} aria-label={`סדרה ${n}`}>{n}</a>)}</div>
             </div>
-            <ProductIndexDrawing kind={product.id} />
           </nav>
         })}
         {thermal.length > 0 && <nav aria-label="נתק תרמי"><strong>נתק תרמי</strong>{thermal.map(([n])=><a href={'#series-'+n} key={n} aria-label={`סדרה ${n}`}>{n}</a>)}</nav>}
