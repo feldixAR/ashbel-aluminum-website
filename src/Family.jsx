@@ -150,16 +150,16 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
         <span aria-hidden="true">חזית</span><Opening n={n} tall={kind === 'vitrines' || kind === 'doors'}/><span aria-hidden="true">מבט על</span>
         <figcaption>המחשת פתיחה, לא שרטוט לביצוע</figcaption>
       </figure>
+      <details className="af-details">
+        <summary>נתונים טכניים</summary>
+        <ProductTechnicalRows n={n} kind={kind} />
+      </details>
       {renders.length > 0 && <div className="af-render-stack">
         {renders.map(([file, label, , width, height]) => <figure className="af-render" key={file}>
           <img src={'/media/catalog/'+file} alt={label} width={width} height={height} loading="lazy" decoding="async" />
           <figcaption>{label}</figcaption>
         </figure>)}
       </div>}
-      <details className="af-details">
-        <summary>נתונים טכניים</summary>
-        <ProductTechnicalRows n={n} kind={kind} />
-      </details>
     </div>
   </section>
 }
