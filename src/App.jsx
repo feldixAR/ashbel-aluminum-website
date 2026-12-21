@@ -24,7 +24,6 @@ import {
   Menu,
   Phone,
   X,
-  ZoomIn,
 } from 'lucide-react'
 import { articles, articleRoute, getArticle } from './content/articles'
 import { guideSlugs, knowledgeStages, nextGuide } from './content/knowledgeJourney'
@@ -464,7 +463,6 @@ function HomePage() {
   const [selected, setSelected] = useState(0)
   const project = featuredCases[selected]
   const featureIndex = project.id === 'petah-tikva' ? 2 : 0
-  const viewer = usePhotoViewer(project.photos)
   const [wide] = petahTikvaProject.photos
   const mobile = petahTikvaProject.photos[4]
 
@@ -493,12 +491,11 @@ function HomePage() {
           ))}</ol>
         </div>
         <div className="ed-feature" id="ed-feature" data-project={project.id}>
-          <PhotoTile item={project.photos[featureIndex]} sizes="(max-width: 760px) 100vw, 66vw" onClick={(event) => viewer.openAt(featureIndex, event)} />
+          <ProjectPhoto item={project.photos[featureIndex]} sizes="(max-width: 760px) 100vw, 66vw" />
           <div className="ed-feature-caption">
             <span aria-live="polite">{project.title}</span>
             <a className="ed-feature-link" href={caseHref(project)}>תמונות נוספות <ChevronLeft aria-hidden="true" /></a>
           </div>
-          {viewer.modal}
         </div>
       </section>
       <section className="ed-information ed-home-approach" id="about" aria-labelledby="home-approach-title">
@@ -659,7 +656,7 @@ function ProductPage({ solution }) {
             <WhatsAppLink message={whatsappMessages.plans} />
           </section>
           <section className="section product-examples shutter-portraits" aria-label="תמונות תריסי גלילה מהעבודה">
-            <ProjectGrid items={dedupedGallery} nameImages />
+            <ProjectGrid items={dedupedGallery} />
             <a className="text-link" href={caseHref(projectCases[2])}>דוגמה לארגז תריס חיצוני בפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a>
           </section>
           <section className="ed-product-copy ed-wrap">
@@ -696,7 +693,7 @@ function ProductPage({ solution }) {
               <div><h3>{option.title}</h3><p>{option.text}</p></div>
               {option.id === 'modern-windows' && dedupedGallery.length ? (
                 <div className="product-window-examples" aria-label="חלון עם קבוע תחתון וחלון קיפ">
-                  <ProjectGrid items={dedupedGallery} showCaptions={false} nameImages />
+                  <ProjectGrid items={dedupedGallery} showCaptions={false} />
                 </div>
               ) : null}
               {option.image && option.image !== solution.image && !dedupedGallery.some((item) => item.image === option.image) ? (
@@ -769,7 +766,6 @@ function ProjectsPage() {
     const lead = (chosenFirst[type] || []).map((name) => items.find((item) => item.image.endsWith('/' + name))).filter(Boolean)
     return [...lead, ...items.filter((item) => !lead.includes(item))].slice(0, 2)
   }
-  const visibleCount = shownTypes.reduce((total, type) => total + itemsFor(type).length, 0)
   function showType(type) {
     setCategory(type)
     picker.current?.querySelectorAll('button').forEach((button) => {
@@ -801,11 +797,10 @@ function ProjectsPage() {
             </button>
           ))}
         </div>
-        <p className="ed-gallery-count" role="status">{visibleCount} תמונות</p>
         {shownTypes.map((type) => (
           <section className="ed-standalone-group" key={type} aria-label={type}>
             {shownTypes.length > 1 ? <h3>{type}</h3> : null}
-            <ProjectGrid items={itemsFor(type)} showCaptions={false} nameImages />
+            <ProjectCarousel items={itemsFor(type)} label={type} key={category + type} />
             {overview && taggedItems.filter((item) => item.category === type).length > 2 ? (
               <button type="button" className="ed-gallery-expand" onClick={() => showType(type)}>עוד תמונות: {type}</button>
             ) : null}
@@ -817,50 +812,6 @@ function ProjectsPage() {
   )
 }
 
-
-function usePhotoViewer(items, showName = false) {
-  const dialog = useRef(null)
-  const lastTrigger = useRef(null)
-  const [selected, setSelected] = useState(0)
-  const heading = useId()
-  const active = items[selected] || items[0]
-  function openAt(index, event) {
-    lastTrigger.current = event.currentTarget
-    setSelected(index)
-    if (!dialog.current.open) dialog.current.showModal()
-  }
-  function move(delta) {
-    setSelected((index) => (index + delta + items.length) % items.length)
-  }
-  const modal = (
-    <dialog ref={dialog} className="ed-photo-dialog" aria-labelledby={heading}
-      onKeyDown={(event) => {
-        if (items.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
-        event.preventDefault()
-        move(event.key === 'ArrowLeft' ? 1 : -1)
-      }}
-      onClose={() => lastTrigger.current?.focus({ preventScroll: true })}>
-      <div className="ed-photo-toolbar">
-        <strong id={heading}>{showName && active?.title ? active.title : 'צפייה בתמונה'}</strong>
-        <button type="button" onClick={() => dialog.current.close()} aria-label="סגירת תמונה"><X aria-hidden="true" /></button>
-      </div>
-      {active ? <img src={asset(active.image)} alt={active.alt} loading="lazy" /> : null}
-      {items.length > 1 ? <div className="ed-photo-navigation">
-        <button type="button" onClick={() => move(-1)}>התמונה הקודמת</button>
-        <span className="ed-photo-position" aria-live="polite" aria-atomic="true">{Math.min(selected + 1, items.length)} מתוך {items.length}</span>
-        <button type="button" onClick={() => move(1)}>התמונה הבאה</button>
-      </div> : null}
-    </dialog>
-  )
-  return { openAt, openFirst: (event) => openAt(0, event), modal }
-}
-
-function PhotoTile({ item, sizes, onClick }) {
-  return <button type="button" className="ed-photo-tile" onClick={onClick} aria-label={`הגדלת תמונה: ${item.alt}`}>
-    <ProjectPhoto item={item} sizes={sizes} />
-    <span className="ed-photo-mark" aria-hidden="true"><ZoomIn /></span>
-  </button>
-}
 
 function ProjectCase({ project }) {
   return (
@@ -883,7 +834,7 @@ function ProjectDetailPage({ project }) {
         <p>{project.text}</p>
       </section>
       <section className="section product-examples" aria-label="תמונות הבית">
-        <ProjectGrid items={project.photos} showCaptions={false} detailCaptions />
+        <ProjectCarousel items={project.photos} label={`גלריה: ${project.title}`} captions="details" />
       </section>
       <div className="section inline-links project-product-links" aria-label="מוצרים שמופיעים בבית">
         {project.id === 'petah-tikva' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>לתריסים ופתרונות הצללה <ArrowLeft aria-hidden="true" /></a> : null}
@@ -895,25 +846,68 @@ function ProjectDetailPage({ project }) {
   )
 }
 
-function ProjectGrid({ items, showCaptions = true, detailCaptions = false, nameImages = false }) {
-  const viewer = usePhotoViewer(items, nameImages)
-  if (!items.length) {
-    return <p className="project-empty">אין תמונות זמינות בקטגוריה הזו כרגע.</p>
+function ProjectCarousel({ items, label, captions }) {
+  const track = useRef(null)
+  const id = useId()
+  const [active, setActive] = useState(0)
+
+  function nearestSlide() {
+    const strip = track.current
+    if (!strip) return 0
+    const box = strip.getBoundingClientRect()
+    const center = (box.left + box.right) / 2
+    return Array.from(strip.children).reduce((best, slide, index) => {
+      const rect = slide.getBoundingClientRect()
+      const distance = Math.abs((rect.left + rect.right) / 2 - center)
+      return distance < best.distance ? { index, distance } : best
+    }, { index: 0, distance: Infinity }).index
   }
 
+  function move(delta) {
+    const strip = track.current
+    if (!strip) return
+    const slide = strip.children[Math.min(items.length - 1, Math.max(0, nearestSlide() + delta))]
+    if (!slide) return
+    const from = strip.getBoundingClientRect()
+    const to = slide.getBoundingClientRect()
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.classList.contains('a11y-no-motion')
+    strip.scrollBy({ left: (to.left + to.right - from.left - from.right) / 2, behavior: reduced ? 'instant' : 'smooth' })
+  }
+
+  if (!items.length) return null
   return (
-    <>
-      <div className="project-grid">
-        {items.map((item, index) => (
-          <figure key={item.image}>
-            <PhotoTile item={item} onClick={(event) => viewer.openAt(index, event)} />
-            {detailCaptions && item.detailCaption ? <figcaption className="project-opening-caption">{item.detailCaption}</figcaption> : showCaptions ? <figcaption>{item.title}</figcaption> : null}
+    <div className="ash-album">
+      <div id={id} className="ash-album-track" ref={track} role="region" aria-label={label} tabIndex={items.length > 1 ? 0 : undefined}
+        onScroll={() => setActive(nearestSlide())} onKeyDown={(event) => {
+          if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return
+          event.preventDefault()
+          move(event.key === 'ArrowLeft' ? 1 : -1)
+        }}>
+        {items.map((item) => {
+          const caption = captions === 'details' ? item.detailCaption : captions === 'titles' ? item.title : null
+          return <figure className="ash-album-slide" key={item.image}>
+            <ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" />
+            {caption && <figcaption className="project-opening-caption">{caption}</figcaption>}
           </figure>
-        ))}
+        })}
       </div>
-      {viewer.modal}
-    </>
+      {items.length > 1 && <div className="ash-album-controls" aria-label="ניווט בתמונות">
+        <button type="button" aria-label="לתמונה הקודמת" aria-controls={id} aria-disabled={active === 0} onClick={() => move(-1)}><ChevronLeft className="ash-album-prev" aria-hidden="true" /></button>
+        <button type="button" aria-label="לתמונה הבאה" aria-controls={id} aria-disabled={active === items.length - 1} onClick={() => move(1)}><ChevronLeft aria-hidden="true" /></button>
+      </div>}
+    </div>
   )
+}
+
+function ProjectGrid({ items, showCaptions = true }) {
+  if (!items.length) return null
+  return <div className="project-grid">
+    {items.map((item) => <figure key={item.image}>
+      <ProjectPhoto item={item} />
+      {showCaptions && <figcaption>{item.title}</figcaption>}
+    </figure>)}
+  </div>
 }
 
 function ProjectPhoto({ item, sizes }) {
@@ -950,7 +944,6 @@ const aboutSteps = [
 ]
 
 function AboutPage() {
-  const viewer = usePhotoViewer(aboutWorkPhotos, true)
   return (
     <>
       <section className="editorial-intro about-intro">
@@ -972,16 +965,8 @@ function AboutPage() {
       </section>
       <section className="section about-gallery" aria-labelledby="about-gallery-title">
         <h2 id="about-gallery-title">ייצור והתקנה</h2>
-        <div className="about-gallery-grid">
-          {aboutWorkPhotos.map((item, index) => (
-            <figure key={item.image}>
-              <PhotoTile item={item} sizes="(max-width: 760px) 45vw, 500px" onClick={(event) => viewer.openAt(index, event)} />
-              <figcaption>{item.title}</figcaption>
-            </figure>
-          ))}
-        </div>
+        <ProjectCarousel items={aboutWorkPhotos} label="ייצור והתקנה" captions="titles" />
         <a className="text-link about-detail-link" href={caseHref(projectCases[2])}>לפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a>
-        {viewer.modal}
       </section>
       <ContactCta />
     </>
