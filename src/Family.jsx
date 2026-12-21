@@ -135,6 +135,32 @@ export function ProductTechnicalRows({ n, kind }) {
   </div>
 }
 
+const windowVariants4300 = [
+  ['double', 'חלון ציר דו־כנפי'],
+  ['tilt', 'חלון דריי־קיפ'],
+  ['fixed', 'חלון ציר עם קבוע תחתון'],
+]
+
+function WindowVariants4300() {
+  return <div className="af-opening-variants" role="group" aria-label="אפשרויות פתיחה וחלוקה">
+    {windowVariants4300.map(([type, label]) => <figure key={type}>
+      <svg viewBox="0 0 116 103" aria-hidden="true" fill="none" strokeLinejoin="round">
+        <rect x="20" y="10" width="76" height="82" fill="#e8f3f6" stroke="#263b45" strokeWidth="4" />
+        <rect x="25" y="15" width="66" height="72" stroke="#59737d" />
+        {type === 'double' && <path d="M58 12V90" stroke="#263b45" strokeWidth="4" />}
+        {type === 'fixed' && <path d="M22 66H94" stroke="#263b45" strokeWidth="4" />}
+        <g stroke="#176d84" strokeWidth="1.7" strokeDasharray="4 3">
+          {type === 'double' && <path d="M27 19L55 51 27 83M89 19L61 51 89 83" />}
+          {type === 'tilt' && <path d="M28 19L87 51 28 83M28 83L58 19 87 83" />}
+          {type === 'fixed' && <path d="M28 19L87 40 28 61" />}
+        </g>
+        <path d={type === 'double' ? 'M52 47V55M64 47V55' : type === 'fixed' ? 'M88 36V44' : 'M88 47V55'} stroke="#263b45" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+      <figcaption>{label}</figcaption>
+    </figure>)}
+  </div>
+}
+
 function SeriesCard({ n, alias, kind, level = 2 }) {
   const spec = cardspec(n,kind)
   const Heading = 'h'+level
@@ -146,9 +172,12 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
         <p>{spec.copy}</p>
         {kind && n === 7000 && <a className="af-context" href={productURL(kind === 'windows' ? 'ויטרינות-הזזה' : 'חלונות')+'#series-7000'}>סדרה <bdi dir="ltr">7000</bdi> גם {kind === 'windows' ? 'לוויטרינות' : 'לחלונות'}</a>}
       </div>
-      <figure className="af-opening-diagram">
-        <span aria-hidden="true">חזית</span><Opening n={n} tall={kind === 'vitrines' || kind === 'doors'}/><span aria-hidden="true">מבט על</span>
-      </figure>
+      <div className="af-opening-media">
+        <figure className="af-opening-diagram">
+          <span aria-hidden="true">חזית</span><Opening n={n} tall={kind === 'vitrines' || kind === 'doors'}/><span aria-hidden="true">מבט על</span>
+        </figure>
+        {n === 4300 && kind !== 'doors' && <WindowVariants4300 />}
+      </div>
       <details className="af-details">
         <summary>נתונים טכניים</summary>
         <ProductTechnicalRows n={n} kind={kind} />
