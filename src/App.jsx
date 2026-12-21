@@ -26,7 +26,7 @@ import {
   X,
 } from 'lucide-react'
 import { articles, articleRoute, getArticle } from './content/articles'
-import { guideSlugs, knowledgeStages, nextGuide } from './content/knowledgeJourney'
+import { guideSlugs, nextGuide } from './content/knowledgeJourney'
 import { familySeries } from './content/familySeries'
 import Opening from './Opening'
 import { recordWhatsAppClick } from './siteMeasurement'
@@ -263,13 +263,13 @@ function resolvePage(route) {
   return { meta: pages[routes.home], node: <HomePage /> }
 }
 
-function WhatsAppLink({ message, label = 'שלחו לנו הודעה בוואטסאפ', onClick, wide = false, outline = false, intent = 'general' }) {
+function WhatsAppLink({ message, label = 'שלחו לנו הודעה בוואטסאפ', onClick, wide = false, outline = false, intent = 'general', className = '' }) {
   function handleClick(event) {
     onClick?.(event)
     if (!event.defaultPrevented && event.nativeEvent.isTrusted) recordWhatsAppClick(intent)
   }
   return (
-    <a className={wide ? "wa-icon-link wa-wide" : "wa-icon-link"} href={whatsappHref(message)} aria-label={label} title={label} onClick={handleClick}>
+    <a className={`wa-icon-link${wide ? " wa-wide" : ""}${className ? " " + className : ""}`} href={whatsappHref(message)} aria-label={label} title={label} onClick={handleClick}>
       <img src={asset(outline ? 'media/site/whatsapp-outline-white.svg' : 'media/site/whatsapp.svg')} alt="" width="40" height="40" />
       {wide ? <span>{label}</span> : null}
     </a>
@@ -403,8 +403,11 @@ function Header({ route, immersive }) {
       <Brand light />
       <nav className="ed-desktop-nav" aria-label="ניווט ראשי">{links(editorialNav)}</nav>
       <div className="ed-head-tools">
-      <a className="ed-headcontact" dir="ltr" href={`tel:${siteInfo.phone}`}>{siteInfo.phoneDisplay}</a>
       <AccessibilityControl />
+      <a className="ed-headcontact" href={`tel:${siteInfo.phone}`} aria-label="חייגו לאשבל">
+        <Phone aria-hidden="true" /><bdi dir="ltr">{siteInfo.phoneDisplay}</bdi>
+      </a>
+      <WhatsAppLink className="ed-head-whatsapp" label="שלחו הודעה לאשבל בוואטסאפ" />
       <button ref={trigger} type="button" className="ed-menu-btn" aria-label="פתיחת תפריט" aria-controls="ed-menu" aria-expanded={open}
         onClick={() => { dialog.current.showModal(); setOpen(true) }}><Menu aria-hidden="true" /></button>
       </div>
@@ -412,7 +415,6 @@ function Header({ route, immersive }) {
         onClose={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }) }}>
         <div className="ed-drawer-head"><Brand onClick={close} light /><button type="button" aria-label="סגירת תפריט" onClick={close}><X aria-hidden="true" /></button></div>
         <nav aria-label="תפריט מובייל">{links([...editorialNav, ...navItems.filter((item) => [routes.process, routes.contact].includes(item.route))], true)}</nav>
-        <WhatsAppLink onClick={close} wide />
       </dialog>
     </header>
   )
@@ -475,9 +477,6 @@ function HomePage() {
         </picture>
         <div className="ed-hero-inner">
           <h1><span>ייצור מערכות אלומיניום</span>{' '}<span>לבתים פרטיים ולבנייני מגורים</span></h1>
-          <div style={{ gridColumn: 2, justifySelf: 'end' }}>
-            <WhatsAppLink outline />
-          </div>
         </div>
       </section>
       <HomeProductBands />
@@ -987,57 +986,40 @@ function ProcessPage() {
 }
 
 
+const learningPath = [
+  { id: 'opening', slug: guideSlugs.opening, heading: 'מתחילים מהפתח', body: 'חלון לאוורור, ויטרינה למרפסת או דלת כניסה. השימוש בפועל עוזר לבחור איך הפתח ייפתח וכמה מעבר צריך להשאיר.', link: 'איך בוחרים סוג פתיחה' },
+  { id: 'materials', slug: guideSlugs.glass, heading: 'מתאימים את הפתח לבית', body: 'פרטיות בחדר רחצה, שמש בסלון ורעש מהרחוב הם צרכים שונים. מהם מתחילים כשבוחרים זכוכית, רשת או הצללה.', link: 'בחירת זכוכית לפי השימוש' },
+  { id: 'offer', slug: guideSlugs.plans, heading: 'מתקדמים מתוכנית להצעה', body: 'כשיש תוכנית או מפרט, אנחנו בודקים מה מתאים לפתחים ומסבירים מה כלול בהצעה ומה נשאר לבחירה.', link: 'מה שולחים לבדיקה' },
+]
+
 function KnowledgePage() {
-  const plans = getArticle(guideSlugs.plans)
-  const jobs = [
-    { project: projectCases[1], text: 'בבית עם הפרופיל הבלגי אפשר לראות איך ויטרינה לחצר וחלון פינתי עובדים באותו חלל.' },
-    { project: projectCases[0], text: 'בפתח תקווה רואים איך צלונים משתלבים בחלונות ואפשר לכוון אותם מהטלפון.' },
-    { project: projectCases[2], text: 'בהרצליה רואים איך נראה ארגז תריס חיצוני מעל ויטרינה בבית בשיפוץ.' },
-  ]
+  const extraGuides = articles.filter(guide => !learningPath.some(step => step.slug === guide.slug))
   return (
     <>
-      <section className="editorial-intro knowledge-journey-intro">
-        <a className="text-link" href={href(routes.knowledge)} aria-current="page">מרכז ידע</a>
-        <h1>בונים בית? כך בוחרים אלומיניום</h1>
-        <p>לא צריך לדעת מספרי סדרות כדי להתחיל. רציתם חלון למטבח, ויטרינה לחצר או דלת כניסה? בוחרים לפי השימוש, משווים אפשרויות ורואים מה קבלן האלומיניום צריך לבדוק לפני ההצעה.</p>
-        <nav className="knowledge-shortcuts" aria-label="שלבים בבחירת אלומיניום">
-          {knowledgeStages.map((stage) => <a key={stage.id} href={`#guide-${stage.id}`}>{stage.title}</a>)}
-        </nav>
-        <a className="text-link knowledge-plan-link" href={href(articleRoute(plans))}>כבר יש לכם תוכנית או כתב כמויות? התחילו כאן <ArrowLeft aria-hidden="true" /></a>
+      <header className="section knowledge-path-intro">
+        <p className="knowledge-path-label">מרכז הידע</p>
+        <h1>תכנון אלומיניום לבית</h1>
+        <p>מה חשוב בבחירת חלונות, דלתות וויטרינות, ואיך מתקדמים מתכנון להצעת מחיר.</p>
+      </header>
+      <section className="section knowledge-path" aria-label="שלבי הבחירה">
+        <ol>
+          {learningPath.map((step, index) => (
+            <li id={`guide-${step.id}`} key={step.slug}>
+              <span className="knowledge-path-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h2>{step.heading}</h2>
+                <p>{step.body}</p>
+                <a className="text-link" href={href(articleRoute(getArticle(step.slug)))}>{step.link} <ArrowLeft aria-hidden="true" /></a>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <details className="knowledge-path-extra" id="guide-fittings">
+          <summary>מדריכים נוספים <ChevronLeft aria-hidden="true" /></summary>
+          <ul>{extraGuides.map(guide => <li key={guide.slug}><a href={href(articleRoute(guide))}>{guide.title}</a></li>)}</ul>
+        </details>
+        <a className="text-link knowledge-path-contact" href={quoteHref}>שליחת תוכנית או מפרט לבדיקה <ArrowLeft aria-hidden="true" /></a>
       </section>
-      <section className="section knowledge-journey" aria-label="מדריכים לפי שלב">
-        {knowledgeStages.map((stage, index) => (
-          <section className="knowledge-stage" key={stage.id} id={`guide-${stage.id}`}>
-            <div>
-              <span className="knowledge-stage-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <h2>{stage.title}</h2><p>{stage.text}</p>
-            </div>
-            <ul className="knowledge-stage-links">
-              {stage.links.map(getArticle).filter(Boolean).map((guide) => (
-                <li key={guide.slug}><a href={href(articleRoute(guide))}><span><strong>{guide.title}</strong><small>{guide.description}</small></span><ChevronLeft aria-hidden="true" /></a></li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </section>
-      <section className="section knowledge-cases">
-        <h2>איך זה נראה בעבודות שלנו</h2>
-        <div>
-          {jobs.map(({ project, text }) => <a key={project.id} href={caseHref(project)}>
-            <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) calc(100vw - 2rem), 30vw" />
-            <strong>{project.title}</strong><p>{text}</p>
-          </a>)}
-        </div>
-      </section>
-      <section className="section decision-section knowledge-assurance">
-        <h2>מה אנחנו בודקים בשבילכם?</h2>
-        <p>אתם בוחרים איך הפתח צריך לשמש אתכם. אנחנו בודקים מול התוכנית ובשטח אילו מערכות מתאימות למידות, לזכוכית ולפרזול, כמה מקום נשאר למעבר, ומה נדרש מהקבלן או מהחשמלאי. בהצעה תראו מה כלול לפי פתחים ומה החלופה אם משהו לא מתאים.</p>
-        <a className="text-link" href={href(routes.process)}>איך מתקדמים מהתוכנית להתקנה <ArrowLeft aria-hidden="true" /></a>
-        <details><summary>כבר בשלב התיאום ובדיקת המידות?</summary><ul>
-          {[guideSlugs.trades, guideSlugs.production].map(getArticle).map((guide) => <li key={guide.slug}><a href={href(articleRoute(guide))}>{guide.title}</a></li>)}
-        </ul></details>
-      </section>
-      <ContactCta />
     </>
   )
 }
@@ -1328,7 +1310,7 @@ function Footer({ contactInPage }) {
         </div>
         {contactInPage ? null : (
           <div className="ed-foot-contact">
-            <CtaActions compact />
+            <CtaActions compact showWhatsApp={false} />
           </div>
         )}
         <details className="ed-foot-navigation">

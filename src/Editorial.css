@@ -1045,3 +1045,51 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 .ed-feature > img { display: block; width: 100%; height: 100%; min-height: 100%; position: absolute; inset: 0; object-fit: cover; }
 .project-grid figure > img { display: block; width: 100%; height: auto; object-fit: contain; }
 .ed-standalone-group .ash-album { margin-inline: 0; }
+
+/* A single contact entry in the masthead; bigger mark only where space allows. */
+.ed-head .ed-brand img { width: clamp(38px, 3.55vw, 54px); height: clamp(38px, 3.55vw, 54px); }
+.ed-head .ed-headcontact svg { display: none; }
+.ed-head .ed-head-whatsapp { width: 44px; min-width: 44px; height: 44px; }
+.ed-head .ed-head-whatsapp img { width: 24px; height: 24px; }
+.ed-foot .ed-foot-contact > .ed-contact-actions:not(:has(.wa-wide)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .ed-head, .ed-head.ed-head-home, .ed-head:not(.ed-overlay) {
+    height: 72px; padding-block-start: 5px; padding-inline: clamp(11px, 4vw, 22px);
+    margin-inline: 0; gap: 4px;
+  }
+  .ed-head:not(.ed-overlay):not(.ed-head-home) { position: sticky; inset-block-start: 0; z-index: 20; }
+  html:has(.ed-head) { scroll-padding-top: 79px; }
+  .ed-head-tools { gap: 0; flex: none; }
+  .ed-head .ed-headcontact {
+    display: grid; place-items: center; min-width: 44px; width: 44px; height: 44px; margin: 0;
+  }
+  .ed-head .ed-headcontact svg { display: block; width: 19px; height: 19px; }
+  .ed-head .ed-headcontact bdi { display: none; }
+  .ed-head .ed-menu-btn { border: 0; border-radius: .25rem; }
+  .ed-head .ed-menu-btn svg { width: 24px; height: 24px; }
+  .ed-head .ed-brand { gap: .33rem; min-width: 0; }
+  .ed-head .ed-brand small { font-size: clamp(9px, 2.8vw, 12px); }
+  .ed-head .ed-brand img { width: clamp(30px, 9vw, 43px); height: clamp(30px, 9vw, 43px); }
+}
+
+/* Read the guide in order before opening optional technical detail. */
+.knowledge-path-intro, .knowledge-path { max-width: 69rem; margin-inline: auto; }
+.knowledge-path-intro { padding-block: clamp(1.65rem, 4vw, 3.6rem) 1.2rem; }
+.knowledge-path-intro .knowledge-path-label { color: var(--copy); font-size: .85rem; font-weight: 560; }
+.knowledge-path-intro h1 { font-size: clamp(1.9rem, 4.4vw, 3.65rem); margin: .3rem 0 .6rem; line-height: 1.12; }
+.knowledge-path-intro p { max-width: 50ch; margin: 0; line-height: 1.6; }
+.knowledge-path { padding-block: .45rem clamp(2rem, 5vw, 4.5rem); }
+.knowledge-path ol { list-style: none; padding: 0; margin: 0; }
+.knowledge-path ol > li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: start; column-gap: .65rem; border-block-start: 1px solid var(--line); padding-block: 1rem; }
+.knowledge-path-number { font-variant-numeric: tabular-nums; font-size: .84rem; color: var(--brand-accent); padding-block-start: .3rem; }
+.knowledge-path h2 { font-size: clamp(1.2rem, 2vw, 1.72rem); margin: 0 0 .3rem; font-weight: 580; }
+.knowledge-path p { margin: 0; max-width: 59ch; color: var(--copy); line-height: 1.55; }
+.knowledge-path .text-link { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; }
+.knowledge-path .text-link svg, .knowledge-path-extra svg { width: 1rem; height: 1rem; flex: none; }
+.knowledge-path-extra { border-block: 1px solid var(--line); }
+.knowledge-path-extra summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; font-weight: 560; }
+.knowledge-path-extra summary::-webkit-details-marker { display: none; }
+.knowledge-path-extra[open] summary svg { transform: rotate(-90deg); }
+.knowledge-path-extra ul { margin: 0 0 .6rem; padding-inline-start: 1.15rem; }
+.knowledge-path-extra a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .19em; }
+.knowledge-path-contact { margin-block-start: .55rem; }
