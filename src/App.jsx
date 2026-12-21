@@ -433,7 +433,7 @@ const homeProductTiles = [
   { title: 'סגנון באוהאוס', slug: 'באוהאוס', image: 'media/projects/petah-tikva/double-height-living.webp', medium: 'media/projects/petah-tikva/double-height-living-640.webp', width: 927, height: 1120, position: '50% 49%' },
   { title: 'סגנון מינימליסטי', slug: 'פיין', image: 'media/projects/courtyard-home/08.webp', medium: 'media/projects/courtyard-home/08-640.webp', width: 1448, height: 1086, position: '50% 41%' },
   { title: 'מערכות הצללה', slug: 'תריסים-ופתרונות-הצללה', image: 'media/projects/herzliya-pituach/herzliya-pituach-shutter-front-04.jpg', width: 1600, height: 1050, position: '50% 45%' },
-  { title: 'מסתורי אלומיניום', slug: 'פתרונות-היקפיים-מאלומיניום' },
+  { title: 'מסתורי אלומיניום', slug: 'פתרונות-היקפיים-מאלומיניום', image: 'media/site/laundry-screen.webp', medium: 'media/site/laundry-screen-640.webp', width: 1448, height: 1086, position: '50% 48%' },
 ]
 
 function HomeProductBands() {
