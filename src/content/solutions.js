@@ -455,7 +455,7 @@ export const processSteps = [
   {
     title: 'מתקינים ומוסרים',
     text: 'בהתקנה בודקים שהמערכת נפתחת ונסגרת כמו שצריך ועוברים על הגימור. אם סוכמה אספקה בלבד, מוסרים את המערכות לפי המפרט שאושר.',
-    image: 'media/site/herzliya-installation.webp',
+    image: 'media/site/herzliya-vitrine-installation.webp',
     alt: 'התקנת ויטרינות בהרצליה',
     order: 4,
   },

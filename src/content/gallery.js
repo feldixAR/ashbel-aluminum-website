@@ -55,7 +55,7 @@ export const herzliyaRenovationProject = {
     ['exterior-shutter-box', 1440, 979, 'ויטרינה עם ארגז תריס חיצוני', 'ויטרינה כהה רחבה וארגז תריס חיצוני בגוון חום מעליה'],
     ['bathroom-windows', 1100, 1440, 'חלונות צרים בחדר הרחצה', 'שני חלונות צרים עם מסגרות כהות בחדר רחצה במהלך שיפוץ'],
     ]),
-    {"image": "media/site/herzliya-installation.webp", "width": 1440, "height": 864, "title": "התקנת ויטרינות", "alt": "צוות אשבל מתקין ויטרינות בחלל המרכזי בבית בהרצליה", "mediumImage": "media/site/herzliya-installation-640.webp"},
+    {"image": "media/site/herzliya-vitrine-installation.webp", "width": 1152, "height": 864, "title": "התקנת ויטרינות", "alt": "צוות אשבל מתקין ויטרינות בחלל המרכזי בבית בהרצליה", "mediumImage": "media/site/herzliya-vitrine-installation-640.webp"},
     {"image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02.jpg", "width": 1800, "height": 1125, "title": "ויטרינה מהחלל המרכזי", "alt": "ויטרינה רחבה לחצר במבט מתוך הבית במהלך השיפוץ"},
     {"image": "media/projects/herzliya-pituach/herzliya-pituach-horizontal-window-06.jpg", "width": 1600, "height": 1000, "title": "חלונות אופקיים", "alt": "חלון אופקי במסגרות כהות לצד חלון נוסף במהלך השיפוץ"},
     {"image": "media/projects/herzliya-pituach/herzliya-pituach-interior-shutters-05.jpg", "width": 1800, "height": 1125, "title": "חלונות ותריסים מתוך הבית", "alt": "חלונות עם תריסים בשני קירות של חדר במהלך השיפוץ"},

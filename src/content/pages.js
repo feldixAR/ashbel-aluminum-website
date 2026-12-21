@@ -105,7 +105,7 @@ export const pages = {
     "hero": {
       "title": "אודותינו",
       "subtitle": "ייצור והתקנה של מערכות אלומיניום לבתים פרטיים ולבנייני מגורים.",
-      "image": "media/site/herzliya-installation.webp",
+      "image": "media/site/herzliya-vitrine-installation.webp",
       "alt": "צוות אשבל בזמן התקנת ויטרינות אלומיניום בבית בהרצליה"
     },
     "image": {

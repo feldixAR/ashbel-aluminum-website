@@ -70,9 +70,9 @@ function TopicIcon({ kind, className = 'topic-icon' }) {
 }
 
 const aboutInstallation = {
-  image: 'media/site/herzliya-installation.webp',
-  mediumImage: 'media/site/herzliya-installation-640.webp',
-  width: 1440,
+  image: 'media/site/herzliya-vitrine-installation.webp',
+  mediumImage: 'media/site/herzliya-vitrine-installation-640.webp',
+  width: 1152,
   height: 864,
   alt: 'צוות אשבל בזמן התקנת ויטרינות אלומיניום בבית בהרצליה',
 }
