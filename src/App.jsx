@@ -1,3 +1,4 @@
+import { stylePhotos } from './content/families'
 import { FamilyPage, FamilyMenu, CombinedModernPage, ProductFamilyPage, ProductTechnicalRows, SeriesStyleLabel } from './Family'
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
@@ -428,9 +429,9 @@ const productThumbnails = {
 }
 
 const homeProductTiles = [
-  { title: 'סגנון קלאסי', slug: 'סגנון-מודרני', image: 'media/projects/petah-tikva/kitchen.webp', medium: 'media/projects/petah-tikva/kitchen-640.webp', width: 1151, height: 896, position: '50% 44%' },
+  { title: 'סגנון קלאסי', slug: 'סגנון-מודרני', ...stylePhotos.modern },
   { title: 'סגנון כפרי־בלגי', slug: 'סגנון-כפרי-בלגי', image: 'media/projects/courtyard-home/09.webp', medium: 'media/projects/courtyard-home/09-640.webp', width: 1448, height: 1086, position: '40% 43%' },
-  { title: 'סגנון מודרני', slug: catalog.combinedModern.slug, image: 'media/projects/courtyard-home/08.webp', medium: 'media/projects/courtyard-home/08-640.webp', width: 1448, height: 1086, position: '50% 43%' },
+  { title: 'סגנון מודרני', slug: catalog.combinedModern.slug, ...stylePhotos['combined-modern'] },
   { title: 'מערכות הצללה', slug: 'תריסים-ופתרונות-הצללה', image: 'media/projects/petah-tikva/dining.webp', medium: 'media/projects/petah-tikva/dining-640.webp', width: 1152, height: 884, position: '46% 50%' },
   { title: 'מסתורי אלומיניום', slug: 'פתרונות-היקפיים-מאלומיניום', image: 'media/site/laundry-screen.webp', medium: 'media/site/laundry-screen-640.webp', width: 1448, height: 1086, position: '50% 48%' },
 ]

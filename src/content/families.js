@@ -49,3 +49,9 @@ export const families = [
     ],
   }
 ]
+
+
+export const stylePhotos = {
+  modern: { image: 'media/projects/standalone/window-lower-fixed-panel.webp', width: 1302, height: 976, position: '50% 47%' },
+  'combined-modern': { image: 'media/projects/petah-tikva/kitchen.webp', medium: 'media/projects/petah-tikva/kitchen-640.webp', width: 1151, height: 896, position: '50% 44%' },
+}

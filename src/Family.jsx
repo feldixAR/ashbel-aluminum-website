@@ -1,5 +1,5 @@
 import Opening from './Opening'
-import { families } from './content/families'
+import { families, stylePhotos } from './content/families'
 import { combinedModern } from './content/solutions'
 import { href, routes } from './content/siteInfo'
 import { familySeries } from './content/familySeries'
@@ -20,13 +20,24 @@ const styleCardCopy = {
 }
 const styleCardSeries = {modern: 7000, belgian: 7300, bauhaus: 5600, fine: 9400, 'combined-modern': 9400}
 
+function StyleCardVisual({ family }) {
+  const photo = stylePhotos[family.id]
+  if (!photo) return <span className="catalog-style-illustration"><Opening n={styleCardSeries[family.id]} decorative frontOnly /></span>
+  return <span className="catalog-style-illustration catalog-style-photo">
+    <img src={'/'+photo.image}
+      srcSet={photo.medium ? `/${photo.medium} 640w, /${photo.image} ${photo.width}w` : undefined}
+      sizes={photo.medium ? '(max-width: 600px) 89vw, (max-width: 820px) 45vw, min(29vw, 400px)' : undefined}
+      width={photo.width} height={photo.height} style={{ objectPosition: photo.position }} alt="" loading="lazy" decoding="async" />
+  </span>
+}
+
 export function FamilyMenu({ current, compact = false, combined = false }) {
   const entries = combined ? [...families.filter(f => !['bauhaus','fine'].includes(f.id)), {...combinedModern, title: combinedModern.displayTitle}] : families
   return <nav className={compact ? 'af-menu af-compact' : 'catalog-style-grid'+(combined ? ' catalog-style-combined' : '')} aria-label="בחירה לפי סגנון">
     {entries.filter(f => f.id !== current).map(f => compact
       ? <a key={f.id} href={productURL(f.slug)}><span>{f.title}</span><span aria-hidden="true">←</span></a>
       : <a className="catalog-style-card" key={f.id} href={productURL(f.slug)} aria-label={`לסגנון ${f.title}`}>
-        <span className="catalog-style-illustration"><Opening n={styleCardSeries[f.id]} decorative frontOnly /></span>
+        <StyleCardVisual family={f} />
         <span className="catalog-style-body"><strong>{f.title}</strong><span className="catalog-style-desc">{styleCardCopy[f.id]}</span><span className="catalog-style-cta">לסגנון <span aria-hidden="true">←</span></span></span>
       </a>)}
   </nav>
@@ -131,7 +142,7 @@ export function ProductTechnicalRows({ n, kind }) {
         {spec.details.map(note => <span key={note}><TechValue value={plain(note)} /></span>)}
       </dd></div>}
     </dl>
-    <p>המידות הן רוחב × גובה של כנף אחת, לא של כל הפתח. עובי הזיגוג הוא עובי יחידת הזכוכית כולה.</p>
+    <p>המידות הן רוחב × גובה של כנף אחת, לא של כל הפתח. עובי הזיגוג הוא עובי יחידת הזכוכית כולה. את המידות הסופיות קובעים לפי מבנה הפתח, משקל הזכוכית, עומסי הרוח והנחיות היצרן.</p>
   </div>
 }
 
@@ -192,10 +203,6 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
   </section>
 }
 
-function SizeNote() {
-  return <p className="af-size-note">המידות המוצגות מתייחסות לכנף בודדת ומובאות לצורך תכנון ראשוני. המידות הסופיות נקבעות בהתאם לתצורת המערכת, סוג הזכוכית, משקל הכנף, עומסי הרוח, מיקום המבנה והנחיות היצרן. ציפוי רפלקטיבי (רפלקס) הוא אפשרות נפרדת, ויש לבדוק את התאמתו להרכב הזיגוג שנבחר.</p>
-}
-
 export function CombinedModernPage() {
   const styles = families.filter(f => ['bauhaus','fine'].includes(f.id))
   return <article className="af-page af-modern-combined">
@@ -232,7 +239,6 @@ export function FamilyPage({ family }) {
         })}
         {thermal.length > 0 && <nav aria-label="נתק תרמי"><strong>נתק תרמי</strong>{thermal.map(([n])=><a href={'#series-'+n} key={n} aria-label={`סדרה ${n}`}>{n}</a>)}</nav>}
       </div>
-      <SizeNote />
     </header>
     {main.map(([n,,,,alias])=><SeriesCard n={n} key={n} alias={alias}/>)}
     {thermal.length > 0 && <section className="af-category" id="thermal"><h2 className="af-width af-group-heading">אפשרויות עם נתק תרמי</h2>{thermal.map(([n])=><SeriesCard n={n} key={n} level={3} />)}</section>}
@@ -251,7 +257,6 @@ export function ProductFamilyPage({ product }) {
     <header className="af-width af-intro"><a href={href(routes.systems)+'#by-product'}>כל המוצרים</a>
       <div><h1>{product.title}</h1></div><p>{product.text}</p>
       <nav aria-label="מעבר לקבוצת מוצרים">{product.groups.map(group=><a key={group.id} href={'#'+group.id}>{group.title}</a>)}</nav>
-      <SizeNote />
     </header>
     {product.groups.map(group=><section className="af-category" key={group.id} id={group.id}>
       <h2 className="af-width af-group-heading">{group.title}</h2>
