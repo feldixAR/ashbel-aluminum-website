@@ -45,6 +45,7 @@ import {
 } from './content/siteInfo'
 import './App.css'
 import './Editorial.css'
+import './HomeProducts.css'
 
 const { processSteps, solutions } = catalog
 
@@ -426,12 +427,28 @@ const productThumbnails = {
   outdoor: 'media/site/laundry-screen-thumbnail.webp',
 }
 
-function ProductThumbnail({ kind }) {
-  const source = productThumbnails[kind]
-  return <span className="ed-product-thumb" aria-hidden="true">{source
-    ? <img src={asset(source)} alt="" width="88" height="66" loading="lazy" />
-    : <TopicIcon kind={kind === 'outdoors' ? 'outdoor' : kind} />
-  }</span>
+const homeProductTiles = [
+  { title: 'סגנון מודרני קלאסי', slug: 'סגנון-מודרני', image: 'media/projects/petah-tikva/kitchen-overview.webp', medium: 'media/projects/petah-tikva/kitchen-overview-640.webp', width: 1152, height: 864, position: '50% 48%' },
+  { title: 'סגנון כפרי־בלגי', slug: 'סגנון-כפרי-בלגי', image: 'media/projects/courtyard-home/10.webp', medium: 'media/projects/courtyard-home/10-640.webp', width: 1448, height: 1086, position: '50% 41%' },
+  { title: 'סגנון באוהאוס', slug: 'באוהאוס', image: 'media/projects/petah-tikva/double-height-living.webp', medium: 'media/projects/petah-tikva/double-height-living-640.webp', width: 927, height: 1120, position: '50% 49%' },
+  { title: 'סגנון מינימליסטי', slug: 'פיין', image: 'media/projects/courtyard-home/08.webp', medium: 'media/projects/courtyard-home/08-640.webp', width: 1448, height: 1086, position: '50% 41%' },
+  { title: 'מערכות הצללה', slug: 'תריסים-ופתרונות-הצללה', image: 'media/projects/herzliya-pituach/herzliya-pituach-shutter-front-04.jpg', width: 1600, height: 1050, position: '50% 45%' },
+  { title: 'מסתורי אלומיניום', slug: 'פתרונות-היקפיים-מאלומיניום' },
+]
+
+function HomeProductBands() {
+  return <section className="home-product-bands" id="products" aria-labelledby="home-product-heading">
+    <h2 className="ed-wrap" id="home-product-heading">מוצרים</h2>
+    <ul className="home-product-band-list">
+      {homeProductTiles.map(({ title, slug, image, medium, width, height, position }) => <li key={slug}>
+        <a className={'home-product-band' + (image ? '' : ' home-product-band-text')} href={href(routes.systems + '/' + slug)}>
+          {image && <img src={asset(image)} srcSet={medium ? `${asset(medium)} 640w, ${asset(image)} ${width}w` : undefined} sizes={medium ? '(max-width: 759px) 100vw, (max-width: 1099px) 49vw, 33vw' : undefined} width={width} height={height} style={{ objectPosition: position }} loading="lazy" decoding="async" alt="" />}
+          <span className="home-product-band-caption"><strong>{title}</strong><span>לצפייה <ChevronLeft aria-hidden="true" /></span></span>
+        </a>
+      </li>)}
+    </ul>
+    <div className="ed-wrap home-product-all"><a href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a></div>
+  </section>
 }
 
 function HomePage() {
@@ -456,29 +473,7 @@ function HomePage() {
           </div>
         </div>
       </section>
-      <section className="ed-items ed-wrap sketch-products" id="products">
-        <h2>מוצרים</h2>
-        <ul className="ed-list sketch-mobile-products">
-          {getProductFinder().map((group) => {
-            return <li key={group.id}><a href={href(`${routes.systems}/${group.slug}`)}><ProductThumbnail kind={group.id} /><span className="home-product-title">{group.title}</span><ChevronLeft aria-hidden="true" /></a></li>
-          })}
-          <li className="ed-list-all"><a href={href(routes.systems)}>כל המוצרים <ChevronLeft aria-hidden="true" /></a></li>
-        </ul>
-        <ul className="sketch-tiles">
-          {getProductFinder().map((group) => {
-            return <li key={group.id} data-kind={group.id}>
-              <a href={href(`${routes.systems}/${group.slug}`)}>
-                <img src={asset(productThumbnails[group.id] || productThumbnails.outdoor)} alt="" loading="lazy" width="480" height="330" />
-                <span className="sketch-tile-caption">
-                  <strong>{group.id === 'outdoors' ? 'מסתורי כביסה' : group.title}</strong>
-                  <span className="sketch-outline" aria-hidden="true">צפייה</span>
-                </span>
-              </a>
-            </li>
-          })}
-        </ul>
-        <a className="sketch-all sketch-outline" href={href(routes.systems)}>כל המוצרים</a>
-      </section>
+      <HomeProductBands />
       <section className="ed-chapter" id="works">
         <div className="ed-rail">
           <h2>עבודות לדוגמה</h2>
