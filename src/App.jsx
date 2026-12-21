@@ -467,7 +467,7 @@ function HomePage() {
           <img src={asset(wide.image)} alt={wide.alt} fetchPriority="high" />
         </picture>
         <div className="ed-hero-inner">
-          <h1>מערכות אלומיניום <small>לבתים פרטיים ולבנייני מגורים</small></h1>
+          <h1><span>ייצור מערכות אלומיניום</span>{' '}<span>לבתים פרטיים ולבנייני מגורים</span></h1>
           <div style={{ gridColumn: 2, justifySelf: 'end' }}>
             <WhatsAppLink outline />
           </div>
@@ -1211,12 +1211,12 @@ function ContactCta() {
   )
 }
 
-function CtaActions({ showWhatsApp = true }) {
+function CtaActions({ showWhatsApp = true, compact = false }) {
   return (
     <div className="ed-contact-actions" aria-label="דרכי התקשרות">
-      {showWhatsApp ? <WhatsAppLink wide /> : null}
-      <a href={`tel:${siteInfo.phone}`} className="ed-contact-utility"><Phone aria-hidden="true" />התקשרו אלינו</a>
-      <a href={`mailto:${siteInfo.email}`} className="ed-contact-utility"><Mail aria-hidden="true" />שליחת מייל</a>
+      {showWhatsApp ? <WhatsAppLink wide label={compact ? 'וואטסאפ' : undefined} /> : null}
+      <a href={`tel:${siteInfo.phone}`} className="ed-contact-utility"><Phone aria-hidden="true" />{compact ? 'טלפון' : 'התקשרו אלינו'}</a>
+      <a href={`mailto:${siteInfo.email}`} className="ed-contact-utility"><Mail aria-hidden="true" />{compact ? 'מייל' : 'שליחת מייל'}</a>
     </div>
   )
 }
@@ -1238,7 +1238,7 @@ function Footer({ contactInPage }) {
         {contactInPage ? null : (
           <div className="ed-foot-contact">
             <h2>צור קשר</h2>
-            <CtaActions />
+            <CtaActions compact />
           </div>
         )}
       </div>

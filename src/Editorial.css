@@ -719,3 +719,35 @@ html:has(.ed-head-home) { scroll-padding-top: 92px; }
   stroke: currentColor;
   stroke-width: 1.5;
 }
+
+.reference-sketch .ed-home-hero h1 {
+  font-size: clamp(27px, 4.25vw, 57px);
+  font-weight: 520;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.ed-home-hero h1 > span { display: block; }
+.ed-home-hero h1 > span:first-child { white-space: nowrap; }
+
+.ed-foot.ed-foot-slated { padding-block: clamp(15px, 2.25vw, 27px) 12px; }
+.ed-foot-slated h2 { margin-bottom: .22rem; }
+.ed-foot-slated .ed-foot-inner { gap: clamp(12px, 2vw, 26px); }
+.ed-foot-slated .ed-foot-brand p { margin-block: .48rem 0; font-size: .88rem; line-height: 1.35; }
+.ed-foot-slated nav a { display: flex; align-items: center; line-height: 1.2; min-height: 44px; }
+.ed-foot-slated .ed-foot-contact > .ed-contact-actions {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  width: 100%; max-width: 24rem; gap: 5px; margin-top: .25rem;
+}
+.ed-foot-slated .ed-contact-actions .wa-wide,
+.ed-foot-slated .ed-contact-actions .ed-contact-utility {
+  grid-column: auto; min-width: 0; min-height: 44px; border: 1px solid var(--footer-line);
+  background: transparent; color: inherit; padding: .24rem; gap: .3rem; font-size: .88rem;
+}
+.ed-foot-slated .ed-contact-actions .wa-wide img { width: 20px; height: 20px; }
+.ed-foot-slated .ed-foot-bottom { margin-top: .65rem; padding-block-start: .5rem; gap: .12rem .65rem; }
+@media(max-width:760px) {
+  .reference-sketch .ed-home-hero h1 { font-size: clamp(26px, 7.25vw, 42px); }
+  .ed-foot-slated .ed-foot-inner { gap: .5rem; }
+  .ed-foot-slated .ed-foot-brand { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+  .ed-foot-slated .ed-foot-brand p { margin:0; max-width:48%; }
+}
