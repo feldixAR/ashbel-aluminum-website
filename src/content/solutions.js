@@ -1,3 +1,4 @@
+import { families } from './families.js'
 export const trustItems = [
   "עבודה מול תוכניות",
   "ייצור וביצוע",
@@ -10,7 +11,7 @@ export const solutionsIntro = {
   "subtitle": "תחומי העבודה המרכזיים של אשבל: חלונות, דלתות, הצללה, מסתורי כביסה ושירותי מפעל לפי תוכנית, מידה או מפרט."
 }
 
-export const solutions = [
+const catalog = [
   {
     "id": "modern",
     "seoTitle": "חלונות אלומיניום וויטרינות הזזה | אשבל",
@@ -327,6 +328,24 @@ export const solutions = [
   }
 ]
 
+export const solutions = [
+  ...families.map((family, index) => ({
+    image: 'media/projects/hero-wide-openings.webp',
+    alt: 'ויטרינות בבית פרטי מתוך עבודות אשבל',
+    includes: family.entries.map(([,title]) => title),
+    checks: family.entries.map(([, , ,detail]) => detail),
+    options: [], gallery: [], legacySlugs: [], showOnHome: false,
+    ...catalog.find(item => item.id === family.id),
+    ...family,
+    showHeroImage: false,
+    displayTitle: family.title,
+    order: index+1,
+    seoDescription: family.text,
+    seriesGuide: family.entries.map(([number, title, text]) => ({title: number + ' · ' + title, text})),
+  })),
+  ...catalog.filter(item => !families.some(f => f.id === item.id)),
+]
+
 export const productFinder = [
   {
     "id": "windows",
@@ -348,7 +367,7 @@ export const productFinder = [
   {
     "id": "vitrines",
     "title": "ויטרינות והזזה",
-    "text": "לסלון וליציאה למרפסת או לגינה. בודקים כמה מהפתח נשאר פנוי למעבר ואיך מתכננים את המסילה והסף.",
+    "text": "לסלון וליציאה למרפסת או לגינה. בודקים איך מתכננים את המסילה והסף.",
     "links": [
       {
         "title": "ויטרינות ומערכות הזזה",
@@ -360,7 +379,7 @@ export const productFinder = [
   {
     "id": "doors",
     "title": "דלתות",
-    "text": "דלתות אלומיניום לפנים ולחוץ, לפי רוחב המעבר, כיוון הפתיחה והזיגוג.",
+    "text": "דלתות אלומיניום לפנים ולחוץ, לפי כיוון הפתיחה והזיגוג.",
     "links": [
       {
         "title": "דלתות אלומיניום",

@@ -1,0 +1,60 @@
+.af-width{width:min(89%,1200px);margin-inline:auto}
+.af-page,.af-menu{--sea:#176d84;--metal:#203944;--hair:#c9d5da;color:var(--metal);line-height:1.6;direction:rtl}
+.af-page p,.af-page h1,.af-page h2,.af-page figure{margin:0}
+.af-page a,.af-menu a{color:inherit;text-decoration:none}
+.af-page a:hover,.af-menu a:hover{color:var(--sea);text-decoration:underline;text-underline-offset:.25em}
+.af-page :focus-visible,.af-menu :focus-visible{outline:3px solid var(--sea);outline-offset:4px}
+.af-intro{padding-block:clamp(32px,5vw,76px) 28px;border-bottom:1px solid var(--hair)}
+.af-intro>a,.af-copy a,.af-links a{color:var(--sea);font-weight:550}
+.af-intro>div,.af-links,.af-intro nav,.af-more ul,.af-more li{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.af-intro>div{justify-content:space-between;margin-block:18px}
+.af-intro h1{font-size:clamp(2rem,4.3vw,4.3rem);font-weight:500;letter-spacing:-.04em;line-height:1.09}
+.af-intro bdi,.af-menu bdi{letter-spacing:.12em;color:var(--sea);font-size:.9rem}
+.af-page p{font-size:clamp(1.06rem,1.5vw,1.32rem);max-width:65ch}
+.af-intro nav{margin-top:18px;gap:8px}
+.af-intro nav a{padding:8px 16px;border:1px solid var(--hair);font-size:18px;min-height:44px;font-variant-numeric:tabular-nums}
+.af-intro nav a:hover{background:#e7f2f5}
+.af-row{--panel:#f1f6f7;background:#fff;padding-block:clamp(36px,5vw,74px)}
+.af-row:nth-of-type(even){background:#f3f6f6;--panel:white}
+.af-row,.af-grid,.af-more details{scroll-margin-top:30px}
+.af-grid{display:grid;grid-template-columns:42fr 52fr;grid-template-areas:"title art" "copy art";gap:20px 6%;align-items:start}
+.af-row:nth-of-type(even) .af-grid{grid-template-columns:52fr 42fr;grid-template-areas:"art title" "art copy"}
+.af-grid h2{grid-area:title;align-self:end;font-size:clamp(1.7rem,2.75vw,2.6rem);line-height:1.12;font-weight:550;letter-spacing:-.025em}
+.af-grid h2 bdi{display:block;color:var(--sea);font-size:clamp(3rem,5vw,5rem);font-weight:380;margin-bottom:10px;line-height:1.1;letter-spacing:-.035em}
+.af-copy{grid-area:copy;min-width:0}
+.af-page details{margin-top:24px;border-top:1px solid var(--hair)}
+.af-page summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:1.13rem;font-weight:550;min-height:54px}
+.af-page summary::-webkit-details-marker{display:none}
+.af-page summary:after{content:"+";font:24px Arial;color:var(--sea)}
+.af-page details[open] summary:after{content:"−"}
+.af-page details p{font-size:1.05rem;margin-bottom:12px}
+.af-grid figure{grid-area:art;position:relative;align-self:center;background:var(--panel);padding:18px 0 13px;color:#3c5a65}
+.af-grid figure svg,.af-menu svg{display:block;width:100%;height:auto}
+.af-grid figure span{position:absolute;right:3%;font-size:clamp(.78rem,1.1vw,.95rem);line-height:1}
+.af-grid figure span:first-child{top:12px}
+.af-grid figure span:nth-of-type(2){top:68%}
+.af-grid figcaption{text-align:center;font-size:.88rem;padding-block-start:6px}
+.af-more{padding-block:54px}
+.af-more h2{font-size:clamp(1.7rem,2.75vw,2.6rem);font-weight:500;margin-bottom:12px}
+.af-more ul{list-style:none;margin:20px 0;padding:0}
+.af-more li{gap:8px}
+.af-more i{width:36px;height:36px;border:1px solid #0002;border-radius:50%}
+.af-links{margin:30px 0 54px}
+.af-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:18px 38px}
+.af-menu a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 6px;border-bottom:1px solid var(--hair);padding-bottom:14px;font-size:clamp(1.05rem,1.6vw,1.45rem);font-weight:550}
+.af-menu svg{grid-column:1/-1;background:#edf3f4}
+.af-menu bdi{display:block;font-size:.73rem}
+.af-compact{display:flex;flex-wrap:wrap;padding-bottom:0}
+.af-compact a{flex:1 1 165px}
+@media(max-width:820px){
+ .af-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .af-grid,.af-row:nth-of-type(even) .af-grid{grid-template-areas:"title" "art" "copy";grid-template-columns:minmax(0,1fr);gap:20px}
+ .af-intro>div{display:block}
+ .af-intro bdi{display:block;margin-top:12px}
+ .af-grid h2 bdi{font-size:2.7rem}
+ .af-intro nav a{padding:7px 12px}
+ .af-menu a{min-width:0}
+ .af-grid figure{max-width:540px;width:100%;justify-self:center}
+ .af-page details{margin-top:15px}
+ .af-grid figure span:nth-of-type(2){top:65%}
+}

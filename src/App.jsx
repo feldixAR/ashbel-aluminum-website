@@ -1,3 +1,4 @@
+import { FamilyPage, FamilyMenu } from './Family'
 import Measurement from './Measurement.jsx'
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
@@ -571,6 +572,7 @@ function SystemsPage() {
         <h1>מוצרי אלומיניום</h1>
         <p>בחרו מה אתם מחפשים: חלון, ויטרינה, דלת, תריס או מסתור כביסה. לכל מוצר יש הסבר על האפשרויות ומה כדאי לבדוק לפני שמזמינים.</p>
       </section>
+      <div className="af-width"><FamilyMenu /></div>
       <section className="section product-finder sketch-finder" aria-label="מוצרים לפי שימוש">
         {groups.map((group) => (
           <div key={group.id} id={group.id} className="product-finder-row">
@@ -594,6 +596,17 @@ function SystemsPage() {
 }
 
 function ProductPage({ solution }) {
+  if (solution.entries) {
+    const home = solution.id === 'modern' ? petahTikvaProject : solution.id === 'belgian' ? courtyardHomeProject : null
+    return <>
+      <FamilyPage family={solution} />
+      {home && <section className="section product-examples" aria-label="עבודות לדוגמה">
+        <h2>{home.title}</h2>
+        <ProjectGrid items={home.photos.slice(0,3)} showCaptions={false} />
+      </section>}
+      <ContactCta />
+    </>
+  }
   const isVitrinePage = solution.id === 'modern'
   const cover = isVitrinePage ? courtyardHomeProject.photos[0] : null
   const shutterPhoto = solution.id === 'shading' ? herzliyaRenovationProject.photos[1] : null
@@ -1078,6 +1091,7 @@ function SeriesGuide({ article, related, products }) {
           <h2>איך שומרים על מראה בלגי במטבח וביציאה לחצר?</h2>
           <p>בחלון ציר אפשר לבחון את 4300, בחלון הזזה מעל השיש את 1700 ובוויטרינת הזזה את 7300. בקשו חזית אחת של כל הפתחים הסמוכים. סמנו עליה את גובה הקווים האופקיים ביחס לריצוף, כדי לראות אם החלוקות ממשיכות זו את זו גם כשאדן החלון גבוה מסף הדלת.</p>
         </section>
+        <section className="series-note"><h2>חלונות ודלתות לפי סגנון</h2><FamilyMenu compact /></section>
         <section className="series-note">
           <h2>מה לבקש בהצעת המחיר לכל פתח?</h2>
           <p>מבקשים מידת פתח גמורה, חלוקת כנפיים והרכב זכוכית. מוסיפים לשרטוט רשת, תריס או קבועים לפי הצורך. לפני הזמנה מאשרים את היצרן, הדגם והתצורה לפי הפתח בפועל.</p>
