@@ -17,7 +17,7 @@ function configuration(n) {
 
 export function Configuration({ n }) { return configuration(n) }
 
-export default function Opening({ n, tall = false, decorative = false }) {
+export default function Opening({ n, tall = false, decorative = false, frontOnly = false }) {
   const pivot = hinges.includes(n)
   const grid = [4300,1700,7300].includes(n)
   const thin = [1400,5400,7400,9400].includes(n)
@@ -28,7 +28,7 @@ export default function Opening({ n, tall = false, decorative = false }) {
   const span = width/count, edge = thin ? 4 : grid ? 6 : 8
   const parts = Array.from({length:count},(_,i)=>i)
   const glass = 'pane-' + useId()
-  return <svg viewBox="0 0 500 366" role={decorative ? undefined : "img"} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : `סדרה ${n}, חזית ומבט על: ${configuration(n)}`} xmlns="http://www.w3.org/2000/svg">
+  return <svg viewBox={frontOnly ? "0 7 500 247" : "0 0 500 366"} role={decorative ? undefined : "img"} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : `סדרה ${n}, חזית ומבט על: ${configuration(n)}`} xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id={glass} x1="0" y1="0" x2=".96" y2="1">
         <stop stopColor="#c7dde3"/><stop offset=".48" stopColor="#f6fbfc"/><stop offset=".49" stopColor="#e4f0f3"/><stop offset="1" stopColor="#c4dbe1"/>

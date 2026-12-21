@@ -421,7 +421,7 @@ const productThumbnails = {
   windows: 'media/projects/narrow-window-stone.webp',
   vitrines: 'media/projects/standalone/white-sliding-balcony.webp',
   doors: 'media/projects/ribbed-glass-door.webp',
-  shading: 'media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg',
+  shading: 'media/projects/herzliya-pituach/herzliya-pituach-shutter-front-04.jpg',
   outdoor: 'media/site/laundry-screen-thumbnail.webp',
 }
 
@@ -467,7 +467,7 @@ function HomePage() {
           {getProductFinder().map((group) => {
             return <li key={group.id} data-kind={group.id}>
               <a href={href(`${routes.systems}/${group.slug}`)}>
-                <img src={asset(group.id === 'shading' ? 'media/projects/herzliya-pituach/herzliya-pituach-louver-closeup-10.jpg' : productThumbnails[group.id] || productThumbnails.outdoor)} alt="" loading="lazy" width="480" height="330" />
+                <img src={asset(productThumbnails[group.id] || productThumbnails.outdoor)} alt="" loading="lazy" width="480" height="330" />
                 <span className="sketch-tile-caption">
                   <strong>{group.id === 'outdoors' ? 'מסתורי כביסה' : group.title}</strong>
                   <span className="sketch-outline" aria-hidden="true">צפייה</span>
@@ -552,35 +552,57 @@ function ProductLink({ entry }) {
   return <a href={target}>{entry.title} <ArrowLeft aria-hidden="true" /></a>
 }
 
+const catalogDescriptions = {
+  windows: 'ציר, קיפ והזזה לחדרים, למטבח ולחדרי רחצה.',
+  vitrines: 'פתרונות הזזה לפי גודל הפתח וחלוקת הכנפיים.',
+  doors: 'דלתות ציר מזוגגות, עם סף ונעילה לפי השימוש.',
+  shading: 'תריסי גלילה, רפפות ופתרונות הצללה.',
+  outdoor: 'מסתורי כביסה לפי מידה, עם גישה לתחזוקה.',
+}
+const catalogAlt = {
+  windows: 'חלון אלומיניום עם מסגרת כהה',
+  vitrines: 'ויטרינת הזזה לבנה למרפסת',
+  doors: 'דלת מזוגגת במסגרת כהה',
+  shading: 'תריס גלילה עם שלבים אופקיים',
+  outdoor: 'מסתור כביסה עם שלבים אופקיים',
+}
+
 function SystemsPage() {
   const groups = getProductFinder()
-  const factory = catalog.factoryLink || solutions.find((item) => item.id === 'factory')
+  const factory = catalog.factoryLink
   return (
     <>
-      <section className="editorial-intro">
-        <h1>מוצרי אלומיניום</h1>
-        <p>בחרו לפי מה שצריך בפתח, או לפי הסגנון שמתכננים לכל הבית.</p>
-        <nav className="inline-links catalog-jumps" aria-label="ניווט בקטלוג"><a href="#by-product">לפי מוצר</a><a href="#by-style">לפי סגנון</a></nav>
-      </section>
-      <section className="section product-finder sketch-finder catalog-block" id="by-product" aria-labelledby="catalog-products">
-        <h2 id="catalog-products">לפי מוצר</h2>
-        {groups.map((group) => (
-          <div key={group.id} id={group.id} className="product-finder-row">
-            <h3><a href={href(`${routes.systems}/${group.slug}`)}><ProductThumbnail kind={group.id} />{group.title}</a></h3>
-            <div>
-              {group.text ? <p>{group.text}</p> : null}
-              <div className="inline-links">{group.links.map((entry) => <ProductLink key={entry.title} entry={entry} />)}</div>
-            </div>
+      <article className="catalog-page">
+        <header className="af-width catalog-heading">
+          <h1>מוצרי אלומיניום</h1>
+          <p>בחרו לפי סוג הפתח או לפי הסגנון של הבית.</p>
+          <nav className="catalog-jump-nav" aria-label="ניווט בקטלוג"><a href="#by-product">לפי מוצר</a><a href="#by-style">לפי סגנון</a></nav>
+        </header>
+        <section className="af-width catalog-block" id="by-product" aria-labelledby="catalog-products">
+          <h2 id="catalog-products">לפי מוצר</h2>
+          <div className="catalog-grid">
+            {groups.map((group) => {
+              const link = href(`${routes.systems}/${group.slug}`)
+              return <article className="catalog-product" key={group.id} id={group.id} data-kind={group.id}>
+                <img className="catalog-product-photo" src={asset(productThumbnails[group.id])} alt={catalogAlt[group.id]} loading="lazy" />
+                <div className="catalog-product-text">
+                  <h3>{group.title}</h3>
+                  <p>{catalogDescriptions[group.id]}</p>
+                  <a className="catalog-primary" href={link} aria-label={`למוצר: ${group.title}`}>למוצר <ArrowLeft aria-hidden="true" /></a>
+                  {group.links.some(entry => entry.anchor) && <nav className="catalog-shortcuts" aria-label={`מעבר בתוך ${group.title}`}>{group.links.filter(entry => entry.anchor).map(entry=><ProductLink key={entry.anchor} entry={entry}/>)}</nav>}
+                </div>
+              </article>
+            })}
+            {factory && <article className="catalog-product catalog-factory" id="factory">
+              <span className="catalog-factory-icon"><TopicIcon kind="factory" /></span>
+              <div className="catalog-product-text"><h3>שירותי מפעל</h3><p>{factory.text}</p><a className="catalog-primary" href={href(`${routes.systems}/${factory.slug}`)}>לשירותי המפעל <ArrowLeft aria-hidden="true" /></a></div>
+            </article>}
           </div>
-        ))}
-        {factory ? (
-          <div className="product-finder-row" id="factory">
-            <h3><TopicIcon kind="factory" />שירותי מפעל</h3>
-            <div><p>{factory.text}</p><div className="inline-links"><ProductLink entry={factory} /></div></div>
-          </div>
-        ) : null}
-      </section>
-      <section className="af-width catalog-block catalog-styles" id="by-style" aria-labelledby="catalog-styles"><h2 id="catalog-styles">לפי סגנון</h2><p>אותו קו עיצובי בחלונות, בוויטרינות ובדלתות.</p><FamilyMenu /></section>
+        </section>
+        <section className="catalog-style-section" id="by-style" aria-labelledby="catalog-styles">
+          <div className="af-width catalog-block"><h2 id="catalog-styles">לפי סגנון</h2><p>אותו קו עיצובי בחלונות, בוויטרינות ובדלתות.</p><FamilyMenu /></div>
+        </section>
+      </article>
       <ContactCta />
     </>
   )

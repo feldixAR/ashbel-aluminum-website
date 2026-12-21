@@ -9,12 +9,22 @@ const guide = href(routes.knowledge + '/סדרות-קליל-לפי-פתח')
 const finish = href(routes.knowledge + '/גימור-וצבע-לאלומיניום')
 const productURL = (slug) => href(routes.systems + '/' + slug)
 
+const styleCardCopy = {
+  modern: 'מסגרות בקווים ישרים',
+  belgian: 'חלוקות שמזכירות חלונות ברזל',
+  bauhaus: 'קווים גאומטריים ומסגרות צרות',
+  fine: 'יותר זכוכית, פחות מסגרת',
+}
+const styleCardSeries = {modern: 7000, belgian: 7300, bauhaus: 5600, fine: 9400}
+
 export function FamilyMenu({ current, compact = false }) {
-  return <nav className={'af-menu' + (compact ? ' af-compact' : '')} aria-label="בחירה לפי סגנון">
-    {families.filter(f => f.id !== current).map(f => <a key={f.id} href={productURL(f.slug)}>
-      {!compact && <Opening n={f.entries[f.id === 'fine' ? 3 : 1][0]} decorative />}
-      <span>{f.title}</span><span aria-hidden="true">←</span>
-    </a>)}
+  return <nav className={compact ? 'af-menu af-compact' : 'catalog-style-grid'} aria-label="בחירה לפי סגנון">
+    {families.filter(f => f.id !== current).map(f => compact
+      ? <a key={f.id} href={productURL(f.slug)}><span>{f.title}</span><span aria-hidden="true">←</span></a>
+      : <a className="catalog-style-card" key={f.id} href={productURL(f.slug)} aria-label={`לסגנון ${f.title}`}>
+        <span className="catalog-style-illustration"><Opening n={styleCardSeries[f.id]} decorative frontOnly /></span>
+        <span className="catalog-style-body"><strong>{f.title}</strong><span className="catalog-style-desc">{styleCardCopy[f.id]}</span><span className="catalog-style-cta">לסגנון <span aria-hidden="true">←</span></span></span>
+      </a>)}
   </nav>
 }
 
