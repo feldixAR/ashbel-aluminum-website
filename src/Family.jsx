@@ -225,6 +225,27 @@ export function CombinedModernPage() {
   </article>
 }
 
+function ProductIndexDrawing({ kind }) {
+  return <svg className="af-index-drawing" viewBox="0 0 64 54" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    {kind === 'windows' && <>
+      <rect x="6" y="11" width="52" height="32" />
+      <rect x="10" y="15" width="22" height="24" />
+      <rect x="32" y="15" width="22" height="24" />
+      <path d="M27 24v6m10-6v6" />
+    </>}
+    {kind === 'vitrines' && <>
+      <rect x="4" y="5" width="56" height="42" />
+      <path d="M4 50h56M23 5v42M41 5v42m-13-23v6m8-6v6" />
+      <path d="M8 9h11v34H8zm19 0h10v34H27zm18 0h11v34H45z" opacity=".55" />
+    </>}
+    {kind === 'doors' && <>
+      <rect x="17" y="3" width="30" height="47" />
+      <rect x="21" y="7" width="22" height="39" />
+      <path d="M11 50h42m-16-23h7m-27-13h4m-4 26h4" />
+    </>}
+  </svg>
+}
+
 export function FamilyPage({ family }) {
   const main = family.entries.filter(([n])=>![5800,7800].includes(n))
   const thermal = family.entries.filter(([n])=>[5800,7800].includes(n))
@@ -235,7 +256,13 @@ export function FamilyPage({ family }) {
       <div className="af-style-index" aria-label="סדרות לפי סוג הפתח">
         {productFamilies.map(product=>{
           const options = main.filter(([n])=>product.groups.some(group=>group.series.includes(n)))
-          return options.length > 0 && <nav key={product.id} aria-label={product.nav}><strong>{product.nav}</strong>{options.map(([n])=><a href={'#series-'+n} key={n} aria-label={`סדרה ${n}`}>{n}</a>)}</nav>
+          return options.length > 0 && <nav className="af-index-product" key={product.id} aria-label={product.nav}>
+            <div className="af-index-info">
+              <strong>{product.nav}</strong>
+              <div className="af-index-series">{options.map(([n])=><a href={'#series-'+n} key={n} aria-label={`סדרה ${n}`}>{n}</a>)}</div>
+            </div>
+            <ProductIndexDrawing kind={product.id} />
+          </nav>
         })}
         {thermal.length > 0 && <nav aria-label="נתק תרמי"><strong>נתק תרמי</strong>{thermal.map(([n])=><a href={'#series-'+n} key={n} aria-label={`סדרה ${n}`}>{n}</a>)}</nav>}
       </div>

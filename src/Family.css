@@ -115,6 +115,12 @@
 .af-intro .af-style-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.65rem 1rem;margin:.75rem 0 0}
 .af-style-index nav{margin:0;align-items:center}
 .af-style-index strong{min-width:100%;font-size:.95rem}
+.af-intro .af-style-index{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.af-style-index .af-index-product{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;width:fit-content;max-width:100%}
+.af-index-info{min-width:0}
+.af-index-series{display:flex;flex-wrap:wrap;gap:6px;margin-block-start:5px}
+.af-intro .af-index-series a{display:inline-grid;place-items:center;min-width:46px;padding-inline:9px}
+.af-index-drawing{display:block;width:clamp(46px,9vw,66px);height:auto;color:var(--sea)}
 .af-number{white-space:nowrap}
 
 /* Product directory: compact navigation cards, separate from technical series cards. */
