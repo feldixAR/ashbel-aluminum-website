@@ -743,15 +743,10 @@ function ProjectsPage() {
     window.addEventListener('hashchange', redirectLegacyProject)
     return () => window.removeEventListener('hashchange', redirectLegacyProject)
   }, [])
-  const galleryLabels = {
-    'חלונות': 'חלונות',
-    'ויטרינות והזזה': 'ויטרינות',
-    'דלתות וזכוכית': 'דלתות',
-    'תריסים והצללה': 'תריסים והצללה',
-  }
+  const galleryCategories = new Set(['חלונות', 'ויטרינות והזזה', 'דלתות וזכוכית', 'תריסים והצללה'])
   const projectImages = new Set(projectCases.flatMap((project) => project.photos.map((photo) => photo.image)))
   const ranked = sortByOrder(galleryItems)
-    .filter((item) => Object.hasOwn(galleryLabels, item.category) && !projectImages.has(item.image))
+    .filter((item) => galleryCategories.has(item.category) && !projectImages.has(item.image))
   const first = [
     'window-lower-fixed-panel.webp',
     'white-sliding-balcony.webp',
@@ -759,7 +754,6 @@ function ProjectsPage() {
     'herzliya-pituach-louver-detail-07.jpg',
   ].map((name) => ranked.find((item) => item.image.endsWith('/' + name))).filter(Boolean)
   const items = [...first, ...ranked.filter((item) => !first.includes(item))]
-    .map((item) => ({ ...item, title: galleryLabels[item.category] }))
 
   return (
     <>
@@ -771,7 +765,7 @@ function ProjectsPage() {
       </div>
       <section className="section section-light product-examples" aria-label="גלריית עבודות לדוגמה">
         <SectionTitle title="חלונות ופתחים" align="start" />
-        <ProjectCarousel items={items} label="כל תמונות העבודות לדוגמה" captions="titles" />
+        <ProjectCarousel items={items} label="כל תמונות העבודות לדוגמה" captions="gallery" />
       </section>
       <ContactCta />
     </>
@@ -851,7 +845,7 @@ function ProjectCarousel({ items, label, captions }) {
           move(event.key === 'ArrowLeft' ? 1 : -1)
         }}>
         {items.map((item) => {
-          const caption = captions === 'details' ? item.detailCaption : captions === 'titles' ? item.title : null
+          const caption = captions === 'gallery' ? (item.galleryCaption || item.title) : captions === 'details' ? item.detailCaption : captions === 'titles' ? item.title : null
           return <figure className="ash-album-slide" key={item.image}>
             {item.rotateLeft ? (
               <div className="ash-album-rotated"><ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" /></div>
