@@ -1049,7 +1049,7 @@ function SeriesGuide({ article, related, products }) {
         <header className="series-intro">
           <a className="text-link" href={href(routes.knowledge)}>מרכז ידע</a>
           <h1>{article.title}</h1>
-          <p>בחרו סוג פתח כדי להשוות בין סדרות, לראות איך הכנפיים נפתחות ולבדוק אילו אפשרויות זיגוג ופרזול קיימות.</p>
+          <p>{article.description}</p>
           <nav className="series-index" aria-label="מעבר לפי סוג פתח">
             {article.seriesGroups.map((group) => <a key={group.id} href={`#series-${group.id}`}>{group.title}<ChevronLeft aria-hidden="true" /></a>)}
           </nav>
@@ -1065,7 +1065,20 @@ function SeriesGuide({ article, related, products }) {
           </section>
         ))}
         <section className="series-note">
-          <h2>לפני שסוגרים סדרה</h2>
+          <h2>קליל 9000 או 9200 לוויטרינה בסלון?</h2>
+          <p>קליל 9000 מיועדת למפתחים בינוניים וגדולים. בפתח גדול וחשוף לרוח או כשמתכננים צלון בתוך הזכוכית, כדאי לבדוק גם את 9200. כדי להבין מה מקבלים בתוספת המחיר, בקשו שתי הצעות לאותה חלוקת כנפיים ולאותו הרכב זכוכית. אם אחת המערכות אינה מתאימה, בקשו לציין איזו דרישה חייבה את השינוי.</p>
+          <p><strong>דוגמה לפתח ברוחב שלושה מטרים.</strong> בשתי כנפיים שוות שנאספות זו מול זו, הפתח הפנוי יהיה בערך מטר וחצי לפני הפחתת הפרופילים והחפיפות. בשלוש כנפיים שוות על שלושה נתיבים, כשהן נאספות לצד אחד, יישארו בערך שני מטרים. את רוחב המעבר נטו צריך לקבל מהשרטוט. השוו גם את <a className="text-link" href={href(articleRoute(getArticle('עומק-פתח-מסילות-רשת-ותריס')))}>העומק הדרוש למסילות, לרשת ולתריס</a>.</p>
+        </section>
+        <section className="series-note">
+          <h2>קליל 1700 או 7000 לחלון בחדר?</h2>
+          <p>שתיהן מערכות הזזה. 1700 מציעה מראה בלגי ו־7000 קווים ישרים. נניח שבתוכנית נדרשת יחידת זכוכית בידודית בעובי 18 מ״מ. בטבלאות שלמעלה העובי הזה מופיע בטווח של 7000, ואילו ב־1700 מוצגת יחידה של 14 מ״מ. במקרה כזה בדקו את הדגם עם הספק לפני שינוי במפרט הזכוכית.</p>
+        </section>
+        <section className="series-note">
+          <h2>איך שומרים על מראה בלגי במטבח וביציאה לחצר?</h2>
+          <p>בחלון ציר אפשר לבחון את 4300, בחלון הזזה מעל השיש את 1700 ובוויטרינת הזזה את 7300. בקשו חזית אחת של כל הפתחים הסמוכים. סמנו עליה את גובה הקווים האופקיים ביחס לריצוף, כדי לראות אם החלוקות ממשיכות זו את זו גם כשאדן החלון גבוה מסף הדלת.</p>
+        </section>
+        <section className="series-note">
+          <h2>מה לבקש בהצעת המחיר לכל פתח?</h2>
           <p>מבקשים מידת פתח גמורה, חלוקת כנפיים, רוחב מעבר והרכב זכוכית. מוסיפים לשרטוט רשת, תריס או קבועים לפי הצורך. לפני הזמנה מאשרים את היצרן, הדגם והתצורה לפי הפתח בפועל.</p>
         </section>
       </article>
@@ -1103,7 +1116,7 @@ function SeriesSpecCard({ item }) {
             <thead><tr><th scope="col">סוג או יישום</th><th scope="col">עובי כולל</th></tr></thead>
             <tbody>{spec.glass.map(([type, depth]) => <tr key={type}><th scope="row">{type}</th><td>{/^[\d–]+ מ״מ$/.test(depth) ? <><bdi dir="ltr">{depth.split(" ")[0]}</bdi> מ״מ</> : depth}</td></tr>)}</tbody>
           </table>
-          <p className="series-source-note">דוגמה ממפרט היצרן: קליל. התאמה לפי הדגם, הכנף והתצורה.</p>
+          <p className="series-source-note"><a className="text-link" href={item.source}>מפרט קליל {item.series}</a> · עובי הזיגוג תלוי בדגם הכנף. הטווחים אינם המלצה לעובי זכוכית בפתח מסוים.</p>
         </div>
       </div>
       <div className="series-colors">
