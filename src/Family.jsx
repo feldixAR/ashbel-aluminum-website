@@ -60,11 +60,12 @@ const notes = {
 function cardspec(n, kind) {
   const spec = familySeries[n]
   if (!kind) return spec
-  const [title, copy, uses] = view[kind]?.[n] || [spec.title,spec.copy,spec.uses]
+  const [title, , uses] = view[kind]?.[n] || [spec.title,spec.copy,spec.uses]
+  const copy = spec.copy
   let sizes = spec.sizes.filter(([label]) => kind === 'windows' ? !label.includes('דלת') : !label.includes('חלון'))
   if (n === 7000) sizes = sizes.map(([label, size]) => [label === 'כנף בהזזה רגילה' ? (kind === 'windows' ? 'כנף חלון בהזזה רגילה' : 'כנף ויטרינה בהזזה רגילה') : label, size])
   const glass = n === 4300 ? (kind === 'windows' ? spec.glass.slice(0,1) : spec.glass.slice(1)) : spec.glass
-  return {...spec, title, copy, uses, sizes, glass, opening: kind === 'doors' ? 'ציר' : spec.opening.replaceAll('ביישומי חלון','לפי תצורה').replaceAll('בתצורות חלון מתאימות','לפי תצורה'), details: notes[kind]?.[n] ? [notes[kind][n]] : spec.details}
+  return {...spec, title, copy, uses, sizes, glass, opening: kind === 'doors' ? 'ציר' : spec.opening.replaceAll('ביישומי חלון','לפי תצורה').replaceAll('בתצורות חלון מתאימות','לפי תצורה'), details: [...spec.details, ...(notes[kind]?.[n] ? [notes[kind][n]] : [])]}
 }
 
 function TechValue({value}) {
