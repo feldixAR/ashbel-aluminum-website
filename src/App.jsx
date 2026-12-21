@@ -1,4 +1,4 @@
-import { FamilyPage, FamilyMenu, CombinedModernPage, ProductFamilyPage, SeriesFacts, SeriesStyleLabel, SeriesTechnicalData } from './Family'
+import { FamilyPage, FamilyMenu, CombinedModernPage, ProductFamilyPage, ProductTechnicalRows, SeriesStyleLabel } from './Family'
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   Accessibility,
@@ -1120,7 +1120,7 @@ function SeriesGuide({ article, related, products }) {
         </section>
         <section className="series-note">
           <h2>קליל 1700 או 7000 לחלון בחדר?</h2>
-          <p>שתיהן מערכות הזזה. 1700 מציעה מראה בלגי ו־7000 קווים ישרים. נניח שבתוכנית נדרשת יחידת זכוכית בידודית בעובי 18 מ״מ. בטבלאות שלמעלה העובי הזה מופיע בטווח של 7000, ואילו ב־1700 מוצגת יחידה של 14 מ״מ. במקרה כזה בדקו את הדגם עם הספק לפני שינוי במפרט הזכוכית.</p>
+          <p>שתיהן מערכות הזזה. 1700 מציעה מראה בלגי ו־7000 קווים ישרים. נניח שבתוכנית נדרשת יחידת זכוכית בידודית בעובי 18 מ״מ. בנתונים הטכניים שלמעלה העובי הזה מופיע בטווח של 7000, ואילו ב־1700 מוצגת יחידה של 14 מ״מ. במקרה כזה בדקו את הדגם עם הספק לפני שינוי במפרט הזכוכית.</p>
         </section>
         <section className="series-note">
           <h2>איך שומרים על מראה בלגי במטבח וביציאה לחצר?</h2>
@@ -1151,13 +1151,9 @@ function SeriesSpecCard({ item }) {
           <figcaption>המחשת פתיחה, לא שרטוט לביצוע</figcaption>
         </figure>
         <div className="series-spec-data">
-          <h4>נתונים טכניים</h4>
-          <SeriesFacts n={Number(item.series)} />
-          <details className="af-details series-technical-details"><summary>מפרט טכני מורחב</summary><SeriesTechnicalData n={Number(item.series)} /></details>
-          <p className="series-source-note">המידות מתייחסות לכנף בודדת, לא למפתח כולו.</p>
+          <details className="af-details series-technical-details"><summary>נתונים טכניים</summary><ProductTechnicalRows n={Number(item.series)} /></details>
         </div>
       </div>
-      <p className="series-site-check"><strong>מה בודקים בפתח שלכם?</strong> {item.body[1]}</p>
     </section>
   )
 }

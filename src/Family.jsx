@@ -95,8 +95,6 @@ function TechValue({value}) {
   return value.split(/(\d[\d–, ]*\d|\d)/g).map((part,i)=>i%2 ? <bdi className="af-number" dir="ltr" key={i}>{part}</bdi> : part)
 }
 
-const seriesAdvantages = {"1400":"נוכחות מינימלית של המסגרת","1600":"פרופילים צרים ושטח זכוכית מוגדל","1700":"שמירה על הסגנון הבלגי בחלונות הזזה","2600":"משטחי זכוכית גדולים עם פחות חלוקות","4300":"מגוון חלוקות ומראה בלגי מסורתי","4500":"גמישות תכנונית ומגוון אפשרויות פתיחה","5400":"חלונות ציר גדולים במראה מינימליסטי","5600":"כנפיים גדולות במראה עדין","5800":"נתק תרמי בפרופיל","7000":"ניצול יעיל של שטח החדר","7300":"חזיתות זכוכית במראה בלגי אחיד","7400":"רציפות חזותית בין פנים לחוץ","7600":"מפתחים גבוהים ופרופילים עדינים","7800":"מפתחים גדולים עם נתק תרמי","9000":"התאמה למפתחים רחבים ומגוון חלוקות","9200":"שילוב מפתחים גדולים עם בידוד והצללה","9400":"מפתחים גדולים עם אפשרויות בידוד והצללה"}
-
 function DimensionPairs({ size }) {
   return size.split(' או ').map((pair,i)=><span key={pair}>{i > 0 && ' או '}<span className="af-number"><bdi dir="ltr">{pair}</bdi> ס״מ</span></span>)
 }
@@ -105,40 +103,8 @@ export function SeriesStyleLabel({ n }) {
   return <span className="af-series-style">{seriesStyle[n] === 'נתק תרמי' ? 'מערכת עם נתק תרמי' : `סגנון ${seriesStyle[n] === 'מודרני קלאסי' ? 'קלאסי' : seriesStyle[n]}`}</span>
 }
 
-export function SeriesTechnicalData({ n, kind }) {
-  const spec = cardspec(n,kind)
-  return <div className="af-technical">
-    <table className="af-table">
-      <caption>מידות כנף (רוחב × גובה)</caption>
-      <thead><tr><th scope="col">תצורת הכנף</th><th scope="col">מידות</th></tr></thead>
-      <tbody>{spec.sizes.length
-        ? spec.sizes.map(([use,size]) => <tr key={use}><th scope="row">{use}</th><td><DimensionPairs size={size} /></td></tr>)
-        : <tr><th scope="row">כנף בודדת</th><td>לפי תצורת הכנף ומשקל הזיגוג</td></tr>}</tbody>
-    </table>
-    <table className="af-table">
-      <caption>סוגי זיגוג ועובי כולל</caption>
-      <thead><tr><th scope="col">הרכב הזיגוג או היישום</th><th scope="col">עובי / טווח לפי התצורה</th></tr></thead>
-      <tbody>{spec.glass.map(([label,value]) => <tr key={label}><th scope="row">{label}</th><td><TechValue value={value} /></td></tr>)}</tbody>
-    </table>
-    <p className="af-tech-note">עובי הזיגוג הוא עובי היחידה הכוללת. העובי המרבי תלוי בהרכב ובתצורת הכנף.</p>
-    {spec.details.map(note => <p key={note}><TechValue value={note} /></p>)}
-  </div>
-}
-
-export function SeriesFacts({ n, kind }) {
+export function ProductTechnicalRows({ n, kind }) {
   const spec = cardspec(n, kind)
-  return <dl className="af-facts">
-    <div><dt>שימושים</dt><dd>{spec.uses}</dd></div>
-    <div><dt>סוג פתיחה</dt><dd>{spec.opening}</dd></div>
-    <div><dt>רוחב × גובה כנף</dt><dd>
-      {spec.sizes.length ? spec.sizes.map(([use,size]) => <span key={use}>{use}: <DimensionPairs size={size} /></span>) : 'לפי תצורת הכנף ומשקל הזיגוג'}
-    </dd></div>
-    <div><dt>אפשרויות זיגוג</dt><dd>{spec.glass.map(([type,value]) => <span key={type}>{type}: <TechValue value={value} /></span>)}</dd></div>
-    <div><dt>יתרון מרכזי</dt><dd>{seriesAdvantages[n]}</dd></div>
-  </dl>
-}
-
-function ProductTechnicalRows({ spec }) {
   const plain = (text) => text
     .replaceAll('צלון כלוא', 'צלון פנימי')
     .replaceAll('תצורת הכנף', 'דגם הכנף')
@@ -184,7 +150,7 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
       </figure>
       <details className="af-details">
         <summary>נתונים טכניים</summary>
-        <ProductTechnicalRows spec={spec} />
+        <ProductTechnicalRows n={n} kind={kind} />
       </details>
     </div>
   </section>
