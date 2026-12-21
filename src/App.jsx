@@ -637,7 +637,7 @@ function ProductPage({ solution }) {
     ? ['window-lower-fixed-panel.webp', 'home-step-04-tilt-window.webp'].map((image) => galleryItems.find((item) => item.image.endsWith('/' + image))).filter(Boolean)
     : sortByOrder(solution.gallery || [])
   const preferredGuides = isVitrinePage
-    ? ['עומק-פתח-מסילות-רשת-ותריס', 'סוגי-פרופילים-ופתחים-המדריך-המלא-לבחירה-חכמה-בבית-הפרטי', 'סדרות-קליל-לפי-פתח'].map(getArticle).filter(Boolean)
+    ? [guideSlugs.trades, 'סוגי-פרופילים-ופתחים-המדריך-המלא-לבחירה-חכמה-בבית-הפרטי', 'סדרות-קליל-לפי-פתח'].map(getArticle).filter(Boolean)
     : solution.id === 'belgian' ? [getArticle('סדרות-קליל-לפי-פתח')].filter(Boolean) : []
   const options = sortByOrder(solution.options || [])
   const relatedArticles = [...new Set([...preferredGuides, ...articles.filter((article) => article.productSlugs?.includes(solution.slug))])].slice(0, 3)
@@ -995,7 +995,7 @@ const learningPath = [
 ]
 
 function KnowledgePage() {
-  const extraGuides = [guideSlugs.shutters, guideSlugs.finish, guideSlugs.series, guideSlugs.quote, guideSlugs.depth].map(getArticle)
+  const extraGuides = [guideSlugs.shutters, guideSlugs.finish, guideSlugs.series, guideSlugs.quote].map(getArticle)
   return (
     <>
       <header className="section knowledge-path-intro">
@@ -1036,7 +1036,6 @@ function KnowledgePage() {
 
 const nextGuideLabels = {
   [guideSlugs.series]: 'השוואת סדרות קליל',
-  [guideSlugs.depth]: 'מה בודקים בעומק הפתח',
   [guideSlugs.shutters]: 'בחירת תריס ומנוע',
   [guideSlugs.glass]: 'בחירת זכוכית לחלונות',
   [guideSlugs.finish]: 'בחירת גוון וגימור',
@@ -1141,21 +1140,21 @@ function SeriesGuide({ article }) {
         ))}
         <section className="series-note" id="compare-9000-9200">
           <h2>קליל 9000 או 9200 לוויטרינה בסלון?</h2>
-          <p>קליל 9000 מיועדת למפתחים בינוניים וגדולים. בפתח גדול וחשוף לרוח או כשמתכננים צלון בתוך הזכוכית, כדאי לבדוק גם את 9200. כדי להבין מה מקבלים בתוספת המחיר, בקשו שתי הצעות לאותה חלוקת כנפיים ולאותו הרכב זכוכית. אם אחת המערכות אינה מתאימה, בקשו לציין איזו דרישה חייבה את השינוי.</p>
-          <p>השוו גם את <a className="text-link" href={href(articleRoute(getArticle('עומק-פתח-מסילות-רשת-ותריס')))}>העומק הדרוש למסילות, לרשת ולתריס</a>.</p>
+          <p>קליל 9000 מיועדת למפתחים בינוניים וגדולים. בפתח גדול וחשוף לרוח או כשמתכננים צלון בתוך הזכוכית, כדאי לבדוק גם את 9200. אנחנו בודקים איזו מערכת מתאימה לחלוקת הכנפיים ולזיגוג בתוכנית, ומסבירים מה משתנה אם נדרשת חלופה.</p>
+          <p>מידע נוסף על <a className="text-link" href={href(articleRoute(getArticle(guideSlugs.trades)))}>העומק הדרוש למסילות, לרשת ולתריס</a>.</p>
         </section>
         <section className="series-note" id="compare-1700-7000">
           <h2>קליל 1700 או 7000 לחלון בחדר?</h2>
-          <p>שתיהן מערכות הזזה. סדרה 1700 מציעה מראה בלגי, ואילו סדרה 7000 מציעה קווים ישרים. נניח שבתוכנית נדרשת יחידת זכוכית בידודית בעובי 18 מ״מ. בנתונים הטכניים שלמעלה העובי הזה מופיע בטווח של 7000, ואילו בסדרה 1700 מוצגת יחידה של 14 מ״מ. במקרה כזה בדקו את הדגם עם הספק לפני שינוי במפרט הזכוכית.</p>
+          <p>שתיהן מערכות הזזה. סדרה 1700 מציעה מראה בלגי, ואילו סדרה 7000 מציעה קווים ישרים. נניח שבתוכנית נדרשת יחידת זכוכית בידודית בעובי 18 מ״מ. בנתונים הטכניים שלמעלה העובי הזה מופיע בטווח של 7000, ואילו בסדרה 1700 מוצגת יחידה של 14 מ״מ. במקרה כזה אנו בודקים את התאמת הדגם לפרט הזכוכית לפני שמציעים שינוי במפרט.</p>
         </section>
         <section className="series-note" id="compare-belgian">
           <h2>איך שומרים על מראה בלגי במטבח וביציאה לחצר?</h2>
-          <p>בחלון ציר אפשר לבחון את 4300, בחלון הזזה מעל השיש את 1700 ובוויטרינת הזזה את 7300. בקשו חזית אחת של כל הפתחים הסמוכים. סמנו עליה את גובה הקווים האופקיים ביחס לריצוף, כדי לראות אם החלוקות ממשיכות זו את זו גם כשאדן החלון גבוה מסף הדלת.</p>
+          <p>בחלון ציר אפשר לבחון את 4300, בחלון הזזה מעל השיש את 1700 ובוויטרינת הזזה את 7300. בתוכנית החזית של האדריכל אנחנו בודקים אם קווי החלוקה ממשיכים זה את זה גם כאשר גובה אדן החלון וגובה סף הדלת שונים.</p>
         </section>
         <section className="series-note"><h2>ממשיכים לפי סוג הפתח</h2><nav className="inline-links" aria-label="מוצרים לפי סוג פתח"><a href={href(routes.systems+'/חלונות')}>חלונות</a><a href={href(routes.systems+'/ויטרינות-הזזה')}>ויטרינות הזזה</a><a href={href(routes.systems+'/דלתות')}>דלתות</a></nav><h2>חלונות ודלתות לפי סגנון</h2><FamilyMenu compact /><a className="text-link" href={href(routes.knowledge+'/גימור-וצבע-לאלומיניום')}>מדריך לבחירת גוון וגימור</a></section>
         <section className="series-note">
-          <h2>מה לבקש בהצעת המחיר לכל פתח?</h2>
-          <p>מבקשים מידת פתח גמורה, חלוקת כנפיים והרכב זכוכית. מוסיפים לשרטוט רשת, תריס או קבועים לפי הצורך. לפני הזמנה מאשרים את היצרן, הדגם והתצורה לפי הפתח בפועל.</p>
+          <h2>מה מופיע בהצעה לכל פתח?</h2>
+          <p>לפי תוכנית האלומיניום אנחנו מפרטים את המערכת, חלוקת הכנפיים, הזיגוג, והרשת או התריס שנבחרו. את המידות הסופיות לאישור ייצור אנחנו מאמתים בשטח.</p>
         </section>
       </article>
       <KnowledgeNext article={article} />
@@ -1195,16 +1194,16 @@ const commonRalColors = [
   ['9016', 'לבן', '#f1f0e9'],
   ['9001', 'שמנת', '#e9e0d2'],
   ['7035', 'אפור בהיר', '#c8cbc7'],
-  ['7016', 'אפור אנתרציט', '#383e42'],
+  ['7024', 'אפור גרפיט', '#45494e'],
   ['9005', 'שחור', '#111212'],
-  ['6021', 'ירוק מרווה', '#8b9977'],
+  ['130 70 10', 'מרווה בהירה', '#a9af9d'],
 ]
 
 function FinishPalette() {
   return (
     <section className="finish-palette" aria-labelledby="finish-palette-heading">
       <h2 id="finish-palette-heading">גוונים נפוצים לאלומיניום</h2>
-      <p>אלה רק דוגמאות. אפשר לבחור כל גוון ממניפת <bdi dir="ltr">RAL Classic</bdi>.</p>
+      <p>אלה דוגמאות. אפשר לבחור גוונים נוספים ממניפת <bdi dir="ltr">RAL</bdi>, בהתאם לגימור ולמפרט.</p>
       <ul className="finish-swatches">
         {commonRalColors.map(([code, name, color]) => (
           <li key={code}>
@@ -1214,7 +1213,22 @@ function FinishPalette() {
           </li>
         ))}
       </ul>
-      <p className="finish-swatch-note">הגוונים על המסך משוערים. לפני הזמנה מאשרים דוגמה צבועה בגוון ובגימור שנבחרו.</p>
+      <div className="finish-comparison">
+        <h3>אפור גרפיט בשני מרקמים</h3>
+        <ul className="finish-textures">
+          <li>
+            <span className="finish-texture finish-texture-iron" aria-hidden="true" />
+            <strong>איירון <bdi dir="ltr">IRON</bdi></strong>
+            <span>גרגיר בולט, במראה ברזלי.</span>
+          </li>
+          <li>
+            <span className="finish-texture finish-texture-fine" aria-hidden="true" />
+            <strong>פיין איירון <bdi dir="ltr">FINE IRON</bdi></strong>
+            <span>מרקם עדין ומראה אחיד יותר.</span>
+          </li>
+        </ul>
+      </div>
+      <p className="finish-swatch-note">תצוגת המסך ממחישה את הגוון והמרקם. את השילוב הסופי מאשרים מול דוגמה צבועה.</p>
     </section>
   )
 }

@@ -1214,3 +1214,33 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
   .site-shell :is(.ed-head, .ed-drawer-head) .ed-brand { --wordmark-size: clamp(29px, 8.4vw, 36px); }
   .site-shell .ed-head .ed-brand small { font-size: clamp(10px, 2.75vw, 12px); }
 }
+
+/* Compare the same graphite tone without suggesting a matched paint chip. */
+.finish-palette .finish-swatches bdi { white-space: normal; unicode-bidi: isolate; }
+.finish-comparison { margin-block: 1.3rem .85rem; padding-block-start: .95rem; border-block-start: 1px solid var(--line); max-inline-size: 32rem; }
+.finish-comparison h3 { margin: 0 0 .66rem; font-size: 1.1rem; font-weight: 620; }
+.finish-textures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; list-style: none; padding: 0; margin: 0; }
+.finish-textures li { display: grid; align-content: start; gap: .2rem; font-size: .88rem; min-inline-size: 0; line-height: 1.42; }
+.finish-textures strong { font-weight: 620; }
+.finish-textures strong bdi { display: block; color: var(--copy); font-size: .68rem; letter-spacing: .04em; text-align: right; }
+.finish-texture {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1.8;
+  max-block-size: 6.5rem;
+  margin-block-end: .25rem;
+  border: 1px solid #45494e;
+  border-radius: .22rem;
+  background: linear-gradient(150deg, #666a6e 0%, #4c5157 39%, #3b4046 100%);
+}
+.finish-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/media/site/finish-grain.svg') repeat;
+  mix-blend-mode: soft-light;
+}
+.finish-texture-iron::after { background-size: 330px 180px; opacity: .85; }
+.finish-texture-fine::after { background-size: 107px 58px; opacity: .32; }
