@@ -426,12 +426,6 @@ const projectCases = [
 ]
 const featuredCases = [projectCases[1], projectCases[0], projectCases[2]]
 const caseHref = (project) => href(project.route)
-const projectCardSummaries = {
-  'belgian-home': 'ויטרינה בלגית לחצר וחלון פינתי בפינת האוכל.',
-  'petah-tikva': 'חלונות במסגרות כהות וצלונים בשליטה מהטלפון.',
-  'herzliya': 'חלונות, ויטרינות ותריסים במסגרת שיפוץ הבית.',
-}
-
 const productThumbnails = {
   windows: 'media/projects/narrow-window-stone.webp',
   vitrines: 'media/projects/standalone/white-sliding-balcony.webp',
@@ -605,7 +599,7 @@ function SystemsPage() {
             })}
             {factory && <article className="catalog-product catalog-factory" id="factory">
               <span className="catalog-factory-icon"><TopicIcon kind="factory" /></span>
-              <div className="catalog-product-text"><h3>שירותי מפעל</h3><p>{factory.text}</p><a className="catalog-primary" href={href(`${routes.systems}/${factory.slug}`)}>לשירותי המפעל <ArrowLeft aria-hidden="true" /></a></div>
+              <div className="catalog-product-text"><h3>{factory.title}</h3><p>{factory.text}</p><a className="catalog-primary" href={href(`${routes.systems}/${factory.slug}`)}>לייצור וביצוע <ArrowLeft aria-hidden="true" /></a></div>
             </article>}
           </div>
         </section>
@@ -642,6 +636,7 @@ function ProductPage({ solution }) {
   const isVitrinePage = solution.id === 'modern'
   const cover = isVitrinePage ? courtyardHomeProject.photos[0] : null
   const isShadingPage = solution.id === 'shading'
+  const isFactoryPage = solution.id === 'factory'
   const gallery = isVitrinePage
     ? ['window-lower-fixed-panel.webp', 'home-step-04-tilt-window.webp'].map((image) => galleryItems.find((item) => item.image.endsWith('/' + image))).filter(Boolean)
     : sortByOrder(solution.gallery || [])
@@ -690,11 +685,11 @@ function ProductPage({ solution }) {
         <section className="editorial-intro product-intro product-intro-text">
           <a className="text-link" href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a>
           <h1>{solution.title}</h1><p>{solution.text}</p>
-          <WhatsAppLink message={solution.id === 'factory' ? whatsappMessages.b2b : whatsappMessages.plans} />
+          {isFactoryPage ? <ContractorQuoteLink /> : <WhatsAppLink message={whatsappMessages.plans} />}
         </section>
       )}
       <section className="section decision-section">
-        <h2>{solution.id === 'factory' ? 'מה אפשר להזמין?' : isShadingPage ? 'אפשרויות הצללה' : 'מה נכנס בפתח?'}</h2>
+        <h2>{isFactoryPage ? 'מה כולל הביצוע' : isShadingPage ? 'אפשרויות הצללה' : 'מה נכנס בפתח?'}</h2>
         <div className="decision-list">
           {options.map((option) => (
             <article id={option.id} key={option.id || option.title} className="product-option-row">
@@ -725,9 +720,9 @@ function ProductPage({ solution }) {
         </section>
       ) : null}
       <section className="section decision-section">
-        <h2>מה בודקים לפני ביצוע</h2>
+        <h2>{isFactoryPage ? 'מה לצרף להצעת מחיר' : 'מה בודקים לפני ביצוע'}</h2>
         <ul className="plain-checks">{solution.checks.map((item) => <li key={item}>{item}</li>)}</ul>
-        {solution.includes?.length ? <p className="decision-includes">פרטים לתיאום: {solution.includes.join(' · ')}</p> : null}
+        {!isFactoryPage && solution.includes?.length ? <p className="decision-includes">פרטים לתיאום: {solution.includes.join(' · ')}</p> : null}
       </section>
       {!isVitrinePage && !isShadingPage && dedupedGallery.length ? (
         <section className="section product-examples" aria-label="תמונות מהעבודה">
@@ -736,7 +731,7 @@ function ProductPage({ solution }) {
         </section>
       ) : null}
       {relatedArticles.length ? <ArticleLinks items={relatedArticles} title="כדאי לבדוק לפני שמזמינים" /> : null}
-      <ContactCta />
+      {isFactoryPage ? <ContractorCta /> : <ContactCta />}
     </>
   )
 }
@@ -872,7 +867,7 @@ function ProjectCase({ project }) {
     <article className="portfolio-case ed-project-case" id={project.id}>
       <a className="ed-case-head ed-case-link" href={caseHref(project)}>
         <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 45vw, 360px" />
-        <div><h2>{project.title}</h2><p>{projectCardSummaries[project.id] ?? project.text}</p></div>
+        <div><h2>{project.title}</h2><p>{project.text}</p></div>
         <ChevronLeft aria-hidden="true" />
       </a>
     </article>
@@ -888,7 +883,7 @@ function ProjectDetailPage({ project }) {
         <p>{project.text}</p>
       </section>
       <section className="section product-examples" aria-label="תמונות הבית">
-        <ProjectGrid items={project.photos} showCaptions={false} />
+        <ProjectGrid items={project.photos} showCaptions={false} detailCaptions />
       </section>
       <div className="section inline-links project-product-links" aria-label="מוצרים שמופיעים בבית">
         {project.id === 'petah-tikva' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>לתריסים ופתרונות הצללה <ArrowLeft aria-hidden="true" /></a> : null}
@@ -900,7 +895,7 @@ function ProjectDetailPage({ project }) {
   )
 }
 
-function ProjectGrid({ items, showCaptions = true, nameImages = false }) {
+function ProjectGrid({ items, showCaptions = true, detailCaptions = false, nameImages = false }) {
   const viewer = usePhotoViewer(items, nameImages)
   if (!items.length) {
     return <p className="project-empty">אין תמונות זמינות בקטגוריה הזו כרגע.</p>
@@ -912,7 +907,7 @@ function ProjectGrid({ items, showCaptions = true, nameImages = false }) {
         {items.map((item, index) => (
           <figure key={item.image}>
             <PhotoTile item={item} onClick={(event) => viewer.openAt(index, event)} />
-            {showCaptions ? <figcaption>{item.title}</figcaption> : null}
+            {detailCaptions && item.detailCaption ? <figcaption className="project-opening-caption">{item.detailCaption}</figcaption> : showCaptions ? <figcaption>{item.title}</figcaption> : null}
           </figure>
         ))}
       </div>
@@ -1279,6 +1274,23 @@ function ContactPage() {
       </aside>
     </section>
   )
+}
+
+function ContractorQuoteLink() {
+  return <WhatsAppLink wide message={whatsappMessages.b2b} intent="quote_with_plans" label="שלחו מפרט או כתב כמויות" />
+}
+
+function ContractorCta() {
+  return <section className="contact-cta">
+    <div>
+      <h2>הצעת מחיר לפרויקט</h2>
+      <p>שלחו את החומר הקיים וציינו אם נדרשים ייצור ואספקה בלבד או גם התקנה.</p>
+    </div>
+    <div className="ed-contact-actions" aria-label="פנייה לפרויקט">
+      <ContractorQuoteLink />
+      <ContactUtilityLinks />
+    </div>
+  </section>
 }
 
 function ContactCta({ quoteFlow = false } = {}) {

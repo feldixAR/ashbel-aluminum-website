@@ -1009,3 +1009,5 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 }
 
 .finish-palette > p bdi { white-space: nowrap; }
+
+.product-examples .project-opening-caption { color: var(--copy); font-size: .88rem; line-height: 1.5; padding: .45rem .6rem .5rem; }
