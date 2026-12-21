@@ -1,4 +1,4 @@
-import { FamilyPage, FamilyMenu, ProductFamilyPage, SeriesFacts, SeriesStyleLabel, SeriesTechnicalData } from './Family'
+import { FamilyPage, FamilyMenu, CombinedModernPage, ProductFamilyPage, SeriesFacts, SeriesStyleLabel, SeriesTechnicalData } from './Family'
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   Accessibility,
@@ -428,10 +428,9 @@ const productThumbnails = {
 }
 
 const homeProductTiles = [
-  { title: 'סגנון מודרני קלאסי', slug: 'סגנון-מודרני', image: 'media/projects/petah-tikva/kitchen-overview.webp', medium: 'media/projects/petah-tikva/kitchen-overview-640.webp', width: 1152, height: 864, position: '50% 48%' },
+  { title: 'סגנון קלאסי', slug: 'סגנון-מודרני', image: 'media/projects/petah-tikva/kitchen-overview.webp', medium: 'media/projects/petah-tikva/kitchen-overview-640.webp', width: 1152, height: 864, position: '50% 48%' },
   { title: 'סגנון כפרי־בלגי', slug: 'סגנון-כפרי-בלגי', image: 'media/projects/courtyard-home/10.webp', medium: 'media/projects/courtyard-home/10-640.webp', width: 1448, height: 1086, position: '50% 41%' },
-  { title: 'סגנון באוהאוס', slug: 'באוהאוס', image: 'media/projects/petah-tikva/double-height-living.webp', medium: 'media/projects/petah-tikva/double-height-living-640.webp', width: 927, height: 1120, position: '50% 49%' },
-  { title: 'סגנון מינימליסטי', slug: 'פיין', image: 'media/projects/courtyard-home/08.webp', medium: 'media/projects/courtyard-home/08-640.webp', width: 1448, height: 1086, position: '50% 41%' },
+  { title: 'סגנון מודרני', slug: catalog.combinedModern.slug, image: 'media/projects/petah-tikva/double-height-living.webp', medium: 'media/projects/petah-tikva/double-height-living-640.webp', width: 927, height: 1120, position: '50% 49%' },
   { title: 'מערכות הצללה', slug: 'תריסים-ופתרונות-הצללה', image: 'media/projects/herzliya-pituach/herzliya-pituach-shutter-front-04.jpg', width: 1600, height: 1050, position: '50% 45%' },
   { title: 'מסתורי אלומיניום', slug: 'פתרונות-היקפיים-מאלומיניום', image: 'media/site/laundry-screen.webp', medium: 'media/site/laundry-screen-640.webp', width: 1448, height: 1086, position: '50% 48%' },
 ]
@@ -442,7 +441,7 @@ function HomeProductBands() {
     <ul className="home-product-band-list">
       {homeProductTiles.map(({ title, slug, image, medium, width, height, position }) => <li key={slug}>
         <a className={'home-product-band' + (image ? '' : ' home-product-band-text')} href={href(routes.systems + '/' + slug)}>
-          {image && <img src={asset(image)} srcSet={medium ? `${asset(medium)} 640w, ${asset(image)} ${width}w` : undefined} sizes={medium ? '(max-width: 759px) 100vw, (max-width: 1099px) 49vw, 33vw' : undefined} width={width} height={height} style={{ objectPosition: position }} loading="lazy" decoding="async" alt="" />}
+          {image && <img src={asset(image)} srcSet={medium ? `${asset(medium)} 640w, ${asset(image)} ${width}w` : undefined} sizes={medium ? (slug === 'פתרונות-היקפיים-מאלומיניום' ? '(max-width: 759px) 100vw, (max-width: 1099px) 94vw, min(47vw, 720px)' : '(max-width: 759px) 100vw, (max-width: 1099px) 48vw, min(32vw, 480px)') : undefined} width={width} height={height} style={{ objectPosition: position }} loading="lazy" decoding="async" alt="" />}
           <span className="home-product-band-caption"><strong>{title}</strong><span>לצפייה <ChevronLeft aria-hidden="true" /></span></span>
         </a>
       </li>)}
@@ -596,7 +595,7 @@ function SystemsPage() {
           </div>
         </section>
         <section className="catalog-style-section" id="by-style" aria-labelledby="catalog-styles">
-          <div className="af-width catalog-block"><h2 id="catalog-styles">לפי סגנון</h2><p>אותו קו עיצובי בחלונות, בוויטרינות ובדלתות.</p><FamilyMenu /></div>
+          <div className="af-width catalog-block"><h2 id="catalog-styles">לפי סגנון</h2><p>אותו קו עיצובי בחלונות, בוויטרינות ובדלתות.</p><FamilyMenu combined /></div>
         </section>
       </article>
       <ContactCta />
@@ -605,6 +604,7 @@ function SystemsPage() {
 }
 
 function ProductPage({ solution }) {
+  if (solution.id === catalog.combinedModern.id) return <><CombinedModernPage /><ContactCta /></>
   if (solution.productFamily) {
     const guides = solution.guides.map(getArticle).filter(Boolean)
     const example = solution.id === 'windows' ? {

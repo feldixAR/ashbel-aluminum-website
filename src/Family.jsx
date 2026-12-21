@@ -1,5 +1,6 @@
 import Opening from './Opening'
 import { families } from './content/families'
+import { combinedModern } from './content/solutions'
 import { href, routes } from './content/siteInfo'
 import { familySeries } from './content/familySeries'
 import { productFamilies, seriesStyle } from './content/productFamilies'
@@ -11,15 +12,17 @@ const productURL = (slug) => href(routes.systems + '/' + slug)
 
 const styleCardCopy = {
   modern: 'מסגרות בקווים ישרים',
+  'combined-modern': 'באוהאוס ומינימליסטי',
   belgian: 'חלוקות שמזכירות חלונות ברזל',
   bauhaus: 'קווים גאומטריים ומסגרות צרות',
   fine: 'יותר זכוכית, פחות מסגרת',
 }
-const styleCardSeries = {modern: 7000, belgian: 7300, bauhaus: 5600, fine: 9400}
+const styleCardSeries = {modern: 7000, belgian: 7300, bauhaus: 5600, fine: 9400, 'combined-modern': 9400}
 
-export function FamilyMenu({ current, compact = false }) {
-  return <nav className={compact ? 'af-menu af-compact' : 'catalog-style-grid'} aria-label="בחירה לפי סגנון">
-    {families.filter(f => f.id !== current).map(f => compact
+export function FamilyMenu({ current, compact = false, combined = false }) {
+  const entries = combined ? [...families.filter(f => !['bauhaus','fine'].includes(f.id)), {...combinedModern, title: combinedModern.displayTitle}] : families
+  return <nav className={compact ? 'af-menu af-compact' : 'catalog-style-grid'+(combined ? ' catalog-style-combined' : '')} aria-label="בחירה לפי סגנון">
+    {entries.filter(f => f.id !== current).map(f => compact
       ? <a key={f.id} href={productURL(f.slug)}><span>{f.title}</span><span aria-hidden="true">←</span></a>
       : <a className="catalog-style-card" key={f.id} href={productURL(f.slug)} aria-label={`לסגנון ${f.title}`}>
         <span className="catalog-style-illustration"><Opening n={styleCardSeries[f.id]} decorative frontOnly /></span>
@@ -99,7 +102,7 @@ function DimensionPairs({ size }) {
 }
 
 export function SeriesStyleLabel({ n }) {
-  return <span className="af-series-style">{seriesStyle[n] === 'נתק תרמי' ? 'מערכת עם נתק תרמי' : `סגנון ${seriesStyle[n]}`}</span>
+  return <span className="af-series-style">{seriesStyle[n] === 'נתק תרמי' ? 'מערכת עם נתק תרמי' : `סגנון ${seriesStyle[n] === 'מודרני קלאסי' ? 'קלאסי' : seriesStyle[n]}`}</span>
 }
 
 export function SeriesTechnicalData({ n, kind }) {
@@ -135,7 +138,7 @@ export function SeriesFacts({ n, kind }) {
   </dl>
 }
 
-function SeriesCard({ n, alias, kind, level = 2 }) {
+function SeriesCard({ n, alias, kind, level = 2, factsInDetails = false }) {
   const spec = cardspec(n,kind)
   const Heading = 'h'+level
   return <section className="af-row" id={'series-'+n}>
@@ -143,7 +146,7 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
       <Heading className="af-series-title"><SeriesStyleLabel n={n} /><span className="af-series-kicker">סדרה <bdi dir="ltr">{n}</bdi></span><span>{spec.title}</span></Heading>
       <div className="af-copy">
         <p>{spec.copy}</p>
-        <SeriesFacts n={n} kind={kind} />
+        {!factsInDetails && <SeriesFacts n={n} kind={kind} />}
         {kind && n === 7000 && <a className="af-context" href={productURL(kind === 'windows' ? 'ויטרינות-הזזה' : 'חלונות')+'#series-7000'}>סדרה <bdi dir="ltr">7000</bdi> גם {kind === 'windows' ? 'לוויטרינות' : 'לחלונות'}</a>}
       </div>
       <figure>
@@ -151,7 +154,7 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
         <figcaption>המחשת פתיחה, לא שרטוט לביצוע</figcaption>
       </figure>
       <details className="af-details">
-        <summary>מפרט טכני מורחב</summary>
+        <summary>{factsInDetails ? 'נתונים טכניים' : 'מפרט טכני מורחב'}</summary>
         <SeriesTechnicalData n={n} kind={kind} />
       </details>
     </div>
@@ -160,6 +163,28 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
 
 function SizeNote() {
   return <p className="af-size-note">המידות המוצגות מתייחסות לכנף בודדת ומובאות לצורך תכנון ראשוני. המידות הסופיות נקבעות בהתאם לתצורת המערכת, סוג הזכוכית, משקל הכנף, עומסי הרוח, מיקום המבנה והנחיות היצרן. ציפוי רפלקטיבי (רפלקס) הוא אפשרות נפרדת, ויש לבדוק את התאמתו להרכב הזיגוג שנבחר.</p>
+}
+
+export function CombinedModernPage() {
+  const styles = families.filter(f => ['bauhaus','fine'].includes(f.id))
+  return <article className="af-page af-modern-combined">
+    <header className="af-width af-intro">
+      <a href={href(routes.systems)+'#by-style'}>כל הסגנונות</a>
+      <div><h1>סגנון מודרני</h1></div>
+      <p>שני קווים עיצוביים לחלונות ולוויטרינות: באוהאוס עם קווים גאומטריים מובחנים, ומינימליסטי עם מסגרות שנועדו לבלוט פחות.</p>
+      <nav aria-label="מעבר לסגנון בעמוד">{styles.map(f => <a key={f.id} href={'#'+f.id}>{f.title}</a>)}</nav>
+    </header>
+    {styles.map(f => <section className="af-category af-modern-family" key={f.id} id={f.id} aria-labelledby={f.id+'-heading'}>
+      <header className="af-width">
+        <h2 className="af-group-heading" id={f.id+'-heading'}>{f.title}</h2>
+        <p>{f.text}</p>
+      </header>
+      {f.entries.map(([n]) => <SeriesCard n={n} key={n} level={3} factsInDetails />)}
+    </section>)}
+    <div className="af-width af-more">
+      <h2>סגנונות נוספים</h2><FamilyMenu current={combinedModern.id} compact combined />
+    </div>
+  </article>
 }
 
 export function FamilyPage({ family }) {

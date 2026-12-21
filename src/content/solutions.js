@@ -318,7 +318,27 @@ const catalog = [
   }
 ]
 
+export const combinedModern = {
+  id: 'combined-modern',
+  slug: 'מודרני',
+  title: 'סגנון מודרני',
+  displayTitle: 'מודרני',
+  text: 'סדרות באוהאוס וסדרות מינימליסטיות לחלונות, דלתות וויטרינות אלומיניום. השוו בין שני הסגנונות בדף אחד.',
+  seoTitle: 'סגנון מודרני: באוהאוס ומינימליסטי | אשבל אלומיניום',
+  image: 'media/projects/petah-tikva/double-height-living.webp',
+  alt: 'חלונות גבוהים בפרויקט בית פרטי בפתח תקווה',
+  includes: ['סדרות באוהאוס', 'סדרות מינימליסטיות'],
+  checks: ['מידות הפתח וסוג הפתיחה', 'חלוקת הכנפיים וסוג הזכוכית'],
+  order: 3,
+  showOnHome: false,
+  showHeroImage: false,
+  gallery: [],
+  options: [],
+  legacySlugs: [],
+}
+
 export const solutions = [
+  combinedModern,
   ...productFamilies.map(item => ({...item, productFamily: true, showHeroImage: false, seoDescription: item.text})),
   ...families.map((family, index) => ({
     image: 'media/projects/hero-wide-openings.webp',

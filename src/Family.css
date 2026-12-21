@@ -171,3 +171,8 @@
 .af-technical .af-tech-note{font-size:.93rem;color:#495b62}
 .series-technical-details summary{cursor:pointer;font-weight:640;padding:.55rem .7rem;min-height:44px;background:#e7f0f2}
 .series-technical-details[open] summary{background:#dce9ed}
+.af-modern-family{scroll-margin-top:6rem}
+.af-modern-family>header{padding-block:1rem 1.4rem}
+.af-modern-family>header .af-group-heading{width:auto;margin:0}
+.af-modern-family>header p{margin:.4rem 0 0}
+@media(min-width:820px){.catalog-style-grid.catalog-style-combined{grid-template-columns:repeat(3,minmax(0,1fr))}}
