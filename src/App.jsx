@@ -1148,7 +1148,6 @@ function SeriesSpecCard({ item }) {
       <div className="series-spec-layout">
         <figure className="series-render-preview">
           <Opening n={Number(item.series)} tall={item.group === 'door'} />
-          <figcaption>המחשת פתיחה, לא שרטוט לביצוע</figcaption>
         </figure>
         <div className="series-spec-data">
           <details className="af-details series-technical-details"><summary>נתונים טכניים</summary><ProductTechnicalRows n={Number(item.series)} /></details>

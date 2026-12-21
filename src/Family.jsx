@@ -148,7 +148,6 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
       </div>
       <figure className="af-opening-diagram">
         <span aria-hidden="true">חזית</span><Opening n={n} tall={kind === 'vitrines' || kind === 'doors'}/><span aria-hidden="true">מבט על</span>
-        <figcaption>המחשת פתיחה, לא שרטוט לביצוע</figcaption>
       </figure>
       <details className="af-details">
         <summary>נתונים טכניים</summary>
