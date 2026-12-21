@@ -990,16 +990,18 @@ const learningPath = [
   { id: 'opening', slug: guideSlugs.opening, heading: 'מתחילים מהפתח', body: 'חלון לאוורור, ויטרינה למרפסת או דלת כניסה. השימוש בפועל עוזר לבחור איך הפתח ייפתח וכמה מעבר צריך להשאיר.', link: 'איך בוחרים סוג פתיחה' },
   { id: 'materials', slug: guideSlugs.glass, heading: 'מתאימים את הפתח לבית', body: 'פרטיות בחדר רחצה, שמש בסלון ורעש מהרחוב הם צרכים שונים. מהם מתחילים כשבוחרים זכוכית, רשת או הצללה.', link: 'בחירת זכוכית לפי השימוש' },
   { id: 'offer', slug: guideSlugs.plans, heading: 'מתקדמים מתוכנית להצעה', body: 'כשיש תוכנית או מפרט, אנחנו בודקים מה מתאים לפתחים ומסבירים מה כלול בהצעה ומה נשאר לבחירה.', link: 'מה שולחים לבדיקה' },
+  { id: 'preparation', slug: guideSlugs.trades, heading: 'מכינים את הפתחים', body: 'אחרי אישור ההצעה מתאמים את המשקופים העיוורים ואת שאר ההכנות בשטח, לפני הטיח והגמר. כשנדרשים משקופים עיוורים, הם כלולים בהצעת המחיר של אשבל.', link: 'משקופים עיוורים והכנות בשטח' },
+  { id: 'production', slug: guideSlugs.production, heading: 'מאשרים מידות לפני הייצור', body: 'לאחר שהפתחים מוכנים, מאמתים את המידות בשטח ואת המפרט שאושר לפני שמתחילים לייצר.', link: 'מה מאשרים לפני הייצור' },
 ]
 
 function KnowledgePage() {
-  const extraGuides = articles.filter(guide => !learningPath.some(step => step.slug === guide.slug))
+  const extraGuides = [guideSlugs.doors, guideSlugs.shutters, guideSlugs.finish, guideSlugs.series, guideSlugs.quote, guideSlugs.depth].map(getArticle)
   return (
     <>
       <header className="section knowledge-path-intro">
         <p className="knowledge-path-label">מרכז הידע</p>
         <h1>תכנון אלומיניום לבית</h1>
-        <p>מה חשוב בבחירת חלונות, דלתות וויטרינות, ואיך מתקדמים מתכנון להצעת מחיר.</p>
+        <p>מה חשוב בבחירת חלונות, דלתות וויטרינות, ואיך מתקדמים מתכנון והצעת מחיר להכנת הפתחים ולייצור.</p>
       </header>
       <section className="section knowledge-path" aria-label="שלבי הבחירה">
         <ol>
@@ -1022,7 +1024,7 @@ function KnowledgePage() {
           <h2 id="knowledge-path-service-heading">מה אנחנו בודקים בשבילכם?</h2>
           <ul>
             <li><strong>התאמה לפתח.</strong> מה מתאים למידות, לסוג הפתיחה ולשימוש שלכם.</li>
-            <li><strong>הכנות בשטח.</strong> מה צריך לתאם עם הקבלן או החשמלאי לפני ההתקנה.</li>
+            <li><strong>הכנות בשטח.</strong> משקופים עיוורים לפי הצורך, מפלסי גמר והכנות לתריסים.</li>
             <li><strong>מה כלול בהצעה.</strong> מה מתומחר בכל פתח, ואם נדרשת חלופה, מה משתנה.</li>
           </ul>
           <a className="text-link knowledge-path-contact" href={quoteHref}>שלחו תוכנית או מפרט לבדיקה <ArrowLeft aria-hidden="true" /></a>
@@ -1040,6 +1042,7 @@ const nextGuideLabels = {
   [guideSlugs.finish]: 'בחירת גוון וגימור',
   [guideSlugs.plans]: 'בדיקת תוכניות לפני הצעת מחיר',
   [guideSlugs.quote]: 'איך משווים הצעות מחיר',
+  [guideSlugs.trades]: 'משקופים עיוורים והכנות בשטח',
   [guideSlugs.production]: 'בדיקות לפני הייצור',
 }
 
@@ -1223,7 +1226,7 @@ function ArticleCta() {
         <h2>{sharedCta.title}</h2>
         <p>{sharedCta.text}</p>
       </div>
-      <QuoteActions />
+      <a className="text-link knowledge-path-contact" href={quoteHref}>שלחו תוכנית או מפרט לבדיקה <ArrowLeft aria-hidden="true" /></a>
     </section>
   )
 }

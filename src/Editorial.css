@@ -1106,3 +1106,15 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 .site-shell main :is(.article-body, .series-note, .narrative-block) p + p { margin-block-start: .65em; }
 .site-shell main .article-body .bullet-line + .bullet-line { margin-block-start: .32em; }
 .site-shell main :is(.article-body, .series-note, .narrative-block) :is(h2, h3) { line-height: 1.28; }
+
+/* Keep the photo and first passage visually connected in knowledge articles. */
+.site-shell main > .article-hero { padding-block: clamp(2rem, 4vw, 4rem) clamp(1rem, 2vw, 2rem); }
+.site-shell main > .article-body { padding-block: clamp(.65rem, 1.5vw, 1.4rem) clamp(1.35rem, 3vw, 2.6rem); }
+.site-shell main .article-body > section + section {
+  margin-block-start: clamp(1.1rem, 2vw, 1.75rem);
+  padding-block-start: clamp(.9rem, 1.6vw, 1.4rem);
+}
+@media (max-width: 760px) {
+  .site-shell main > .article-hero { gap: .9rem; padding-block-end: .7rem; }
+  .site-shell main > .article-body { padding-block-start: .65rem; }
+}
