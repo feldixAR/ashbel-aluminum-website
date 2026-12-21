@@ -149,7 +149,7 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
       {renders.length ? <div className="af-render-stack">
         {renders.map(([file, label, , width, height]) => <figure className="af-render" key={file}>
           <img src={'/media/catalog/'+file} alt={label} width={width} height={height} loading="lazy" decoding="async" />
-          <figcaption>הדמיה: {label}</figcaption>
+          <figcaption>{label}</figcaption>
         </figure>)}
       </div> : <figure>
         <span aria-hidden="true">חזית</span><Opening n={n} tall={kind === 'vitrines' || kind === 'doors'}/><span aria-hidden="true">מבט על</span>
