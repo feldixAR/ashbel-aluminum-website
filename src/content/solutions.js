@@ -277,8 +277,8 @@ const catalog = [
     "title": "ייצור וביצוע עבודות אלומיניום לקבלנים ויזמים",
     "displayTitle": "ייצור וביצוע לקבלנים",
     "text": "ייצור וביצוע עבודות אלומיניום לבנייני מגורים עבור קבלנים ויזמים, לפי תוכניות וכתב כמויות. מבדיקת מפרט הפתחים ועד אספקה והתקנה לפי היקף הפרויקט.",
-    "image": "media/site/aluminum-production-equipment.webp",
-    "alt": "ציוד לייצור מערכות אלומיניום",
+    "image": "media/site/residential-building-contractors.jpg",
+    "alt": "חזית בניין מגורים עם חלונות ומרפסות",
     "includes": ["בדיקת מפרט", "ייצור לפי תוכניות", "אספקה או התקנה לפי היקף העבודה"],
     "checks": [
       "תוכנית אלומיניום, מפרט פתחים או כתב כמויות",
@@ -335,7 +335,7 @@ export const solutions = [
   combinedModern,
   ...productFamilies.map(item => ({...item, productFamily: true, showHeroImage: false, seoDescription: item.text})),
   ...families.map((family, index) => ({
-    image: 'media/projects/hero-wide-openings.webp',
+    image: 'media/site/wide-openings-natural-trees.jpg',
     alt: 'ויטרינות בבית פרטי מתוך עבודות אשבל',
     includes: family.entries.map(([,title]) => title),
     checks: family.entries.map(([, , ,detail]) => detail),
@@ -383,7 +383,7 @@ export const processSteps = [
   {
     title: 'ייעוץ וקבלת תוכניות',
     text: 'התהליך מתחיל בקבלת התוכניות, המפרט או כתב הכמויות. בשלבי תכנון ראשוניים אפשר לתאם פגישת ייעוץ.',
-    image: 'media/projects/hero-wide-openings.webp',
+    image: 'media/site/wide-openings-natural-trees.jpg',
     alt: 'מפתח ויטרינה רחב',
     order: 1,
   },
@@ -411,7 +411,7 @@ export const processSteps = [
   {
     title: 'התקנה ומסירה',
     text: 'לאחר ההתקנה בודקים את פעולת המערכות ואת הגימור. באספקה בלבד, המערכות נמסרות לפי המפרט שאושר.',
-    image: 'media/site/herzliya-vitrine-installation.webp',
+    image: 'media/site/herzliya-installers-interior.jpg',
     alt: 'התקנת ויטרינות בהרצליה',
     order: 5,
   },

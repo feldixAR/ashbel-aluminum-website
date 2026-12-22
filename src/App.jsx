@@ -50,7 +50,6 @@ import './Editorial.css'
 import './HomeProducts.css'
 
 const { processSteps, solutions } = catalog
-const seriesGuideHref = href(`${routes.knowledge}/${guideSlugs.series}`)
 const quoteHref = `${href(routes.contact)}#quote-or-consultation`
 
 const topicIcons = {
@@ -75,10 +74,9 @@ function TopicIcon({ kind, className = 'topic-icon' }) {
 }
 
 const aboutInstallation = {
-  image: 'media/site/herzliya-vitrine-installation.webp',
-  mediumImage: 'media/site/herzliya-vitrine-installation-640.webp',
-  width: 1152,
-  height: 864,
+  image: 'media/site/herzliya-installers-interior.jpg',
+  width: 864,
+  height: 1152,
   alt: 'צוות אשבל בזמן התקנת ויטרינות אלומיניום בבית בהרצליה',
 }
 
@@ -95,7 +93,13 @@ const legacyAliases = {
   '/מערכות': routes.systems,
   '/projects': routes.projects,
   '/knowledge/aluminum-pergolas': routes.knowledge,
-  '/knowledge/profiles-and-openings': `${routes.knowledge}/סוגי-פרופילים-ופתחים-המדריך-המלא-לבחירה-חכמה-בבית-הפרטי`,
+  [`${routes.knowledge}/סדרות-קליל-לפי-פתח`]: routes.systems,
+  '/מרכז-הידע-שלנו/סדרות-קליל-לפי-פתח': routes.systems,
+  '/knowledge/profiles-and-openings': routes.systems,
+  [`${routes.knowledge}/סוגי-פרופילים-ופתחים-המדריך-המלא-לבחירה-חכמה-בבית-הפרטי`]: routes.systems,
+  '/מרכז-הידע-שלנו/סוגי-פרופילים-ופתחים-המדריך-המלא-לבחירה-חכמה-בבית-הפרטי': routes.systems,
+  [`${routes.knowledge}/טעויות-לפני-ייצור-חלונות`]: routes.process,
+  '/מרכז-הידע-שלנו/טעויות-לפני-ייצור-חלונות': routes.process,
   '/knowledge/after-architect': `${routes.knowledge}/אחרי-שהתכנון-מוכן-כך-תוודאו-שהתכניות-שלכם-מתורגמות-לביצוע-אלומיניום-מדויק-ומקצועי`,
   '/knowledge/one-supplier': `${routes.knowledge}/בונים-בית-פרטי-כך-תשלבו-את-כל-פתרונות-האלומיניום-בחבילה-אחת-וחסכונית`,
   '/knowledge/glass-choice': `${routes.knowledge}/מדריך-מקצועי-לבחירה-מדויקת-של-זכוכית-לכל-חלון-ופתח`,
@@ -448,7 +452,7 @@ function HomeProductBands() {
   return <section className="home-product-bands" id="products" aria-labelledby="home-product-heading">
     <header className="ed-wrap home-product-heading">
       <h2 id="home-product-heading">מערכות אלומיניום לבית</h2>
-      <p>הכירו את הסגנונות והסדרות ומצאו מה מתאים לבית שלכם.</p>
+      <p>חלונות, ויטרינות ודלתות במגוון סגנונות, לצד פתרונות הצללה ומסתורים.</p>
     </header>
     <ul className="home-product-band-list">
       {homeProductTiles.map(({ title, slug, image, medium, width, height, position }) => <li key={slug}>
@@ -477,7 +481,7 @@ function HomePage() {
           <img src={asset(wide.image)} alt={wide.alt} fetchPriority="high" />
         </picture>
         <div className="ed-hero-inner">
-          <h1><span>ייצור מערכות אלומיניום</span>{' '}<span>לבתים פרטיים ולבנייני מגורים</span></h1>
+          <h1><span>מערכות אלומיניום</span>{' '}<span>לבתים פרטיים ולבנייני מגורים</span></h1>
         </div>
       </section>
       <HomeProductBands />
@@ -501,7 +505,7 @@ function HomePage() {
       <section className="ed-information ed-home-approach" id="about" aria-labelledby="home-approach-title">
         <div className="ed-info">
           <h2 id="home-approach-title">הצעת מחיר או פגישת ייעוץ</h2>
-          <p>שלחו לנו תוכנית או מפרט אלומיניום לקבלת הצעת מחיר. אם אתם צריכים עזרה בתכנון, אפשר לקבוע פגישת ייעוץ.</p>
+          <p>להצעת מחיר אפשר לשלוח תוכנית או מפרט אלומיניום. בשלב התכנון הראשוני ניתן לתאם פגישת ייעוץ.</p>
           <a className="ed-line" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
         </div>
         <figure>
@@ -577,7 +581,7 @@ function SystemsPage() {
         <header className="af-width catalog-heading">
           <h1>מוצרי אלומיניום</h1>
           <p>בחרו לפי סוג הפתח או לפי הסגנון של הבית.</p>
-          <nav className="catalog-jump-nav" aria-label="ניווט בקטלוג"><a href="#by-product">לפי מוצר</a><a href="#by-style">לפי סגנון</a><a href={seriesGuideHref}>השוואת סדרות קליל</a></nav>
+          <nav className="catalog-jump-nav" aria-label="ניווט בקטלוג"><a href="#by-product">לפי מוצר</a><a href="#by-style">לפי סגנון</a></nav>
         </header>
         <section className="af-width catalog-block" id="by-product" aria-labelledby="catalog-products">
           <h2 id="catalog-products">לפי מוצר</h2>
@@ -638,8 +642,8 @@ function ProductPage({ solution }) {
     ? ['window-lower-fixed-panel.webp', 'home-step-04-tilt-window.webp'].map((image) => galleryItems.find((item) => item.image.endsWith('/' + image))).filter(Boolean)
     : sortByOrder(solution.gallery || [])
   const preferredGuides = isVitrinePage
-    ? [guideSlugs.trades, 'סוגי-פרופילים-ופתחים-המדריך-המלא-לבחירה-חכמה-בבית-הפרטי', 'סדרות-קליל-לפי-פתח'].map(getArticle).filter(Boolean)
-    : solution.id === 'belgian' ? [getArticle('סדרות-קליל-לפי-פתח')].filter(Boolean) : []
+    ? [guideSlugs.trades].map(getArticle).filter(Boolean)
+    : []
   const options = sortByOrder(solution.options || [])
   const relatedArticles = [...new Set([...preferredGuides, ...articles.filter((article) => article.productSlugs?.includes(solution.slug))])].slice(0, 3)
   const dedupedGallery = gallery.filter((item, index, all) =>
@@ -660,7 +664,7 @@ function ProductPage({ solution }) {
             <a className="text-link" href={caseHref(projectCases[2])}>דוגמה לארגז תריס חיצוני בפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a>
           </section>
           <section className="ed-product-copy ed-wrap">
-            <h2>מה נכנס בפתח?</h2>
+            <h2>התאמת המערכת לפתח</h2>
             <div>
               <details open><summary>מה ההבדל בין ארגז סמוי לחיצוני?</summary><p>ארגז סמוי משתלב בגמר מעל הפתח, וצריך לתכנן לו מקום וגישה לתחזוקה. ארגז חיצוני נשאר גלוי ועשוי להתאים כשאין הכנה לסמוי.</p></details>
               <details><summary>מה קובע את גודל הארגז?</summary><p>גובה הפתח וסוג השלבים משפיעים על המקום שהתריס תופס כשהוא מגולגל. בודקים את רוחב התריס ואת העומק הפנוי לפי המערכת שנבחרה, לא לפי עובי הקיר לבדו.</p></details>
@@ -685,8 +689,11 @@ function ProductPage({ solution }) {
           {isFactoryPage ? <ContractorQuoteLink /> : <WhatsAppLink message={whatsappMessages.plans} />}
         </section>
       )}
+      {isFactoryPage && <figure className="factory-project-photo">
+        <img src={asset(solution.image)} alt={solution.alt} width="864" height="1152" loading="lazy" />
+      </figure>}
       <section className="section decision-section">
-        <h2>{isFactoryPage ? 'מה כולל הביצוע' : isShadingPage ? 'אפשרויות הצללה' : 'מה נכנס בפתח?'}</h2>
+        <h2>{isFactoryPage ? 'מה כולל הביצוע' : isShadingPage ? 'אפשרויות הצללה' : 'התאמת המערכת לפתח'}</h2>
         <div className="decision-list">
           {options.map((option) => (
             <article id={option.id} key={option.id || option.title} className="product-option-row">
@@ -711,7 +718,7 @@ function ProductPage({ solution }) {
             <article key={entry.title}>
               <h3>{entry.title}</h3>
               <p>{entry.text}</p>
-              {entry.url ? <a href={`${href(`${routes.knowledge}/סדרות-קליל-לפי-פתח`)}#klil-${entry.title.match(/\d+/)?.[0]}`}>הסבר על הסדרה <ArrowLeft aria-hidden="true" /></a> : null}
+              {entry.url ? <a href={`${href(`${routes.systems}/${solution.id === 'modern' ? 'ויטרינות-הזזה' : 'חלונות'}`)}#series-${entry.title.match(/\d+/)?.[0]}`}>הסבר על הסדרה <ArrowLeft aria-hidden="true" /></a> : null}
             </article>
           ))}</div>
         </section>
@@ -748,27 +755,47 @@ function ProjectsPage() {
   const projectImages = new Set(projectCases.flatMap((project) => project.photos.map((photo) => photo.image)))
   const ranked = sortByOrder(galleryItems)
     .filter((item) => galleryCategories.has(item.category) && !projectImages.has(item.image))
-  const first = [
-    'window-lower-fixed-panel.webp',
+  // Present a deliberately selected sequence of architectural styles, products and execution.
+  const sequence = [
+    'wide-openings-natural-trees.jpg',
+    'corner-wide-glazing.webp',
+    'sage-frame-living-room.webp',
     'white-sliding-balcony.webp',
-    'geometric-glass-door.webp',
-    'herzliya-pituach-louver-detail-07.jpg',
+    'belgian-partition-bronze.webp',
+    'grid-glazing-corner.webp',
+    'balcony-door-with-side-window.webp',
+    'wide-white-window-garden.webp',
+    'tall-window-balcony.webp',
+    'window-lower-fixed-panel.webp',
+    'home-step-04-tilt-window.webp',
+    'geometric-door-frosted.jpg',
+    'black-glazed-door-sidelight.webp',
+    'white-door-garden-glazing.webp',
+    'vitrine-top-shading.webp',
+    'herzliya-open-louvers-detail.jpg',
+    'roller-shutters-stone-wall.webp',
+    'paired-roller-shutters.webp',
   ].map((name) => ranked.find((item) => item.image.endsWith('/' + name))).filter(Boolean)
-  const items = [...first, ...ranked.filter((item) => !first.includes(item))]
+  const items = [
+    ...sequence,
+    { ...aboutInstallation, title: 'התקנת ויטרינה', galleryCaption: 'התקנת ויטרינה' },
+    { image: 'media/site/residential-building-contractors.jpg', width: 864, height: 1152,
+      alt: 'חזית בניין מגורים עם חלונות ומרפסות', title: 'בנייני מגורים', galleryCaption: 'מערכות אלומיניום לבנייני מגורים' },
+  ]
 
   return (
     <>
       <section className="editorial-intro">
         <h1>עבודות לדוגמה</h1>
       </section>
+      <section className="section section-light product-examples" aria-label="גלריית עבודות לדוגמה">
+        <SectionTitle title="חלונות, ויטרינות ודלתות" align="start" />
+        <p className="muted">חלונות, ויטרינות, דלתות ותריסים בסגנונות שונים.</p>
+        <ProjectCarousel items={items} label="כל תמונות העבודות לדוגמה" captions="gallery" showcase />
+      </section>
       <div className="section portfolio-cases">
         {featuredCases.map((project) => <ProjectCase project={project} key={project.id} />)}
       </div>
-      <section className="section section-light product-examples" aria-label="גלריית עבודות לדוגמה">
-        <SectionTitle title="חלונות ופתחים" align="start" />
-        <p className="muted">דוגמאות לעבודות ואפשרויות עיצוב וגימור.</p>
-        <ProjectCarousel items={items} label="כל תמונות העבודות לדוגמה" captions="gallery" showcase />
-      </section>
       <ContactCta />
     </>
   )
@@ -791,7 +818,7 @@ function ProjectDetailPage({ project }) {
   return (
     <>
       <section className="editorial-intro ed-project-detail">
-        <a className="text-link" href={href(routes.projects)}>חזרה לבתים <ArrowLeft aria-hidden="true" /></a>
+        <a className="text-link" href={href(routes.projects)}>לעבודות לדוגמה <ArrowLeft aria-hidden="true" /></a>
         <h1>{project.title}</h1>
         <p>{project.text}</p>
       </section>
@@ -822,7 +849,7 @@ const aboutWorkPhotos = [
 ]
 
 const aboutSteps = [
-  { title: 'בדיקת המפרט והצעת מחיר', text: 'לפני אישור ההצעה נערכת בדיקה הנדסית של התאמת הסדרות לתוכניות, למידות הפתחים ולדרישות התקינה הרלוונטיות. הצעת המחיר מפרטת את המערכות ואת היקף העבודה.' },
+  { title: 'בדיקת המפרט והצעת מחיר', text: 'בדיקת התאמת המערכות לתוכניות, למידות ולמפרט, ופירוט היקף העבודה בהצעת המחיר. לפי הצורך מתאמים את הפרטים עם צוות התכנון.' },
   { title: 'מדידה ותיאום', text: 'מאמתים מידות בשטח ומתאמים את ההכנות לפני הייצור.' },
   { title: 'ייצור, התקנה ומסירה', text: 'מייצרים לפי המפרט שאושר ובודקים את התפעול והגימור במסירה.' },
 ]
@@ -873,31 +900,30 @@ function ProcessPage() {
 
 
 const learningPath = [
-  { id: 'opening', slug: guideSlugs.opening, heading: 'מתחילים מהפתח', body: 'חלון לאוורור, ויטרינה למרפסת או דלת כניסה. השימוש בפועל עוזר לבחור איך הפתח ייפתח וכמה מעבר צריך להשאיר.', link: 'איך בוחרים סוג פתיחה' },
-  { id: 'materials', slug: guideSlugs.glass, heading: 'מתאימים את הפתח לבית', body: 'פרטיות בחדר רחצה, שמש בסלון ורעש מהרחוב הם צרכים שונים. מהם מתחילים כשבוחרים זכוכית, רשת או הצללה.', link: 'בחירת זכוכית לפי השימוש' },
-  { id: 'offer', slug: guideSlugs.plans, heading: 'מתקדמים מתוכנית להצעה', body: 'כשיש תוכנית או מפרט, אנחנו בודקים מה מתאים לפתחים ומסבירים מה כלול בהצעה ומה נשאר לבחירה.', link: 'מה שולחים לבדיקה' },
-  { id: 'preparation', slug: guideSlugs.trades, heading: 'מכינים את הפתחים', body: 'אחרי אישור ההצעה מתאמים את המשקופים העיוורים ואת שאר ההכנות בשטח, לפני הטיח והגמר. כשנדרשים משקופים עיוורים, הם כלולים בהצעת המחיר של אשבל.', link: 'משקופים עיוורים והכנות בשטח' },
-  { id: 'production', slug: guideSlugs.production, heading: 'מאשרים מידות לפני הייצור', body: 'לאחר שהפתחים מוכנים, מאמתים את המידות בשטח ואת המפרט שאושר לפני שמתחילים לייצר.', link: 'מה מאשרים לפני הייצור' },
+  { id: 'opening', route: routes.systems, heading: 'מערכות וסוגי פתיחה', body: 'חלונות, ויטרינות ודלתות לפי הסגנון, מידות הפתח וסוג הפתיחה.', link: 'לקטלוג המוצרים' },
+  { id: 'materials', slug: guideSlugs.glass, heading: 'זכוכית', body: 'זיגוג מתאים לפרטיות, בידוד ודרישות הפתח.', link: 'סוגי זכוכית' },
+  { id: 'offer', slug: guideSlugs.plans, heading: 'תוכניות והצעת מחיר', body: 'קבלת הצעה לפי תוכנית אלומיניום, מפרט פתחים או כתב כמויות.', link: 'מה מצרפים להצעת מחיר' },
+  { id: 'preparation', slug: guideSlugs.trades, heading: 'הכנת הפתחים', body: 'משקופים עיוורים, מפלסי גמר והכנות לתריסים.', link: 'משקופים עיוורים והכנות בשטח' },
 ]
 
 function KnowledgePage() {
-  const extraGuides = [guideSlugs.shutters, guideSlugs.finish, guideSlugs.series, guideSlugs.quote].map(getArticle)
+  const extraGuides = [guideSlugs.shutters, guideSlugs.finish, guideSlugs.quote].map(getArticle)
   return (
     <>
       <header className="section knowledge-path-intro">
         <p className="knowledge-path-label">מרכז הידע</p>
         <h1>תכנון אלומיניום לבית</h1>
-        <p>מה חשוב בבחירת חלונות, דלתות וויטרינות, ואיך מתקדמים מתכנון והצעת מחיר להכנת הפתחים ולייצור.</p>
+        <p>מידע על מערכות אלומיניום, זיגוג, הצעות מחיר והכנות בשטח.</p>
       </header>
       <section className="section knowledge-path" aria-label="שלבי הבחירה">
         <ol>
           {learningPath.map((step, index) => (
-            <li id={`guide-${step.id}`} key={step.slug}>
+            <li id={`guide-${step.id}`} key={step.id}>
               <span className="knowledge-path-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <div>
                 <h2>{step.heading}</h2>
                 <p>{step.body}</p>
-                <a className="text-link" href={href(articleRoute(getArticle(step.slug)))}>{step.link} <ArrowLeft aria-hidden="true" /></a>
+                <a className="text-link" href={href(step.route || articleRoute(getArticle(step.slug)))}>{step.link} <ArrowLeft aria-hidden="true" /></a>
               </div>
             </li>
           ))}
@@ -907,11 +933,11 @@ function KnowledgePage() {
           <ul>{extraGuides.map(guide => <li key={guide.slug}><a href={href(articleRoute(guide))}>{guide.title}</a></li>)}</ul>
         </details>
         <section className="knowledge-path-service" aria-labelledby="knowledge-path-service-heading">
-          <h2 id="knowledge-path-service-heading">מה אנחנו בודקים בשבילכם?</h2>
+          <h2 id="knowledge-path-service-heading">איך אנחנו משתלבים בתהליך הבנייה?</h2>
           <ul>
-            <li><strong>התאמה לפתח.</strong> מה מתאים למידות, לסוג הפתיחה ולשימוש שלכם.</li>
-            <li><strong>הכנות בשטח.</strong> משקופים עיוורים לפי הצורך, מפלסי גמר והכנות לתריסים.</li>
-            <li><strong>מה כלול בהצעה.</strong> מה מתומחר בכל פתח, ואם נדרשת חלופה, מה משתנה.</li>
+            <li>התאמת מערכות האלומיניום למידות הפתחים, לסוגי הפתיחה ולשימוש המתוכנן.</li>
+            <li>תיאום ההכנות בשטח: משקופים עיוורים, מפלסי גמר והכנות לתריסים.</li>
+            <li>גיבוש הצעת מחיר בהתאם לתוכניות ולמפרט, תוך בחינת חלופות לפי הצורך.</li>
           </ul>
           <a className="text-link knowledge-path-contact" href={quoteHref}>שלחו תוכנית או מפרט לבדיקה <ArrowLeft aria-hidden="true" /></a>
         </section>
@@ -921,19 +947,17 @@ function KnowledgePage() {
 }
 
 const nextGuideLabels = {
-  [guideSlugs.series]: 'השוואת סדרות קליל',
   [guideSlugs.shutters]: 'בחירת תריס ומנוע',
   [guideSlugs.glass]: 'בחירת זכוכית לחלונות',
   [guideSlugs.finish]: 'בחירת גוון וגימור',
   [guideSlugs.plans]: 'בדיקת תוכניות לפני הצעת מחיר',
   [guideSlugs.quote]: 'איך משווים הצעות מחיר',
   [guideSlugs.trades]: 'משקופים עיוורים והכנות בשטח',
-  [guideSlugs.production]: 'בדיקות לפני הייצור',
 }
 
 function KnowledgeNext({ article }) {
   const next = getArticle(nextGuide[article.slug])
-  if (!next && article.slug !== guideSlugs.production) return null
+  if (!next && article.slug !== guideSlugs.trades) return null
   return (
     <nav className="section knowledge-next knowledge-next-single" aria-label="השלב הבא במדריך">
       <a href={next ? href(articleRoute(next)) : href(routes.process)}>
@@ -1147,6 +1171,7 @@ function ContactPage() {
         <ul>
           <li><MapPin aria-hidden="true" /><span>{siteInfo.location}</span></li>
           <li><span>{siteInfo.hours}</span></li>
+          <li><span>פגישות בתיאום מראש באתר הלקוח. אין קבלת קהל במפעל.</span></li>
         </ul>
       </aside>
     </section>
@@ -1175,7 +1200,7 @@ function ContactCta({ quoteFlow = false } = {}) {
     <section className="contact-cta" id={quoteFlow ? 'series-quote' : undefined}>
       <div>
         <h2>{sharedCta.title || homeContent.contactCtaTitle}</h2>
-        <p>{quoteFlow ? 'יש לכם תוכנית או מפרט? אפשר לצרף אותם בוואטסאפ. אם אתם עדיין בשלב הבחירה, אפשר לתאם פגישת ייעוץ ותכנון.' : sharedCta.text || homeContent.contactCtaText}</p>
+        <p>{quoteFlow ? 'אפשר לצרף תוכנית או מפרט בוואטסאפ לקבלת הצעה, או לתאם פגישת ייעוץ בשלב התכנון.' : sharedCta.text || homeContent.contactCtaText}</p>
       </div>
       {quoteFlow ? <QuoteActions utilities /> : <CtaActions />}
     </section>
@@ -1212,7 +1237,8 @@ function CtaActions({ showWhatsApp = true, compact = false }) {
 }
 
 function Footer() {
-  const [area, city] = siteInfo.location.split(', ')
+  const [area, ...cityParts] = siteInfo.location.split(', ')
+  const city = cityParts.join(', ')
   const essentialLinks = footerNavItems.filter((item) =>
     [routes.systems, routes.projects, routes.knowledge].includes(item.route)
   )

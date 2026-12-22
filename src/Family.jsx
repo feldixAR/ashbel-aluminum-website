@@ -8,7 +8,6 @@ import { productFamilies, seriesStyle } from './content/productFamilies'
 import { seriesRenders } from './content/seriesRenders'
 import './Family.css'
 
-const guide = href(routes.knowledge + '/סדרות-קליל-לפי-פתח')
 const finish = href(routes.knowledge + '/גימור-וצבע-לאלומיניום')
 const productURL = (slug) => href(routes.systems + '/' + slug)
 
@@ -287,7 +286,7 @@ export function FamilyPage({ family }) {
       <h2>בחירה לפי סוג הפתח</h2>
       <nav className="af-links" aria-label="מוצרים לפי סוג הפתח">{productFamilies.map(item=><a key={item.id} href={productURL(item.slug)}>{item.nav}</a>)}</nav>
       <h2>סגנונות נוספים</h2><FamilyMenu current={family.id} compact />
-      <nav className="af-links" aria-label="מידע משלים"><a href={guide}>השוואת סדרות האלומיניום</a><a href={finish}>בחירת גוון וגימור</a></nav>
+      <nav className="af-links" aria-label="מידע משלים"><a href={finish}>בחירת גוון וגימור</a></nav>
     </div>
   </article>
 }
@@ -304,7 +303,6 @@ export function ProductFamilyPage({ product }) {
     </section>)}
     <div className="af-width af-more">
       <h2>ממשיכים לפי סגנון</h2><FamilyMenu compact />
-      <a className="text-link" href={guide}>להשוואת סדרות קליל לפי סוג הפתח</a>
       <nav className="af-links" aria-label="מוצרים משלימים">{productFamilies.filter(item=>item.id!==product.id).map(item=><a key={item.id} href={productURL(item.slug)}>{item.nav}</a>)}</nav>
     </div>
   </article>

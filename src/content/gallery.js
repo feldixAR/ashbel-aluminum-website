@@ -51,15 +51,17 @@ export const herzliyaRenovationProject = {
   title: 'בית בשיפוץ בהרצליה',
   text: 'ויטרינה עם ארגז תריס חיצוני, חלון אופקי רחב ושני חלונות צרים בחדר הרחצה.',
   photos: [
+    {"image": "media/site/herzliya-updated-facade.jpg", "width": 1536, "height": 1024, "title": "חזית הבית בשיפוץ", "alt": "חזית בית לבנה עם חלונות, ויטרינות ותריסים חומים"},
     ...projectPhotos('herzliya-renovation', [
-    ['exterior', 1440, 1017, 'חזית הבית בשיפוץ', 'חזית בית לבנה בשיפוץ עם חלונות וויטרינות במסגרות כהות'],
     ['exterior-shutter-box', 1440, 979, 'ויטרינה עם ארגז תריס חיצוני', 'ויטרינה כהה רחבה וארגז תריס חיצוני בגוון חום מעליה', 'ויטרינה עם ארגז תריס חיצוני'],
     ['bathroom-windows', 1100, 1440, 'חלונות צרים בחדר הרחצה', 'שני חלונות צרים עם מסגרות כהות בחדר רחצה במהלך שיפוץ', 'שני חלונות אנכיים בחדר הרחצה'],
     ]),
-    {"image": "media/site/herzliya-vitrine-installation.webp", "width": 1152, "height": 864, "title": "התקנת ויטרינות", "alt": "צוות אשבל מתקין ויטרינות בחלל המרכזי בבית בהרצליה", "mediumImage": "media/site/herzliya-vitrine-installation-640.webp"},
+    {"image": "media/site/herzliya-installers-interior.jpg", "width": 864, "height": 1152, "title": "התקנת ויטרינה", "alt": "שני מתקינים עובדים על משקוף ויטרינה בבית בהרצליה"},
     {"image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02.jpg", "width": 1800, "height": 1125, "title": "ויטרינה מהחלל המרכזי", "alt": "ויטרינה רחבה לחצר במבט מתוך הבית במהלך השיפוץ"},
     {"image": "media/projects/herzliya-pituach/herzliya-pituach-horizontal-window-06.jpg", "width": 1600, "height": 1000, "title": "חלונות אופקיים", "alt": "חלון אופקי במסגרות כהות לצד חלון נוסף במהלך השיפוץ", "detailCaption": "חלון אופקי רחב במסגרות כהות"},
-    {"image": "media/projects/herzliya-pituach/herzliya-pituach-interior-shutters-05.jpg", "width": 1800, "height": 1125, "title": "חלונות ותריסים מתוך הבית", "alt": "חלונות עם תריסים בשני קירות של חדר במהלך השיפוץ"},
+    {"image": "media/site/herzliya-updated-shutters-room.jpg", "width": 1586, "height": 992, "title": "חלונות ותריסים מתוך הבית", "alt": "חלונות וויטרינה עם תריסים בחדר במהלך השיפוץ"},
+    {"image": "media/site/herzliya-frosted-window.jpg", "width": 1079, "height": 1457, "title": "חלון עם זכוכית חלבית", "alt": "חלון פתוח עם זכוכית חלבית בחדר רחצה"},
+    {"image": "media/site/herzliya-side-sliding-vitrine.jpg", "width": 1122, "height": 1402, "title": "ויטרינת הזזה", "alt": "ויטרינת הזזה חומה במבט מבחוץ"},
     {"image": "media/projects/herzliya-pituach/herzliya-pituach-shutter-front-04.jpg", "width": 1600, "height": 1050, "title": "תריס גלילה בחזית", "alt": "תריס גלילה חום בחזית עם ארגז גלוי מעליו"},
   ],
 }
@@ -89,7 +91,7 @@ export const galleryItems = [
   {"image": "media/projects/standalone/roller-shutters-white-wall.webp", "galleryCaption": "תריסים בחלון ובפתח גבוה", "galleryTone": ["#5f6870", "#5d676e"], "alt": "תריסי גלילה כהים בחלון ובפתח גבוה בחזית בהירה", "title": "תריסים בחלון ובפתח גבוה", "category": "תריסים והצללה", "order": 28, "width": 1440, "height": 1080, "featured": false, "showOnHome": false},
   {"image": "media/projects/standalone/corner-wide-glazing.webp", "galleryCaption": "ויטרינות בפינת הסלון", "galleryTone": ["#5f6f7e", "#616e74"], "alt": "שני פתחים מזוגגים רחבים במסגרות כהות משני צדדי פינת החדר", "title": "ויטרינות גדולות בפינת החדר", "category": "ויטרינות והזזה", "order": 34, "width": 1440, "height": 810, "featured": false, "showOnHome": false},
   {"image": "media/projects/standalone/vitrine-top-shading.webp", "galleryCaption": "ויטרינה עם הצללה עליונה", "galleryTone": ["#847557", "#84785f"], "alt": "ויטרינה בגוון כהה עם שלבי הצללה במקטע העליון", "title": "ויטרינה עם הצללה בחלק העליון", "category": "ויטרינות והזזה", "order": 37, "width": 1440, "height": 1080, "featured": false, "showOnHome": false},
-  {"image": "media/projects/standalone/geometric-glass-door.webp", "galleryCaption": "דלת עם חלוקה גאומטרית", "galleryTone": ["#716552", "#645d4f"], "alt": "דלת כניסה כהה עם זכוכית וחלוקה אלכסונית", "title": "דלת כניסה עם חלוקה גאומטרית", "category": "דלתות וזכוכית", "order": 38, "width": 810, "height": 1440, "featured": false, "showOnHome": false},
+  {"image": "media/site/geometric-door-frosted.jpg", "galleryCaption": "דלת עם חלוקה גאומטרית", "galleryTone": ["#716552", "#645d4f"], "alt": "דלת כניסה כהה עם זכוכית וחלוקה אלכסונית", "title": "דלת כניסה עם חלוקה גאומטרית", "category": "דלתות וזכוכית", "order": 38, "width": 864, "height": 1152, "featured": false, "showOnHome": false},
   {"image": "media/projects/standalone/wide-window-covered-balcony.webp", "galleryCaption": "חלון למרפסת מקורה", "galleryTone": ["#7a6d62", "#627374"], "alt": "חלון אופקי רחב במסגרות כהות לאורך מרפסת מקורה", "title": "חלון רחב מול מרפסת מקורה", "category": "חלונות", "order": 40, "width": 810, "height": 1440, "featured": false, "showOnHome": false},
 
   {
@@ -103,8 +105,9 @@ export const galleryItems = [
     showOnHome: false,
   },
   {
-    "image": "media/projects/hero-wide-openings.webp",
+    "image": "media/site/wide-openings-natural-trees.jpg",
     "galleryCaption": "ויטרינות לאורך החלל", "galleryTone": ["#706b5f", "#7e7267"],
+    "width": 1672, "height": 941,
     "alt": "ויטרינות אלומיניום כהות במפתח רחב בבית פרטי",
     "title": "ויטרינות אלומיניום במפתחים רחבים",
     "category": "ויטרינות והזזה",
@@ -190,7 +193,7 @@ export const galleryItems = [
     "showOnHome": false
   },
   {
-    "image": "media/projects/herzliya-pituach/herzliya-pituach-exterior-renovation-01.jpg",
+    "image": "media/site/herzliya-updated-facade.jpg",
     "alt": "חזית בית פרטי בשיפוץ עם ויטרינות ותריסי אלומיניום כהים",
     "title": "ויטרינות ותריסים בבית בשיפוץ",
     "category": "ביצוע / מפעל",
@@ -208,7 +211,7 @@ export const galleryItems = [
     "showOnHome": false
   },
   {
-    "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-shutters-05.jpg",
+    "image": "media/site/herzliya-updated-shutters-room.jpg",
     "alt": "חדר בשיפוץ עם חלונות ותריסי אלומיניום כהים",
     "title": "חלונות ותריסים בחדר בשיפוץ",
     "category": "הצללה",
@@ -226,9 +229,9 @@ export const galleryItems = [
     "showOnHome": false
   },
   {
-    "image": "media/projects/herzliya-pituach/herzliya-pituach-louver-detail-07.jpg",
+    "image": "media/site/herzliya-open-louvers-detail.jpg",
     "galleryCaption": "רפפות פתוחות", "galleryTone": ["#696359", "#5a5549"],
-    "rotateLeft": true,
+    "width": 1152, "height": 864,
     "alt": "תקריב של שלבי רפפה מאלומיניום בגוון כהה",
     "title": "רפפה מאלומיניום במצב פתוח",
     "category": "תריסים והצללה",
