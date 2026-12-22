@@ -78,7 +78,7 @@ export const galleryItems = [
   {"image": "media/projects/standalone/roller-shutter-stone-facade.webp", "galleryCaption": "תריס גלילה בחזית", "galleryTone": ["#656f78", "#7f7361"], "alt": "תריס גלילה כהה בחזית אבן ליד חיפוי בגוון עץ", "title": "תריס גלילה בחזית אבן", "category": "תריסים והצללה", "order": 58, "width": 1049, "height": 1399, "featured": false, "showOnHome": false},
   {"image": "media/projects/standalone/white-glazed-doors.webp", "galleryCaption": "ויטרינה עם חלוקת פרופילים", "galleryTone": ["#8b7c65", "#967d5d"], "alt": "דלתות אלומיניום לבנות עם זכוכית וחלוקה פנימית", "title": "דלתות מזוגגות במסגרות לבנות", "category": "דלתות וזכוכית", "order": 59, "width": 827, "height": 1440, "featured": false, "showOnHome": false},
   {"image": "media/projects/standalone/grid-glazing-corner.webp", "galleryCaption": "דלת מזוגגת וחלון צד", "galleryTone": ["#726960", "#676376"], "alt": "שני פתחים מזוגגים עם חלוקת ריבועים במסגרות כהות בפינת חדר", "title": "זיגוג בחלוקת ריבועים בפינת החדר", "category": "דלתות וזכוכית", "order": 60, "width": 829, "height": 1440, "featured": false, "showOnHome": false},
-  {"image": "media/projects/black-frame-living-room.webp", "galleryCaption": "חלונות לצד ויטרינה", "galleryTone": ["#6d6552", "#6b645b"], "alt": "חלונות עם מסגרות וצלונים כהים ליד ויטרינה בחלל מגורים", "title": "חלונות וויטרינה עם תריסים", "category": "ויטרינות והזזה", "order": 43, "featured": false, "showOnHome": false},
+  {"image": "media/projects/sage-frame-living-room.webp", "galleryCaption": "חלונות לצד ויטרינה", "galleryTone": ["#6d6552", "#6b645b"], "alt": "חלונות במסגרות בגוון מרווה ליד ויטרינה בחלל מגורים", "title": "חלונות וויטרינה בגוון מרווה", "width": 1448, "height": 1086, "category": "ויטרינות והזזה", "order": 43, "featured": false, "showOnHome": false},
 
   {"image": "media/projects/standalone/tall-window-balcony.webp", "galleryCaption": "חלון לצד דלת מרפסת", "galleryTone": ["#545d63", "#5b666c"], "alt": "חלון גבוה במסגרות כהות לצד דלת למרפסת במהלך הבנייה", "title": "חלון גבוה לצד דלת מרפסת", "category": "חלונות", "order": 22, "width": 811, "height": 1440, "featured": false, "showOnHome": false},
   {"image": "media/projects/standalone/white-sliding-balcony.webp", "galleryCaption": "ויטרינה למרפסת", "galleryTone": ["#7c7868", "#7f7e6b"], "alt": "ויטרינה עם שתי כנפיים במסגרות לבנות והמשקוף מעל היציאה למרפסת", "title": "ויטרינת הזזה לבנה למרפסת", "category": "ויטרינות והזזה", "order": 23, "width": 1080, "height": 1440, "featured": false, "showOnHome": false},
@@ -113,10 +113,10 @@ export const galleryItems = [
     "showOnHome": true
   },
   {
-    "image": "media/projects/large-sliding-vitrine.webp",
+    "image": "media/projects/glazed-double-door.webp",
     "galleryCaption": "דלת כפולה עם צדדים מזוגגים", "galleryTone": ["#707663", "#6e7764"],
     "alt": "דלת ציר לבנה עם שתי כנפיים וזיגוג בצדדים",
-    "title": "דלת כפולה עם זיגוג בצדדים",
+    "title": "דלת כפולה עם זיגוג בצדדים", "width": 1086, "height": 1448,
     "category": "דלתות וזכוכית",
     "order": 2,
     "featured": true,
@@ -143,10 +143,10 @@ export const galleryItems = [
     "showOnHome": true
   },
   {
-    "image": "media/projects/belgian-partition.webp",
+    "image": "media/projects/belgian-partition-bronze.webp",
     "galleryCaption": "מחיצה מזוגגת", "galleryTone": ["#7c7368", "#5d6e5e"],
-    "alt": "מחיצת אלומיניום שחורה בסגנון בלגי",
-    "title": "מחיצת אלומיניום בסגנון בלגי",
+    "alt": "מחיצת אלומיניום בגוון ברונזה בסגנון בלגי",
+    "title": "מחיצת אלומיניום בסגנון בלגי", "width": 1448, "height": 1086,
     "category": "דלתות וזכוכית",
     "order": 6,
     "featured": false,

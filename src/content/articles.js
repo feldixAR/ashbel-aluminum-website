@@ -6,8 +6,8 @@ export const articles = [
     "title": "יש תוכנית אלומיניום. מה בודקים לפני הצעת מחיר?",
     "readTime": "3 דקות קריאה",
     "description": "מה שולחים אם יש תוכנית אלומיניום, ואיך מתקדמים אם היא עוד לא מוכנה.",
-    "image": "media/projects/modern-facade-black-aluminum.webp",
-    "alt": "חזית בית עם עבודות אלומיניום שחורות",
+    "image": "media/projects/modern-facade-graphite.webp",
+    "alt": "חזית בית עם מסגרות בגוון אפור גרפיט",
     "related": [
       "איך-לבחור-קבלן-אלומיניום-לבית-הפרטי-שלכם",
       "בונים-בית-פרטי-כך-תשלבו-את-כל-פתרונות-האלומיניום-בחבילה-אחת-וחסכונית"
@@ -41,7 +41,7 @@ export const articles = [
     "title": "איך משווים שתי הצעות מחיר לאלומיניום?",
     "readTime": "3 דקות קריאה",
     "description": "שתי הצעות ניתנות להשוואה כשהן מבוססות על אותה תוכנית וכוללות את אותה עבודה.",
-    "image": "media/projects/black-frame-living-room.webp",
+    "image": "media/projects/sage-frame-living-room.webp",
     "alt": "חלל מגורים עם אלומיניום שחור",
     "related": [
       "אחרי-שהתכנון-מוכן-כך-תוודאו-שהתכניות-שלכם-מתורגמות-לביצוע-אלומיניום-מדויק-ומקצועי",

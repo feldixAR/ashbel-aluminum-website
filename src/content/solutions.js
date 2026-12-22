@@ -100,8 +100,8 @@ const catalog = [
     "title": "סגנון כפרי / בלגי",
     "displayTitle": "סגנון כפרי",
     "text": "חלונות ודלתות במראה בלגי לבתים ולחללי פנים. המראה נקבע גם לפי החלוקה של הזכוכית, לא רק לפי הפרופיל.",
-    "image": "media/projects/belgian-partition.webp",
-    "alt": "מחיצת אלומיניום שחורה בסגנון בלגי",
+    "image": "media/projects/belgian-partition-bronze.webp",
+    "alt": "מחיצת אלומיניום בגוון ברונזה בסגנון בלגי",
     "includes": [
       "חלונות בלגיים",
       "דלתות אלומיניום",
@@ -132,7 +132,7 @@ const catalog = [
       {
         "title": "מחיצות פנים",
         "text": "מחיצות אלומיניום וזכוכית שומרות על מעבר האור בין החללים. בוחרים את החלוקה ואת רמת הפרטיות לפי השימוש בחדר.",
-        "image": "media/projects/belgian-partition.webp",
+        "image": "media/projects/belgian-partition-bronze.webp",
         "alt": "מחיצת פנים מאלומיניום וזכוכית",
         "order": 3,
         "id": "indoor-partitions",
@@ -228,8 +228,8 @@ const catalog = [
     "title": "מסתורי כביסה ופתרונות חוץ",
     "displayTitle": "מסתורי כביסה ופתרונות חוץ",
     "text": "מסתורי כביסה מאלומיניום לפי מידה. בנוסף: חיפויי קירות, מסתורי מזגנים ודודים, סגירות חוץ, מעקות זכוכית, מקלחונים ופרטי אלומיניום משלימים.",
-    "image": "media/projects/modern-facade-black-aluminum.webp",
-    "alt": "חזית בית עם עבודות אלומיניום שחורות ומראה נקי",
+    "image": "media/projects/modern-facade-graphite.webp",
+    "alt": "חזית בית עם מסגרות בגוון אפור גרפיט",
     "includes": [
       "מסתורי כביסה מאלומיניום",
       "חיפויי קירות",
@@ -397,14 +397,14 @@ export const processSteps = [
   {
     title: 'הכנת הפתחים',
     text: 'מתאמים את ההכנות עם בעלי המקצוע באתר. כשנדרש משקוף עיוור, מתקינים אותו בשלב הכנת הפתח, בדרך כלל לפני הטיח ולפני התקנת האלומיניום.',
-    image: 'media/projects/home-step-03-shell.webp',
+    image: 'media/projects/home-step-03-shell-city.webp',
     alt: 'פתחים באתר בבנייה',
     order: 3,
   },
   {
     title: 'מדידה, אישור וייצור',
     text: 'מאמתים מידות והכנות בשטח ומאשרים את סוגי הפתיחה, הזיגוג והגימור לפני הייצור.',
-    image: 'media/projects/home-step-03-shell.webp',
+    image: 'media/projects/home-step-03-shell-city.webp',
     alt: 'פתחים באתר בבנייה',
     order: 4,
   },

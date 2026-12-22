@@ -4,16 +4,82 @@
   "outputDirectory": "dist",
   "headers": [
     {
+      "source": "/media/site/ashbel-logo.webp",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
       ]
     }
   ],
   "redirects": [
+    {
+      "source": "/media/projects/belgian-partition.webp",
+      "destination": "/media/projects/belgian-partition-bronze.webp",
+      "permanent": true
+    },
+    {
+      "source": "/media/projects/modern-facade-black-aluminum.webp",
+      "destination": "/media/projects/modern-facade-graphite.webp",
+      "permanent": true
+    },
+    {
+      "source": "/media/projects/black-frame-living-room.webp",
+      "destination": "/media/projects/sage-frame-living-room.webp",
+      "permanent": true
+    },
+    {
+      "source": "/media/projects/large-sliding-vitrine.webp",
+      "destination": "/media/projects/glazed-double-door.webp",
+      "permanent": true
+    },
+    {
+      "source": "/media/projects/home-step-03-shell.webp",
+      "destination": "/media/projects/home-step-03-shell-city.webp",
+      "permanent": true
+    },
+    {
+      "source": "/media/projects/courtyard-home/09.webp",
+      "destination": "/media/projects/courtyard-home/09-updated.webp",
+      "permanent": true
+    },
+    {
+      "source": "/media/projects/courtyard-home/09-640.webp",
+      "destination": "/media/projects/courtyard-home/09-updated-640.webp",
+      "permanent": true
+    },
+    {
+      "source": "/media/projects/courtyard-home/05.webp",
+      "destination": "/media/projects/courtyard-home/05-updated.webp",
+      "permanent": true
+    },
+    {
+      "source": "/media/projects/courtyard-home/05-640.webp",
+      "destination": "/media/projects/courtyard-home/05-updated-640.webp",
+      "permanent": true
+    },
     {
       "source": "/%D7%9E%D7%94%D7%A9%D7%98%D7%97/%D7%A2%D7%95%D7%9E%D7%A7-%D7%A4%D7%AA%D7%97-%D7%9E%D7%A1%D7%99%D7%9C%D7%95%D7%AA-%D7%A8%D7%A9%D7%AA-%D7%95%D7%AA%D7%A8%D7%99%D7%A1",
       "destination": "/%D7%9E%D7%94%D7%A9%D7%98%D7%97/%D7%91%D7%95%D7%A0%D7%99%D7%9D-%D7%91%D7%99%D7%AA-%D7%A4%D7%A8%D7%98%D7%99-%D7%9B%D7%9A-%D7%AA%D7%A9%D7%9C%D7%91%D7%95-%D7%90%D7%AA-%D7%9B%D7%9C-%D7%A4%D7%AA%D7%A8%D7%95%D7%A0%D7%95%D7%AA-%D7%94%D7%90%D7%9C%D7%95%D7%9E%D7%99%D7%A0%D7%99%D7%95%D7%9D-%D7%91%D7%97%D7%91%D7%99%D7%9C%D7%94-%D7%90%D7%97%D7%AA-%D7%95%D7%97%D7%A1%D7%9B%D7%95%D7%A0%D7%99%D7%AA/",

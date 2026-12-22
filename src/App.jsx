@@ -766,6 +766,7 @@ function ProjectsPage() {
       </div>
       <section className="section section-light product-examples" aria-label="גלריית עבודות לדוגמה">
         <SectionTitle title="חלונות ופתחים" align="start" />
+        <p className="muted">דוגמאות לעבודות ואפשרויות עיצוב וגימור.</p>
         <ProjectCarousel items={items} label="כל תמונות העבודות לדוגמה" captions="gallery" showcase />
       </section>
       <ContactCta />
@@ -795,6 +796,7 @@ function ProjectDetailPage({ project }) {
         <p>{project.text}</p>
       </section>
       <section className="section product-examples" aria-label="תמונות הבית">
+        {project.id === 'belgian-home' ? <SectionTitle title="פתחים ואפשרויות עיצוב וגימור" align="start" /> : null}
         <ProjectCarousel items={project.photos} label={`גלריה: ${project.title}`} captions="details" />
       </section>
       <div className="section inline-links project-product-links" aria-label="מוצרים שמופיעים בבית">

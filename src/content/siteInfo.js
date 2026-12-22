@@ -32,6 +32,7 @@ export const siteInfo = {
   "hours": "ראשון עד חמישי, 08:30 עד 16:30",
   "hoursNote": "בתיאום מראש, תודה.",
   "logo": "media/site/ashbel-logo.webp",
+  "searchLogo": "media/site/ashbel-brand-search-2026.png",
   "logoAlt": "לוגו אשבל מערכות אלומיניום",
   "copyright": "© 2021 אשבל מערכות אלומיניום. כל הזכויות שמורות."
 }
@@ -118,7 +119,7 @@ export function href(route) {
 }
 
 export const defaultSeo = {
-  "title": "עבודות אלומיניום לבתים ולבנייני מגורים | אשבל",
+  "title": "אשבל אלומיניום | עבודות אלומיניום לבתים ובנייני מגורים",
   "description": "חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים, מבדיקת התוכניות ועד ההתקנה."
 }
 

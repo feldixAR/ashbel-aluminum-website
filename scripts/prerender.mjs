@@ -107,10 +107,10 @@ function applyPageMetadata(template, route, metadata, siteInfo, asset) {
     {
       '@type': 'Organization', '@id': business, name: siteInfo.name, alternateName: siteInfo.shortName,
       url: siteUrl + '/', telephone: siteInfo.phone, email: siteInfo.email,
-      logo: new URL(asset(siteInfo.logo), siteUrl).href, areaServed: siteInfo.serviceArea,
+      logo: new URL(asset(siteInfo.searchLogo || siteInfo.logo), siteUrl).href, areaServed: siteInfo.serviceArea,
       location: { '@type': 'Place', name: siteInfo.location }, description: siteInfo.description,
     },
-    { '@type': 'WebSite', '@id': site, url: siteUrl + '/', name: siteInfo.name, inLanguage: 'he-IL', publisher: { '@id': business } },
+    { '@type': 'WebSite', '@id': site, url: siteUrl + '/', name: siteInfo.shortName, alternateName: siteInfo.name, inLanguage: 'he-IL', publisher: { '@id': business } },
     {
       '@type': route === siteInfo.routes.contact ? 'ContactPage' : route === siteInfo.routes.about ? 'AboutPage' : 'WebPage',
       '@id': page, url: canonical, name: metadata.title, description: metadata.description,
