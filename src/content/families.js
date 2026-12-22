@@ -52,6 +52,7 @@ export const families = [
 
 
 export const stylePhotos = {
+  belgian: { image: 'media/projects/courtyard-home/09-updated.webp', medium: 'media/projects/courtyard-home/09-updated-640.webp', width: 1448, height: 1086, position: '40% 43%' },
   modern: { image: 'media/projects/standalone/window-lower-fixed-panel.webp', width: 1302, height: 976, position: '50% 47%' },
   'combined-modern': { image: 'media/projects/petah-tikva/kitchen.webp', medium: 'media/projects/petah-tikva/kitchen-640.webp', width: 1151, height: 896, position: '50% 44%' },
 }

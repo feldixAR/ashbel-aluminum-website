@@ -1,3 +1,4 @@
+import { ProjectCarousel } from './ProjectCarousel'
 import Opening from './Opening'
 import { families, stylePhotos } from './content/families'
 import { combinedModern } from './content/solutions'
@@ -195,7 +196,7 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
         <ProductTechnicalRows n={n} kind={kind} />
       </details>
       {renders.length > 0 && <div className="af-render-stack">
-        {renders.map(([file, label, , width, height]) => <figure className="af-render" key={file}>
+        {renders.length > 1 ? <ProjectCarousel items={renders.map(([file, label, , width, height]) => ({ image: 'media/catalog/' + file, title: label, alt: label, width, height }))} label={`תמונות סדרה ${n}`} captions="titles" /> : renders.map(([file, label, , width, height]) => <figure className="af-render" key={file}>
           <img src={'/media/catalog/'+file} alt={label} width={width} height={height} loading="lazy" decoding="async" />
           <figcaption>{label}</figcaption>
         </figure>)}
