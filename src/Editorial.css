@@ -1212,7 +1212,7 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 .finish-textures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; list-style: none; padding: 0; margin: 0; }
 .finish-textures li { display: grid; align-content: start; gap: .2rem; font-size: .88rem; min-inline-size: 0; line-height: 1.42; }
 .finish-textures strong { font-weight: 620; }
-.finish-textures strong bdi { display: block; color: var(--copy); font-size: .68rem; letter-spacing: .04em; text-align: right; }
+.finish-textures strong bdi { display: inline-block; white-space: nowrap; unicode-bidi: isolate; color: var(--copy); font-size: .68rem; letter-spacing: .04em; text-align: right; }
 .finish-texture {
   position: relative;
   display: block;
@@ -1428,4 +1428,10 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 }
 @media (max-width: 760px) {
   .factory-project-photo img { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 480px) {
+  .finish-comparison .finish-textures { grid-template-columns: minmax(0,1fr); }
+  .finish-textures strong { text-align: right; direction: rtl; }
+  .finish-textures strong bdi { font-size: .78rem; }
 }
