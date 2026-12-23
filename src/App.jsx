@@ -1,6 +1,6 @@
 import { ProjectCarousel, ProjectPhoto } from './ProjectCarousel'
 import { stylePhotos } from './content/families'
-import { FamilyPage, FamilyMenu, CombinedModernPage, ProductFamilyPage, ProductTechnicalRows, SeriesStyleLabel } from './Family'
+import { FamilyPage, FamilyMenu, CombinedModernPage, ProductFamilyPage, ProductTechnicalRows, OpeningExample, SeriesStyleLabel } from './Family'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Accessibility,
@@ -1084,7 +1084,8 @@ function SeriesSpecCard({ item }) {
           <Opening n={Number(item.series)} tall={item.group === 'door'} />
         </figure>
         <div className="series-spec-data">
-          <details className="af-details series-technical-details"><summary>נתונים טכניים</summary><ProductTechnicalRows n={Number(item.series)} /></details>
+          <OpeningExample n={Number(item.series)} />
+          <details className="af-details series-technical-details"><summary>פרטים נוספים על הסדרה</summary><ProductTechnicalRows n={Number(item.series)} /></details>
         </div>
       </div>
     </section>

@@ -50,7 +50,7 @@
  .af-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
  .af-grid,.af-row:nth-of-type(even) .af-grid{grid-template-areas:"title" "art" "copy";grid-template-columns:minmax(0,1fr);gap:20px}
  .af-intro>div{display:block}
- .af-intro bdi{display:block;margin-top:12px}
+ .af-intro bdi{display:inline-block;white-space:nowrap;margin:0}
  .af-grid h2 bdi{font-size:2.7rem}
  .af-intro nav a{padding:7px 12px}
  .af-menu a{min-width:0}
@@ -249,3 +249,18 @@
   .af-intro + .af-category > header .af-group-heading { padding-block-start: 1.1rem; }
 }
 .af-page > .af-more > .af-links:last-child { margin-block-end: 0; }
+
+.af-opening-size{direction:rtl;text-align:right;border-inline-start:3px solid #26768a;padding:.45rem .8rem;margin-block:1rem;background:#eef5f6;color:#203944;font-size:1.05rem;line-height:1.6}
+.af-opening-size strong{display:block;font-size:.94rem;color:#225c69;font-weight:550}
+.af-opening-size>div{display:flex;flex-wrap:wrap;column-gap:1.2rem;font-variant-numeric:tabular-nums}
+.af-opening-size span,.af-number,.af-series-kicker{white-space:nowrap}
+.af-opening-size bdi{font-weight:650}
+.af-page bdi,.series-record bdi{unicode-bidi:isolate;text-align:right}
+.af-page .af-context{display:block;width:fit-content;max-width:100%;text-align:right}
+.af-page .af-copy .af-context + .af-context{margin-inline-start:0}
+@media(max-width:420px){
+ .af-opening-size{padding-inline:.6rem;font-size:1rem}
+ .af-opening-size>div{column-gap:.85rem}
+ .af-tech-rows dl>div{grid-template-columns:minmax(0,1fr)}
+}
+.af-copy .af-use{margin-top:.65rem;color:#274753;line-height:1.45}

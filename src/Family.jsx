@@ -45,7 +45,7 @@ export function FamilyMenu({ current, compact = false, combined = false }) {
 
 const views = {
   windows: {
-    4500: ['חלונות ציר וקיפ', 'חלונות לחדרים ולמטבח'],
+    4500: ['חלונות ציר וקיפ', 'חדרי שינה ומטבחים'],
     4300: ['חלונות ציר בלגיים', 'חלונות בחזית בסגנון בלגי'],
     5600: ['חלונות ציר', 'חלונות גבוהים'],
     5800: ['חלונות ציר עם נתק תרמי', 'פתחים שבהם הבידוד התרמי חשוב'],
@@ -53,11 +53,11 @@ const views = {
     9000: ['חלונות הזזה', 'חלונות גדולים בחדרי מגורים'],
     7300: ['חלונות הזזה בלגיים', 'חלונות עם חלוקה בלגית'],
     7600: ['חלונות הזזה', 'חלונות גבוהים בקו צר'],
-    7800: ['חלונות הזזה עם נתק תרמי', 'חלונות הזזה בתצורה תרמית מתאימה'],
-    9400: ['חלונות הזזה מינימליסטיים', 'חלונות הזזה במפתחים גדולים לפי התצורה'],
+    7800: ['חלונות הזזה עם נתק תרמי', 'חדרים שבהם נדרש בידוד תרמי מוגבר'],
+    9400: ['חלונות הזזה מינימליסטיים', 'חלונות רחבים בחללי מגורים'],
   },
   vitrines: {
-    7000: ['ויטרינות הזזה', 'פתחי יציאה לפי חלוקת הכנפיים'],
+    7000: ['ויטרינות הזזה', 'יציאה למרפסת במפתח בינוני'],
     9000: ['ויטרינות הזזה', 'יציאה מהסלון למרפסת או לגינה'],
     7300: ['ויטרינות הזזה בלגיות', 'פתחי יציאה במראה בלגי'],
     7600: ['ויטרינות הזזה', 'ויטרינות לסלון ולמרפסת'],
@@ -65,7 +65,7 @@ const views = {
     9400: ['ויטרינות הזזה מינימליסטיות', 'ויטרינות ויציאות רחבות למרפסת ולגינה'],
   },
   doors: {
-    4500: ['דלתות ציר מזוגגות', 'דלתות יציאה מזוגגות'],
+    4500: ['דלתות ציר מזוגגות', 'יציאה מהבית לחצר או למרפסת'],
     4300: ['דלתות ציר בלגיות', 'דלתות יציאה לצד פתחים בסגנון בלגי'],
     5600: ['דלתות ציר מזוגגות', 'דלתות גינה מזוגגות'],
     5800: ['דלתות ציר עם נתק תרמי', 'דלתות יציאה שבהן הבידוד התרמי חשוב'],
@@ -115,6 +115,33 @@ export function SeriesStyleLabel({ n }) {
   return <span className="af-series-style">{seriesStyle[n] === 'נתק תרמי' ? 'מערכת עם נתק תרמי' : `סגנון ${seriesStyle[n] === 'מודרני קלאסי' ? 'קלאסי' : seriesStyle[n]}`}</span>
 }
 
+// Illustrative wall openings in cm, independent of the manufacturer's leaf limits.
+const openings = {
+  windows: {
+    4500:[90,110], 4300:[75,110], 5600:[110,140], 5400:[100,180], 5800:[100,150],
+    7000:[160,120], 1700:[150,110], 1600:[180,120], 1400:[160,130], 9000:[220,150],
+    7300:[160,120], 7600:[220,160], 7800:[200,130], 9400:[300,150],
+  },
+  vitrines: {
+    7000:[200,210], 9000:[240,220], 7300:[240,220], 7600:[260,260], 9200:[420,250],
+    7400:[280,260], 9400:[450,260], 2600:[600,260], 7800:[240,240],
+  },
+  doors: {4500:[95,220], 4300:[85,205], 5600:[90,230], 5800:[90,220]},
+}
+
+function exampleKind(n) {
+  return n === 7000 ? 'windows' : openings.vitrines[n] ? 'vitrines' : 'windows'
+}
+
+export function OpeningExample({ n, kind = exampleKind(n) }) {
+  const [width, height] = openings[kind][n]
+  const label = {windows:'חלון', vitrines:'ויטרינה', doors:'דלת'}[kind]
+  return <div className="af-opening-size">
+    <strong>מפתח לדוגמה · {label}</strong>
+    <div><span>רוחב כ־<bdi dir="ltr">{width}</bdi> ס״מ</span><span>גובה כ־<bdi dir="ltr">{height}</bdi> ס״מ</span></div>
+  </div>
+}
+
 export function ProductTechnicalRows({ n, kind }) {
   const spec = cardspec(n, kind)
   const plain = (text) => text
@@ -130,19 +157,21 @@ export function ProductTechnicalRows({ n, kind }) {
   return <div className="af-tech-rows">
     <dl>
       <div><dt>פתיחה</dt><dd>{plain(spec.opening)}</dd></div>
-      <div><dt>מידות כנף</dt><dd>
+      <div><dt>{spec.sizes.length ? 'מידות כנף מרביות (רוחב × גובה)' : 'מידות כנף'}</dt><dd>
         {spec.sizes.length
           ? spec.sizes.map(([use,size]) => <span key={use}>{use}: <DimensionPairs size={size} /></span>)
-          : 'נקבעות לפי סוג הכנף ומשקל הזכוכית'}
+          : n === 1700 || n === 9000
+            ? <>רוחב עד {n === 1700 ? 120 : 160} ס״מ. הגובה תלוי בדגם ובמשקל הזכוכית.</>
+            : 'נקבעות לפי סוג הכנף ומשקל הזכוכית'}
       </dd></div>
       <div><dt>זיגוג</dt><dd>
         {spec.glass.map(([label,value]) => <span key={label}>{plain(label)}: <TechValue value={plain(value)} /></span>)}
       </dd></div>
-      {spec.details.length > 0 && <div><dt>פרטים נוספים</dt><dd>
+      {spec.details.length > 0 && <div><dt>דגשים</dt><dd>
         {spec.details.map(note => <span key={note}><TechValue value={plain(note)} /></span>)}
       </dd></div>}
     </dl>
-    <p>המידות הן רוחב × גובה של כנף אחת, לא של כל הפתח. עובי הזיגוג הוא עובי יחידת הזכוכית כולה. את המידות הסופיות קובעים לפי מבנה הפתח, משקל הזכוכית, עומסי הרוח והנחיות היצרן.</p>
+    <p>המידות הסופיות תלויות בחלוקת הפתח, במשקל הזכוכית ובעומסי הרוח.</p>
   </div>
 }
 
@@ -181,17 +210,19 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
       <Heading className="af-series-title"><SeriesStyleLabel n={n} /><span className="af-series-kicker">סדרה <bdi dir="ltr">{n}</bdi></span><span>{spec.title}</span></Heading>
       <div className="af-copy">
         <p>{spec.copy}</p>
+        <div className="af-use"><strong>שימושים</strong> · {spec.uses}</div>
+        <OpeningExample n={n} kind={kind} />
         {kind && n === 7000 && <a className="af-context" href={productURL(kind === 'windows' ? 'ויטרינות-הזזה' : 'חלונות')+'#series-7000'}>סדרה <bdi dir="ltr">7000</bdi> גם {kind === 'windows' ? 'לוויטרינות' : 'לחלונות'}</a>}
         <a className="af-context" href="#series-quote">להצעת מחיר או לפגישת ייעוץ</a>
       </div>
       <div className="af-opening-media">
         <figure className="af-opening-diagram">
-          <span aria-hidden="true">חזית</span><Opening n={n} tall={kind === 'vitrines' || kind === 'doors'}/><span aria-hidden="true">מבט על</span>
+          <span aria-hidden="true">חזית</span><Opening n={n} tall={(kind || exampleKind(n)) !== 'windows'}/><span aria-hidden="true">מבט על</span>
         </figure>
         {n === 4300 && kind !== 'doors' && <WindowVariants4300 />}
       </div>
       <details className="af-details">
-        <summary>נתונים טכניים</summary>
+        <summary>פרטים נוספים על הסדרה</summary>
         <ProductTechnicalRows n={n} kind={kind} />
       </details>
       {renders.length > 0 && <div className="af-render-stack">
