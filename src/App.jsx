@@ -471,15 +471,15 @@ function HomePage() {
   const [selected, setSelected] = useState(0)
   const project = featuredCases[selected]
   const featureIndex = project.id === 'petah-tikva' ? 2 : 0
-  const [wide] = petahTikvaProject.photos
-  const mobile = petahTikvaProject.photos[4]
+  const hero = sharonPrivateHomeProject.photos.find(photo => photo.image.endsWith('/living-vitrine.webp'))
 
   return (
     <>
       <section className="ed-hero ed-home-hero">
         <picture>
-          <source media="(max-width: 760px)" srcSet={`${asset(mobile.mediumImage)} 640w, ${asset(mobile.image)} ${mobile.width}w`} sizes="100vw" />
-          <img src={asset(wide.image)} alt={wide.alt} fetchPriority="high" />
+          <img src={asset(hero.image)} srcSet={`${asset(hero.mediumImage)} 640w, ${asset(hero.image)} ${hero.width}w`}
+            sizes="(max-width: 760px) 140vw, 100vw" width={hero.width} height={hero.height}
+            alt={hero.alt} fetchPriority="high" />
         </picture>
         <div className="ed-hero-inner">
           <h1><span>מערכות אלומיניום</span>{' '}<span>לבתים פרטיים ולבנייני מגורים</span></h1>
