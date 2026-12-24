@@ -442,7 +442,7 @@ const productThumbnails = {
   windows: 'media/projects/narrow-window-stone.webp',
   vitrines: 'media/projects/standalone/white-sliding-balcony.webp',
   doors: 'media/projects/ribbed-glass-door.webp',
-  shading: 'media/projects/standalone/roller-shutter-recessed-stone.webp',
+  shading: 'media/projects/standalone/roller-shutters-stone-wall.webp',
   outdoor: 'media/site/laundry-screen-thumbnail.webp',
   factory: 'media/site/contractor-plan-example.webp',
 }
@@ -578,7 +578,7 @@ const catalogAlt = {
   windows: 'חלון אלומיניום עם מסגרת כהה',
   vitrines: 'ויטרינת הזזה לבנה למרפסת',
   doors: 'דלת מזוגגת במסגרת כהה',
-  shading: 'תריס גלילה במפתח גבוה בחזית אבן',
+  shading: 'תריסי גלילה במפתחים רחבים בחזית אבן',
   outdoor: 'מסתור כביסה עם שלבים אופקיים',
   factory: 'תוכנית אדריכלית לדוגמה לבדיקת פתחים ומפרט אלומיניום',
 }

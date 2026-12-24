@@ -1,4 +1,5 @@
 import { ProjectPhoto } from './ProjectCarousel'
+import CatalogDisclosure from './CatalogDisclosure'
 import { href, routes } from './content/siteInfo'
 import './Family.css'
 
@@ -86,9 +87,20 @@ const systems = [
   },
 ]
 
+const shortDescription = {
+  'roller-shutters': 'תריסי אלומיניום בהפעלה ידנית או חשמלית.',
+  'light-shutters': 'מרווחים בין השלבים לכניסת אור ואוויר.',
+  louvers: 'רפפות מתכווננות בכנפי הזזה או ציר.',
+  'external-blinds': 'שלבים מתכווננים הנאספים כלפי מעלה.',
+  'integrated-blinds': 'מערכת הצללה בתוך זכוכית בידודית.',
+  'motor-preparation': 'ארגזים חיצוניים, סמויים ומונובלוק.',
+}
+
 function ShadingRow({ system }) {
   const diagram = '/media/shading/' + system.diagram
-  return <section className="af-row" id={system.id}>
+  return <CatalogDisclosure id={system.id} title={system.title} description={shortDescription[system.id]}
+    visual={system.photo ? <img src={'/'+system.photo.image} alt="" width={system.photo.width} height={system.photo.height} loading="lazy" decoding="async" /> : <img src={diagram+'.svg'} alt="" width="1130" height="510" loading="lazy" decoding="async" />}>
+    <section className="af-row af-expanded-row">
     <div className={`af-width af-grid${system.photo ? " af-grid--with-renders" : ""}`}>
       <h2 className="af-series-title"><span>{system.title}</span></h2>
       <div className="af-copy">
@@ -116,7 +128,8 @@ function ShadingRow({ system }) {
         </figure>
       </div>}
     </div>
-  </section>
+    </section>
+  </CatalogDisclosure>
 }
 
 export default function ShadingPage() {
@@ -127,7 +140,7 @@ export default function ShadingPage() {
       <p>מערכות תריסים וצלונים לחלונות ולוויטרינות, המאפשרות ויסות אור טבעי, הצללה ופרטיות, בהתאמה לסגנון המבנה ולמידות הפתחים.</p>
       <nav aria-label="בחירת מערכת הצללה">{systems.map(s => <a key={s.id} href={`#${s.id}`}>{s.title}</a>)}</nav>
     </header>
-    {systems.map(system => <ShadingRow key={system.id} system={system} />)}
+    <div className="af-width af-card-list">{systems.map(system => <ShadingRow key={system.id} system={system} />)}</div>
     <div className="af-width af-more">
       <a className="text-link" href={href(routes.projects + '/חלונות-ויטרינות-דלתות-ותריסים')}>לעבודות נוספות</a>
     </div>

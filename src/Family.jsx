@@ -1,5 +1,6 @@
 import { ProjectCarousel } from './ProjectCarousel'
 import Opening from './Opening'
+import CatalogDisclosure from './CatalogDisclosure'
 import { families, stylePhotos } from './content/families'
 import { combinedModern } from './content/solutions'
 import { href, routes } from './content/siteInfo'
@@ -184,7 +185,12 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
   const spec = cardspec(n,kind)
   const Heading = 'h'+level
   const renders = (seriesRenders[n] || []).filter(([, , use]) => !kind || use === kind)
-  return <section className="af-row" id={'series-'+n}>
+  const preview = renders[0]
+  return <CatalogDisclosure id={'series-'+n} alias={alias} title={spec.title}
+    kicker={<>סדרה <bdi dir="ltr">{n}</bdi> · {seriesStyle[n] === 'מודרני קלאסי' ? 'קלאסי' : seriesStyle[n]}</>}
+    description={spec.uses}
+    visual={preview ? <img src={'/media/catalog/'+preview[0]} alt="" width={preview[3]} height={preview[4]} loading="lazy" decoding="async" /> : <Opening n={n} tall={kind === 'vitrines' || kind === 'doors'} frontOnly decorative />}>
+    <section className="af-row af-expanded-row">
     <div className={renders.length ? "af-width af-grid af-grid--with-renders" : "af-width af-grid"} id={alias}>
       <Heading className="af-series-title"><SeriesStyleLabel n={n} /><span className="af-series-kicker">סדרה <bdi dir="ltr">{n}</bdi></span><span>{spec.title}</span></Heading>
       <div className="af-copy">
@@ -209,7 +215,8 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
         </figure>)}
       </div>}
     </div>
-  </section>
+    </section>
+  </CatalogDisclosure>
 }
 
 export function CombinedModernPage() {
@@ -226,7 +233,7 @@ export function CombinedModernPage() {
         <h2 className="af-group-heading" id={f.id+'-heading'}>{f.title}</h2>
         <p>{f.text}</p>
       </header>
-      {f.entries.map(([n]) => <SeriesCard n={n} key={n} level={3} />)}
+      <div className="af-width af-card-list">{f.entries.map(([n]) => <SeriesCard n={n} key={n} level={3} />)}</div>
     </section>)}
     <div className="af-width af-more">
       <h2>סגנונות נוספים</h2><FamilyMenu current={combinedModern.id} compact combined />
@@ -287,8 +294,8 @@ export function FamilyPage({ family }) {
         {thermal.length > 0 && <nav aria-label="נתק תרמי"><strong>נתק תרמי</strong>{thermal.map(([n])=><a href={'#series-'+n} key={n} aria-label={`סדרה ${n}`}>{n}</a>)}</nav>}
       </div>
     </header>
-    {main.map(([n,,,,alias])=><SeriesCard n={n} key={n} alias={alias}/>)}
-    {thermal.length > 0 && <section className="af-category" id="thermal"><h2 className="af-width af-group-heading">אפשרויות עם נתק תרמי</h2>{thermal.map(([n])=><SeriesCard n={n} key={n} level={3} />)}</section>}
+    <div className="af-width af-card-list">{main.map(([n,,,,alias])=><SeriesCard n={n} key={n} alias={alias}/>)}</div>
+    {thermal.length > 0 && <section className="af-category" id="thermal"><h2 className="af-width af-group-heading">אפשרויות עם נתק תרמי</h2><div className="af-width af-card-list">{thermal.map(([n])=><SeriesCard n={n} key={n} level={3} />)}</div></section>}
     <div className="af-width af-more">
       {family.id === 'belgian' && <details id="indoor-partitions"><summary>מחיצות פנים בסגנון בלגי</summary><p>את החלוקה וסוג הזכוכית בוחרים לפי הצורך באור ובפרטיות.</p></details>}
       <h2>בחירה לפי סוג הפתח</h2>
@@ -307,7 +314,7 @@ export function ProductFamilyPage({ product }) {
     </header>
     {product.groups.map(group=><section className="af-category" key={group.id} id={group.id}>
       <h2 className="af-width af-group-heading">{group.title}</h2>
-      {group.series.map(n=><SeriesCard n={n} key={n} kind={product.id} level={3} />)}
+      <div className="af-width af-card-list">{group.series.map(n=><SeriesCard n={n} key={n} kind={product.id} level={3} />)}</div>
     </section>)}
     <div className="af-width af-more">
       <h2>ממשיכים לפי סגנון</h2><FamilyMenu compact />
