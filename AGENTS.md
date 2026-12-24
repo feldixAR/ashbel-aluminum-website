@@ -23,16 +23,16 @@ Build a premium Hebrew RTL public website for Ashbel Aluminum. The website must 
 
 ## Preferred stack
 
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
+- Existing React / Vite JavaScript application
+- Tailwind CSS and existing CSS styles
+- Static prerender via npm run build; do not migrate frameworks without an explicit request
 - Data driven content files
 - Static SEO friendly pages
 - Vercel deployment readiness
 
 ## Required verification before completion
 
-Run and report:
+Run npm run publish:check (content check, lint, and production build), then verify the affected routes and mobile RTL display. Report:
 
 - install command result
 - lint result
@@ -48,7 +48,7 @@ Run and report:
 The website should position Ashbel Aluminum as a professional execution company for private homes, villas, architects, contractors and developers.
 
 Main conversion action:
-Send plans, photos or project details for initial professional direction.
+Send an aluminum plan, specification or bill of quantities for a quote, or arrange an initial planning consultation.
 
 Tone:
 Clear, confident, practical, Israeli Hebrew. No exaggerated promises and no weak apologetic language.

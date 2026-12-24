@@ -66,6 +66,20 @@ export const herzliyaRenovationProject = {
   ],
 }
 
+export const sharonPrivateHomeProject = {
+  title: 'בית פרטי בשרון',
+  text: 'ויטרינה רחבה לחצר, חלונות ודלת יציאה במטבח, חלון צר בכניסה וחלונות בחדרי הבית. פרופילים בגוון בהיר עם חלוקות זכוכית.',
+  photos: projectPhotos('sharon-private-home', [
+    ["living-vitrine", 1448, 1086, "ויטרינה בסלון ביציאה לחצר", "ויטרינה בגוון בהיר עם חלוקת פרופילים בסלון הפונה לחצר"],
+    ["kitchen-window-door", 1448, 1086, "חלון מטבח ודלת יציאה", "חלון מטבח רחב ודלת מזוגגת בגוון בהיר עם חלוקת פרופילים"],
+    ["kitchen-dining", 1448, 1086, "חלונות במטבח ובפינת האוכל", "חלון רחב מעל משטח המטבח וחלון בפינת האוכל לצד האי"],
+    ["corner-glazing", 1086, 1448, "ויטרינה וחלון צד", "מבט אלכסוני על הוויטרינה וחלון צד צר ליד מדרגות הבית"],
+    ["entrance-window", 1086, 1448, "חלון לצד דלת הכניסה", "חלון צר וגבוה עם חלוקה לארבעה חלקים לצד דלת הכניסה"],
+    ["playroom-window", 1086, 1448, "חלון חדר המשחקים", "חלון אלומיניום בהיר בחדר המשחקים עם חלוקת זיגוג ומבט לגינה"],
+    ["bathroom-window", 1086, 1448, "חלון חדר הרחצה", "חלון עם פרופילים בהירים וזכוכית חלבית בחדר הרחצה"],
+  ]),
+}
+
 export const galleryItems = [
   {"image": "media/projects/standalone/roller-shutter-recessed-stone.webp", "galleryCaption": "תריס גלילה", "galleryTone": ["#6f685e", "#787266"], "alt": "תריס גלילה כהה במפתח גבוה בחזית אבן עם חיפוי עליון בגוון עץ", "title": "תריס גלילה בתוך מפתח בחזית אבן", "category": "תריסים והצללה", "order": 71, "width": 1053, "height": 1404, "featured": false, "showOnHome": false},
   {"image": "media/projects/standalone/black-glazed-door-sidelight.webp", "galleryCaption": "דלת עם צד מזוגג", "galleryTone": ["#5e6e5d", "#6d6d5c"], "alt": "דלת אלומיניום כהה עם זכוכית ולצידה מקטע זכוכית צר", "title": "דלת עם פס זכוכית צר לצידה", "category": "דלתות וזכוכית", "order": 72, "width": 878, "height": 1440, "featured": false, "showOnHome": false},

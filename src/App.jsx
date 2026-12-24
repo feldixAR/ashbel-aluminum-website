@@ -31,7 +31,7 @@ import { guideSlugs, nextGuide } from './content/knowledgeJourney'
 import { familySeries } from './content/familySeries'
 import Opening from './Opening'
 import { recordWhatsAppClick } from './siteMeasurement'
-import { courtyardHomeProject, galleryItems, herzliyaRenovationProject, petahTikvaProject } from './content/gallery'
+import { courtyardHomeProject, galleryItems, herzliyaRenovationProject, petahTikvaProject, sharonPrivateHomeProject } from './content/gallery'
 import { homeContent, pages, sharedCta } from './content/pages'
 import * as catalog from './content/solutions'
 import {
@@ -429,8 +429,9 @@ const projectCases = [
   { ...petahTikvaProject, id: 'petah-tikva', route: `${routes.projects}/בית-פרטי-בפתח-תקווה` },
   { ...courtyardHomeProject, id: 'belgian-home', route: `${routes.projects}/בית-פרטי-עם-פרופיל-בלגי` },
   { ...herzliyaRenovationProject, id: 'herzliya', route: `${routes.projects}/בית-בשיפוץ-בהרצליה` },
+  { ...sharonPrivateHomeProject, id: 'sharon-private-home', route: `${routes.projects}/בית-פרטי-בשרון` },
 ]
-const featuredCases = [projectCases[1], projectCases[0], projectCases[2]]
+const featuredCases = [projectCases[1], projectCases[0], projectCases[3], projectCases[2]]
 const caseHref = (project) => href(project.route)
 const productThumbnails = {
   windows: 'media/projects/narrow-window-stone.webp',
@@ -828,7 +829,7 @@ function ProjectDetailPage({ project }) {
       </section>
       <div className="section inline-links project-product-links" aria-label="מוצרים שמופיעים בבית">
         {project.id === 'petah-tikva' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>לתריסים ופתרונות הצללה <ArrowLeft aria-hidden="true" /></a> : null}
-        {project.id === 'belgian-home' ? <a href={href(`${routes.systems}/ויטרינות-הזזה`)}>לכל ויטרינות ההזזה <ArrowLeft aria-hidden="true" /></a> : null}
+        {['belgian-home', 'sharon-private-home'].includes(project.id) ? <a href={href(`${routes.systems}/ויטרינות-הזזה`)}>לכל ויטרינות ההזזה <ArrowLeft aria-hidden="true" /></a> : null}
         {project.id === 'herzliya' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>לתריסי גלילה וארגזי תריס <ArrowLeft aria-hidden="true" /></a> : null}
       </div>
       <ContactCta quoteFlow />
