@@ -2,20 +2,6 @@ import { ProjectPhoto } from './ProjectCarousel'
 import { href, routes } from './content/siteInfo'
 import './Family.css'
 
-const klil = 'https://www.klil.co.il/תריסים-ופתרונות-הצללה'
-const source = {
-  roller: klil + '/תריסים/',
-  light: klil + '/תריסים-ושלבי-תריס/קלילאור/',
-  louvers: klil + '/תריסים-ושלבי-תריס/תריס-רפפה/',
-  external: klil + '/ארגזי-תריס/ארגז-תריס-חיצוני-קליל-רומא/',
-  hidden: klil + '/ארגזי-תריס/ארגז-תריס-סמוי/',
-  monoblock: klil + '/ארגזי-תריס/מונובלוק-ארגז-תריס/',
-  anwis: 'https://anwis.pl/en/facade-shutters',
-  solidbox: 'https://anwis.pl/en/solidbox-external-venetian-blind-flush-mounting-system',
-  screenline: 'https://www.screenline.net/technik/technische-zeichnungen/',
-  topaz: 'https://www.topazglass.co.il/i-g-with-internal-blind',
-}
-
 const systems = [
   {
     id: 'roller-shutters',
@@ -27,7 +13,6 @@ const systems = [
       ['הפעלה', 'ידנית או חשמלית, בהתאם למערכת ולמשקל התריס.'],
       ['התאמה', 'רוחב וגובה הפתח, עומסי רוח, משקל השלבים, המסילות ומקום לגלילה.'],
     ],
-    sources: [['נתוני שלבי גלילה בקליל', source.roller]],
     diagram: '01-roller',
     diagramAlt: 'חתך מנגנון תריס גלילה, ציר, מסילה ומשקוף, ליד חתכי שלב מוקצף ושלב משוך',
     photo: { image: 'media/projects/standalone/roller-shutters-stone-wall.webp', width: 1440, height: 1080, alt: 'תריסי גלילה בשני פתחים בחזית אבן' },
@@ -42,7 +27,6 @@ const systems = [
       ['הפעלה', 'חשמלית או משולבת עם מנגנון ידני בהתאם לדגם.'],
       ['התאמה', 'גובה הפתח, קוטר הגלילה, משקל השדה, מסילות ומנוע.'],
     ],
-    sources: [['נתוני קלילאור', source.light]],
     diagram: '02-light',
     diagramAlt: 'תריס שלב אור במצב סגור, מצב אור ופתוח, עם פרט המקשר המחורר',
     photo: { image: 'media/projects/courtyard-home/04.webp', width: 1086, height: 1448, alt: 'ויטרינה עם תריס שלב אור' },
@@ -56,7 +40,6 @@ const systems = [
       ['קליל 1300', 'תריס ציר בסגנון בלגי, עם שלב משוך בגובה 45 מ״מ.'],
       ['התאמה לפתח', 'מידות הכנף נקבעות לפי הדגם, הפרזול ועומסי הרוח.'],
     ],
-    sources: [['תריסי רפפה 1200 ו־1300', source.louvers]],
     diagram: '03-louver',
     diagramAlt: 'תריס רפפה בכנפי הזזה ובכנפי ציר וחתך שלבים במצב פתוח וסגור',
     photo: { image: 'media/projects/herzliya-renovation/graphite-louver.jpg', width: 864, height: 1152, alt: 'תריס רפפה' },
@@ -71,7 +54,6 @@ const systems = [
       ['הפעלה', 'הטיית השלבים ואיסופם כלפי מעלה; הפעלה חשמלית או ידנית בדגמים תואמים.'],
       ['התאמה', 'מידות הפתח, חשיפה לרוח, מסילות או כבלי הנחיה, ומקום לאיסוף השלבים.'],
     ],
-    sources: [['מפרט צלונים חיצוניים ANWIS', source.anwis], ['מערכת SOLIDBOX', source.solidbox]],
     diagram: '04-external-blinds',
     diagramAlt: 'חתך צלון חיצוני הכולל ארגז איסוף לפני הזיגוג וחתכי שלבים C80 ו־Z90',
     photo: { image: 'media/projects/petah-tikva-daylight/dining.webp', width: 1152, height: 884, alt: 'חלון עם צלונים בפינת אוכל' },
@@ -85,7 +67,6 @@ const systems = [
       ['מנגנון', 'הטיה והרמה או הטיה בלבד, בהתאם לדגם; הפעלה מגנטית או חשמלית.'],
       ['התאמה', 'רוחב, גובה ושטח יחידת הזיגוג, עובי הזכוכית, משקל ויכולת הנשיאה של מערכת החלון.'],
     ],
-    sources: [['טופז – צלון כלוא', source.topaz], ['שרטוטי ScreenLine', source.screenline]],
     diagram: '05-integrated-blind',
     diagramAlt: 'מבט חזית וחתך אנכי המציג את צלון הרפפה בחלל האטום בין לוחות הזכוכית',
   },
@@ -99,7 +80,6 @@ const systems = [
       ['ארגז מונובלוק', 'ארגז התריס והחלון או הדלת משתלבים ביחידה אחת. גודל הארגז תלוי בדגם הפתח והשלבים.'],
       ['הפעלה ותיאום', 'בחירת ציר ומנוע לפי משקל וקוטר הגלילה. הכנת החשמל וחיבורו בתיאום עם חשמלאי.'],
     ],
-    sources: [['רומא – ארגז חיצוני', source.external], ['ארגז סמוי', source.hidden], ['ארגז מונובלוק', source.monoblock]],
     diagram: '06-boxes',
     diagramAlt: 'חתכי ארגז תריס חיצוני, סמוי ומונובלוק המציגים את הגלילה, המסילה, המשקוף ומכסה השירות ביחס לקיר',
     photo: { image: 'media/projects/herzliya-renovation/graphite-shutter.jpg', width: 1222, height: 799, alt: 'תריס גלילה עם ארגז חיצוני' },
@@ -128,7 +108,6 @@ function ShadingRow({ system }) {
         <div className="af-tech-rows">
           <dl>{system.rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           <p>נתוני היצרן מתייחסים לדגמים שצוינו. התאמה סופית לפי הפתח, מערכת התריס והנחיות היצרן.</p>
-          <p>{system.sources.map(([label, url], index) => <span key={url}>{index > 0 && ' · '}<a href={url} target="_blank" rel="noreferrer">{label}</a></span>)}</p>
         </div>
       </details>
       {system.photo && <div className="af-render-stack">
