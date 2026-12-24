@@ -181,6 +181,15 @@ const redundantRenderCaptions = new Set([
   '9400-vitrines.webp', '9400-windows.webp',
 ])
 
+function SeriesSketches({ n, kind }) {
+  const kinds = kind ? [kind] : productFamilies.filter(product =>
+    product.groups.some(group => group.series.includes(n))).map(product => product.id)
+  const hinged = [4500, 4300, 5600, 5400, 5800].includes(n)
+  return <span className="af-disclosure-sketches" aria-hidden="true">
+    {kinds.map(type => <ProductIndexDrawing key={type} kind={type} hinged={hinged} />)}
+  </span>
+}
+
 function SeriesCard({ n, alias, kind, level = 2 }) {
   const spec = cardspec(n,kind)
   const Heading = 'h'+level
@@ -189,6 +198,7 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
   return <CatalogDisclosure id={'series-'+n} alias={alias} title={spec.title}
     kicker={<>סדרה <bdi dir="ltr">{n}</bdi> · {seriesStyle[n] === 'מודרני קלאסי' ? 'קלאסי' : seriesStyle[n]}</>}
     description={spec.uses}
+    sketches={preview ? <SeriesSketches n={n} kind={kind} /> : null}
     visual={preview ? <img src={'/media/catalog/'+preview[0]} alt="" width={preview[3]} height={preview[4]} loading="lazy" decoding="async" /> : <Opening n={n} tall={kind === 'vitrines' || kind === 'doors'} frontOnly decorative />}>
     <section className="af-row af-expanded-row">
     <div className={renders.length ? "af-width af-grid af-grid--with-renders" : "af-width af-grid"} id={alias}>
@@ -226,7 +236,6 @@ export function CombinedModernPage() {
       <a href={href(routes.systems)+'#by-style'}>כל הסגנונות</a>
       <div><h1>סגנון מודרני</h1></div>
       <p>שני קווים עיצוביים לחלונות ולוויטרינות: באוהאוס עם קווים גאומטריים מובחנים, ומינימליסטי עם מסגרות שנועדו לבלוט פחות.</p>
-      <nav aria-label="מעבר לסגנון בעמוד">{styles.map(f => <a key={f.id} href={'#'+f.id}>{f.title}</a>)}</nav>
     </header>
     {styles.map(f => <section className="af-category af-modern-family" key={f.id} id={f.id} aria-labelledby={f.id+'-heading'}>
       <header className="af-width">
@@ -241,9 +250,18 @@ export function CombinedModernPage() {
   </article>
 }
 
-function ProductIndexDrawing({ kind }) {
+function ProductIndexDrawing({ kind, hinged = false }) {
   return <svg className={`af-index-drawing af-index-drawing--${kind}`} viewBox="0 0 108 86" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-    {kind === 'windows' && <>
+    {kind === 'windows' && hinged && <>
+      <path d="M26 12h56v58H26z" className="af-index-frame" />
+      <path d="M30 16h48v50H30z" className="af-index-glass" />
+      <path d="M34 20h40v42H34z" className="af-index-light" />
+      <path d="M35 21 73 41 35 61" strokeDasharray="2 3" />
+      <path d="M71 37v8M26 24h4m-4 34h4" strokeWidth="2" />
+      <path d="M38 33l9-9m-8 15 5-5" className="af-index-glint" />
+      <path d="M22 71h64M26 77h56M26 74v6m56-6v6" className="af-index-dimension" />
+    </>}
+    {kind === 'windows' && !hinged && <>
       <path d="M12 64V17h84v47z" className="af-index-frame" />
       <path d="M16 21h38v39H16zm38 0h38v39H54z" className="af-index-glass" />
       <path d="M20 25h30v31H20zm38 0h30v31H58z" className="af-index-light" />
@@ -280,19 +298,6 @@ export function FamilyPage({ family }) {
     <header className="af-width af-intro">
       <a href={href(routes.systems)+'#by-style'}>כל הסגנונות</a>
       <div><h1>{family.heading}</h1></div><p>{family.text}</p>
-      <div className="af-style-index" aria-label="סדרות לפי סוג הפתח">
-        {productFamilies.map(product=>{
-          const options = main.filter(([n])=>product.groups.some(group=>group.series.includes(n)))
-          return options.length > 0 && <nav className="af-index-product" key={product.id} aria-label={product.nav}>
-            <ProductIndexDrawing kind={product.id} />
-            <div className="af-index-info">
-              <strong>{product.nav}</strong>
-              <div className="af-index-series">{options.map(([n])=><a href={'#series-'+n} key={n} aria-label={`סדרה ${n}`}>{n}</a>)}</div>
-            </div>
-          </nav>
-        })}
-        {thermal.length > 0 && <nav aria-label="נתק תרמי"><strong>נתק תרמי</strong>{thermal.map(([n])=><a href={'#series-'+n} key={n} aria-label={`סדרה ${n}`}>{n}</a>)}</nav>}
-      </div>
     </header>
     <div className="af-width af-card-list">{main.map(([n,,,,alias])=><SeriesCard n={n} key={n} alias={alias}/>)}</div>
     {thermal.length > 0 && <section className="af-category" id="thermal"><h2 className="af-width af-group-heading">אפשרויות עם נתק תרמי</h2><div className="af-width af-card-list">{thermal.map(([n])=><SeriesCard n={n} key={n} level={3} />)}</div></section>}
@@ -310,7 +315,6 @@ export function ProductFamilyPage({ product }) {
   return <article className="af-page">
     <header className="af-width af-intro"><a href={href(routes.systems)+'#by-product'}>כל המוצרים</a>
       <div><h1>{product.title}</h1></div><p>{product.text}</p>
-      <nav aria-label="מעבר לקבוצת מוצרים">{product.groups.map(group=><a key={group.id} href={'#'+group.id}>{group.title}</a>)}</nav>
     </header>
     {product.groups.map(group=><section className="af-category" key={group.id} id={group.id}>
       <h2 className="af-width af-group-heading">{group.title}</h2>

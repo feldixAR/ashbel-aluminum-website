@@ -562,11 +562,6 @@ function getProductFinder() {
   return catalog.productFinder
 }
 
-function ProductLink({ entry }) {
-  const target = `${href(`${routes.systems}/${entry.slug}`)}${entry.anchor ? `#${entry.anchor.replace(/^#/, '')}` : ''}`
-  return <a href={target}>{entry.title} <ArrowLeft aria-hidden="true" /></a>
-}
-
 const catalogDescriptions = {
   windows: 'ציר, קיפ והזזה לחדרים, למטבח ולחדרי רחצה.',
   vitrines: 'פתרונות הזזה לפי גודל הפתח וחלוקת הכנפיים.',
@@ -605,7 +600,6 @@ function SystemsPage() {
                   <h3>{group.title}</h3>
                   <p>{catalogDescriptions[group.id]}</p>
                   <a className="catalog-primary" href={link} aria-label={`למוצר: ${group.title}`}>למוצר <ArrowLeft aria-hidden="true" /></a>
-                  {group.links.some(entry => entry.anchor) && <nav className="catalog-shortcuts" aria-label={`מעבר בתוך ${group.title}`}>{group.links.filter(entry => entry.anchor).map(entry=><ProductLink key={entry.anchor} entry={entry}/>)}</nav>}
                 </div>
               </article>
             })}

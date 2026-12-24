@@ -138,7 +138,6 @@ export default function ShadingPage() {
       <a href={href(routes.systems)}>כל המוצרים</a>
       <div><h1>תריסים ופתרונות הצללה</h1></div>
       <p>מערכות תריסים וצלונים לחלונות ולוויטרינות, המאפשרות ויסות אור טבעי, הצללה ופרטיות, בהתאמה לסגנון המבנה ולמידות הפתחים.</p>
-      <nav aria-label="בחירת מערכת הצללה">{systems.map(s => <a key={s.id} href={`#${s.id}`}>{s.title}</a>)}</nav>
     </header>
     <div className="af-width af-card-list">{systems.map(system => <ShadingRow key={system.id} system={system} />)}</div>
     <div className="af-width af-more">

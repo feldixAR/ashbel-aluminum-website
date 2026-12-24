@@ -266,11 +266,12 @@
 .af-disclosure-title{font-size:clamp(1.1rem,1.75vw,1.45rem);line-height:1.2;font-weight:650}
 .af-disclosure-description{font-size:clamp(.89rem,1.25vw,1rem);font-weight:400;line-height:1.42;color:var(--metal)}
 .af-disclosure-toggle{display:inline-flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--sea);font-weight:600;margin-block-start:3px}
-.af-disclosure-icon{display:inline-grid;place-items:center;width:25px;height:25px;border:1px solid var(--hair);border-radius:50%;font-size:1.12rem;font-weight:400}
-.af-disclosure-icon::before{content:"+"}
+.af-disclosure-icon{position:relative;display:inline-block;flex:0 0 25px;width:25px;height:25px;box-sizing:border-box;border:1px solid var(--hair);border-radius:50%}
+.af-disclosure-icon::before,.af-disclosure-icon::after{content:"";position:absolute;top:50%;left:50%;width:10px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);border-radius:1px}
+.af-disclosure-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
 .af-show-less,.af-disclosure[open]>.af-disclosure-summary .af-show-more{display:none}
 .af-disclosure[open]>.af-disclosure-summary .af-show-less{display:inline}
-.af-disclosure[open]>.af-disclosure-summary .af-disclosure-icon::before{content:"−"}
+.af-disclosure[open]>.af-disclosure-summary .af-disclosure-icon::after{display:none}
 .af-disclosure-visual{display:grid;align-items:center;min-width:0;min-height:100%;background:var(--surface-muted)}
 .af-disclosure-visual img,.af-disclosure-visual svg{display:block;width:100%;height:100%;max-height:175px;object-fit:contain}
 .af-disclosure[open]>.af-disclosure-summary{border-bottom:1px solid var(--hair)}
@@ -298,4 +299,15 @@
  .af-disclosure-visual{height:168px}
  .af-disclosure-visual img,.af-disclosure-visual svg{max-height:168px}
  .af-disclosure:not([open])>.af-disclosure-summary{height:100%}
+}
+
+/* Compact, non-interactive opening illustrations beside the series copy. */
+.af-disclosure-sketches{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .5rem;margin-block:2px 1px}
+.af-disclosure-sketches .af-index-drawing{width:clamp(38px,12vw,61px);height:44px;max-height:none;flex:0 0 auto}
+.af-page .af-disclosure>.af-disclosure-summary:has(.af-disclosure-sketches){min-height:182px}
+.af-disclosure-summary:has(.af-disclosure-sketches) .af-disclosure-visual{height:100%;align-self:stretch;min-height:182px}
+.af-disclosure-summary:has(.af-disclosure-sketches) .af-disclosure-visual img{max-height:230px;object-fit:contain}
+@media(min-width:820px){
+  .af-page .af-disclosure>.af-disclosure-summary:has(.af-disclosure-sketches){min-height:200px}
+  .af-disclosure-summary:has(.af-disclosure-sketches) .af-disclosure-visual{min-height:200px}
 }

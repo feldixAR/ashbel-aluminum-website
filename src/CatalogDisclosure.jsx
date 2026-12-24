@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-export default function CatalogDisclosure({ id, alias, title, kicker, description, visual, children }) {
+export default function CatalogDisclosure({ id, alias, title, kicker, description, visual, sketches, children }) {
   const ref = useRef(null)
   useEffect(() => {
     const reveal = () => {
@@ -32,6 +32,7 @@ export default function CatalogDisclosure({ id, alias, title, kicker, descriptio
         {kicker && <span className="af-disclosure-kicker">{kicker}</span>}
         <strong className="af-disclosure-title">{title}</strong>
         <span className="af-disclosure-description">{description}</span>
+        {sketches}
         <span className="af-disclosure-toggle"><span className="af-show-more">לפרטים ולשרטוט</span><span className="af-show-less">סגירה</span><span className="af-disclosure-icon" aria-hidden="true" /></span>
       </span>
       <span className="af-disclosure-visual">{visual}</span>
