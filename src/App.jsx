@@ -34,6 +34,7 @@ import {
 import './App.css'
 import './Editorial.css'
 import './HomeProducts.css'
+import ShadingPage from './Shading'
 
 const { processSteps, solutions } = catalog
 const quoteHref = `${href(routes.contact)}#quote-or-consultation`
@@ -222,7 +223,7 @@ function resolvePage(route) {
 
   if (route === routes.systems) return { meta: pages[routes.systems], node: <SystemsPage /> }
   if (route === routes.projects) return { meta: pages[routes.projects], node: <ProjectsPage /> }
-  const project = projectCases.find((entry) => entry.route === route)
+  const project = portfolioProjects.find((entry) => entry.route === route)
   if (project) return { meta: pages[route], node: <ProjectDetailPage project={project} /> }
   if (route === routes.about) return { meta: pages[routes.about], node: <AboutPage /> }
   if (route === routes.process) return { meta: pages[routes.process], node: <ProcessPage /> }
@@ -397,6 +398,45 @@ const projectCases = [
   { ...sharonPrivateHomeProject, id: 'sharon-private-home', route: `${routes.projects}/בית-פרטי-בשרון` },
 ]
 const featuredCases = [projectCases[1], projectCases[0], projectCases[3], projectCases[2]]
+function standaloneWorkPhotos() {
+  const galleryCategories = new Set(['חלונות', 'ויטרינות והזזה', 'דלתות וזכוכית', 'תריסים והצללה'])
+  const projectImages = new Set(projectCases.flatMap((project) => project.photos.map((photo) => photo.image)))
+  const ranked = sortByOrder(galleryItems)
+    .filter((item) => galleryCategories.has(item.category) && !projectImages.has(item.image))
+  // Present a deliberately selected sequence of architectural styles and product examples.
+  const sequence = [
+    'wide-openings-natural-trees.jpg',
+    'corner-wide-glazing.webp',
+    'sage-frame-living-room.webp',
+    'white-sliding-balcony.webp',
+    'belgian-partition-bronze.webp',
+    'grid-glazing-corner.webp',
+    'balcony-door-with-side-window.webp',
+    'wide-white-window-garden.webp',
+    'tall-window-balcony-mocha.webp',
+    'window-lower-fixed-panel.webp',
+    'home-step-04-tilt-window.webp',
+    'geometric-door-frosted.jpg',
+    'black-glazed-door-sidelight.webp',
+    'white-door-garden-glazing.webp',
+    'vitrine-top-shading.webp',
+    'herzliya-open-louvers-detail.jpg',
+    'roller-shutters-stone-wall.webp',
+    'paired-roller-shutters.webp',
+  ].map((name) => ranked.find((item) => item.image.endsWith('/' + name))).filter(Boolean)
+  return sequence
+}
+
+const standaloneWorksProject = {
+  id: 'aluminum-works',
+  route: `${routes.projects}/חלונות-ויטרינות-דלתות-ותריסים`,
+  title: 'חלונות, ויטרינות, דלתות ותריסים',
+  text: 'מבחר עבודות אלומיניום במגוון סגנונות, סוגי פתיחה ופתרונות הצללה.',
+  photos: standaloneWorkPhotos(),
+  isStandaloneGallery: true,
+}
+const portfolioProjects = [...featuredCases, standaloneWorksProject]
+
 const caseHref = (project) => href(project.route)
 const productThumbnails = {
   windows: 'media/projects/narrow-window-stone.webp',
@@ -585,6 +625,7 @@ function SystemsPage() {
 }
 
 function ProductPage({ solution }) {
+  if (solution.id === 'shading') return <><ShadingPage /><ContactCta quoteFlow /></>
   if (solution.id === catalog.combinedModern.id) return <><CombinedModernPage /><ContactCta quoteFlow /></>
   if (solution.productFamily) {
     const guides = solution.guides.map(getArticle).filter(Boolean)
@@ -607,7 +648,6 @@ function ProductPage({ solution }) {
   if (solution.entries) return <><FamilyPage family={solution} /><ContactCta quoteFlow /></>
   const isVitrinePage = solution.id === 'modern'
   const cover = isVitrinePage ? courtyardHomeProject.photos[0] : null
-  const isShadingPage = solution.id === 'shading'
   const isFactoryPage = solution.id === 'factory'
   const isEnvelopePage = solution.id === 'envelope'
   const servicePhotos = isFactoryPage ? [
@@ -625,32 +665,11 @@ function ProductPage({ solution }) {
   const options = sortByOrder(solution.options || [])
   const relatedArticles = [...new Set([...preferredGuides, ...articles.filter((article) => article.productSlugs?.includes(solution.slug))])].slice(0, 3)
   const dedupedGallery = gallery.filter((item, index, all) =>
-    (isShadingPage || item.image !== solution.image) && all.findIndex((entry) => entry.image === item.image) === index,
+    item.image !== solution.image && all.findIndex((entry) => entry.image === item.image) === index,
   )
   return (
     <>
-      {isShadingPage ? (
-        <>
-          <section className="editorial-intro product-intro product-intro-text">
-            <a className="text-link" href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a>
-            <h1>{solution.title}</h1>
-            <p>תריסי גלילה, רפפות ופתרונות הצללה לפי הפתח וההכנות בשטח.</p>
-            <WhatsAppLink message={whatsappMessages.plans} />
-          </section>
-          <section className="section product-examples shutter-portraits" aria-label="תמונות תריסי גלילה מהעבודה">
-            <ProjectCarousel items={dedupedGallery} label="תמונות תריסי גלילה מהעבודה" captions="titles" />
-            <a className="text-link" href={caseHref(projectCases[2])}>דוגמה לארגז תריס חיצוני בפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a>
-          </section>
-          <section className="ed-product-copy ed-wrap">
-            <h2>התאמת המערכת לפתח</h2>
-            <div>
-              <details open><summary>מה ההבדל בין ארגז סמוי לחיצוני?</summary><p>ארגז סמוי משתלב בגמר מעל הפתח, וצריך לתכנן לו מקום וגישה לתחזוקה. ארגז חיצוני נשאר גלוי ועשוי להתאים כשאין הכנה לסמוי.</p></details>
-              <details><summary>מה קובע את גודל הארגז?</summary><p>גובה הפתח וסוג השלבים משפיעים על המקום שהתריס תופס כשהוא מגולגל. בודקים את רוחב התריס ואת העומק הפנוי לפי המערכת שנבחרה, לא לפי עובי הקיר לבדו.</p></details>
-              <details><summary>מה נכלל בהצעה?</summary><p>מפרטים את הארגז, התריס, המסילות, המנוע וההתקנה לפי הפתרון. את ההכנה ואת חיבור החשמל מתאמים בנפרד עם החשמלאי.</p></details>
-            </div>
-          </section>
-        </>
-      ) : solution.image && solution.showHeroImage !== false ? (
+      {solution.image && solution.showHeroImage !== false ? (
         <>
           <section className="ed-hero ed-internal">
             <img className="ed-heroimage" src={asset(cover?.image || solution.image)} srcSet={cover ? `${asset(cover.mediumImage)} 640w, ${asset(cover.image)} ${cover.width}w` : undefined} sizes={cover ? '100vw' : undefined} alt={cover?.alt || solution.alt} fetchPriority="high" />
@@ -671,7 +690,7 @@ function ProductPage({ solution }) {
         <img src={asset(solution.image)} alt={solution.alt} width="864" height="1152" loading="lazy" />
       </figure>}
       <section className={`section decision-section${servicePhotos.length ? " service-decision-section" : ""}`}>
-        <h2>{isFactoryPage ? 'מה כולל הביצוע' : isShadingPage ? 'אפשרויות הצללה' : 'התאמת המערכת לפתח'}</h2>
+        <h2>{isFactoryPage ? 'מה כולל הביצוע' : 'התאמת המערכת לפתח'}</h2>
         <div className={servicePhotos.length ? "service-decision-layout" : undefined}>
           <div className="decision-list">
             {options.map((option) => (
@@ -711,7 +730,7 @@ function ProductPage({ solution }) {
         <ul className="plain-checks">{solution.checks.map((item) => <li key={item}>{item}</li>)}</ul>
         {!isFactoryPage && solution.includes?.length ? <p className="decision-includes">פרטים לתיאום: {solution.includes.join(' · ')}</p> : null}
       </section>
-      {!isVitrinePage && !isShadingPage && dedupedGallery.length ? (
+      {!isVitrinePage && dedupedGallery.length ? (
         <section className="section product-examples" aria-label="תמונות מהעבודה">
           <ProjectCarousel items={dedupedGallery} label="תמונות מהעבודה" captions="titles" />
           <a className="text-link" href={href(routes.projects)}>תמונות מהשטח <ArrowLeft aria-hidden="true" /></a>
@@ -734,49 +753,14 @@ function ProjectsPage() {
     window.addEventListener('hashchange', redirectLegacyProject)
     return () => window.removeEventListener('hashchange', redirectLegacyProject)
   }, [])
-  const galleryCategories = new Set(['חלונות', 'ויטרינות והזזה', 'דלתות וזכוכית', 'תריסים והצללה'])
-  const projectImages = new Set(projectCases.flatMap((project) => project.photos.map((photo) => photo.image)))
-  const ranked = sortByOrder(galleryItems)
-    .filter((item) => galleryCategories.has(item.category) && !projectImages.has(item.image))
-  // Present a deliberately selected sequence of architectural styles, products and execution.
-  const sequence = [
-    'wide-openings-natural-trees.jpg',
-    'corner-wide-glazing.webp',
-    'sage-frame-living-room.webp',
-    'white-sliding-balcony.webp',
-    'belgian-partition-bronze.webp',
-    'grid-glazing-corner.webp',
-    'balcony-door-with-side-window.webp',
-    'wide-white-window-garden.webp',
-    'tall-window-balcony-mocha.webp',
-    'window-lower-fixed-panel.webp',
-    'home-step-04-tilt-window.webp',
-    'geometric-door-frosted.jpg',
-    'black-glazed-door-sidelight.webp',
-    'white-door-garden-glazing.webp',
-    'vitrine-top-shading.webp',
-    'herzliya-open-louvers-detail.jpg',
-    'roller-shutters-stone-wall.webp',
-    'paired-roller-shutters.webp',
-  ].map((name) => ranked.find((item) => item.image.endsWith('/' + name))).filter(Boolean)
-  const items = [
-    ...sequence,
-    { ...aboutInstallation, title: 'התקנת ויטרינה', galleryCaption: 'התקנת ויטרינה' },
-    { image: 'media/site/residential-building-contractors.jpg', width: 864, height: 1152,
-      alt: 'חזית בניין מגורים עם חלונות ומרפסות', title: 'בנייני מגורים', galleryCaption: 'מערכות אלומיניום לבנייני מגורים' },
-  ]
 
   return (
     <>
       <section className="editorial-intro">
         <h1>עבודות לדוגמה</h1>
       </section>
-      <section className="section section-light product-examples ed-portfolio-gallery" aria-labelledby="portfolio-gallery-title">
-        <h2 id="portfolio-gallery-title">חלונות, ויטרינות, דלתות ותריסים</h2>
-        <ProjectCarousel items={items} label="כל תמונות העבודות לדוגמה" captions="gallery" showcase />
-      </section>
       <div className="section portfolio-cases">
-        {featuredCases.map((project) => <ProjectCase project={project} key={project.id} />)}
+        {portfolioProjects.map((project) => <ProjectCase project={project} key={project.id} />)}
       </div>
       <ContactCta />
     </>
@@ -786,7 +770,7 @@ function ProjectsPage() {
 
 function ProjectCase({ project }) {
   return (
-    <article className="portfolio-case ed-project-case" id={project.id}>
+    <article className={`portfolio-case ed-project-case${project.isStandaloneGallery ? " standalone-work-case" : ""}`} id={project.id}>
       <a className="ed-case-head ed-case-link" href={caseHref(project)}>
         <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1200px) 45vw, 520px" />
         <div><h2>{project.title}</h2></div>
@@ -804,10 +788,11 @@ function ProjectDetailPage({ project }) {
         <h1>{project.title}</h1>
         <p>{project.text}</p>
       </section>
-      <section className="section product-examples project-detail-gallery" aria-label="תמונות הבית">
-        <ProjectCarousel items={project.photos} label={`גלריה: ${project.title}`} captions="details" />
+      <section className="section product-examples project-detail-gallery" aria-label={project.isStandaloneGallery ? "תמונות העבודות" : "תמונות הבית"}>
+        <ProjectCarousel items={project.photos} label={`גלריה: ${project.title}`} captions={project.isStandaloneGallery ? "gallery" : "details"} preloadAll={project.isStandaloneGallery} />
       </section>
-      <div className="section inline-links project-product-links" aria-label="מוצרים שמופיעים בבית">
+      <div className="section inline-links project-product-links" aria-label={project.isStandaloneGallery ? "מוצרים שמופיעים בגלריה" : "מוצרים שמופיעים בבית"}>
+        {project.isStandaloneGallery ? <a href={href(routes.systems)}>לכל המוצרים <ArrowLeft aria-hidden="true" /></a> : null}
         {project.id === 'petah-tikva' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>לתריסים ופתרונות הצללה <ArrowLeft aria-hidden="true" /></a> : null}
         {['belgian-home', 'sharon-private-home'].includes(project.id) ? <a href={href(`${routes.systems}/ויטרינות-הזזה`)}>לכל ויטרינות ההזזה <ArrowLeft aria-hidden="true" /></a> : null}
         {project.id === 'herzliya' ? <a href={href(`${routes.systems}/תריסים-ופתרונות-הצללה`)}>לתריסי גלילה וארגזי תריס <ArrowLeft aria-hidden="true" /></a> : null}

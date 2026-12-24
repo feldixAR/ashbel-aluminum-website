@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react'
 import { ChevronLeft } from 'lucide-react'
 import { asset } from './content/siteInfo'
 
-export function ProjectCarousel({ items, label, captions, showcase = true }) {
+export function ProjectCarousel({ items, label, captions, showcase = true, preloadAll = false }) {
   const track = useRef(null)
   const id = useId()
   const [active, setActive] = useState(0)
@@ -40,9 +40,13 @@ export function ProjectCarousel({ items, label, captions, showcase = true }) {
           event.preventDefault()
           move(event.key === 'ArrowLeft' ? 1 : -1)
         }}>
-        {items.map((item) => {
+        {items.map((item, index) => {
           const caption = captions === 'gallery' ? (item.galleryCaption ?? item.title ?? '') : captions === 'details' ? (item.detailCaption ?? item.title ?? '') : captions === 'titles' ? (item.title ?? '') : ''
-          const photo = <ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" />
+          // Eager-load the displayed and nearby pictures; the dedicated works gallery
+          // can load all of its selected photos in advance, without slowing the overview.
+          const near = Math.abs(index - active) <= 1
+          const photo = <ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px"
+            loading={preloadAll || near ? "eager" : "lazy"} fetchPriority={index === active ? "high" : near ? "auto" : "low"} />
           const displayed = item.rotateLeft ? <div className="ash-album-rotated">{photo}</div> : photo
           const colors = item.galleryTone || []
           return <figure className="ash-album-slide" key={item.image}>
@@ -62,7 +66,7 @@ export function ProjectCarousel({ items, label, captions, showcase = true }) {
   )
 }
 
-export function ProjectPhoto({ item, sizes, decorative = false }) {
+export function ProjectPhoto({ item, sizes, decorative = false, loading = "lazy", fetchPriority }) {
   return (
     <img
       src={asset(item.image)}
@@ -72,7 +76,9 @@ export function ProjectPhoto({ item, sizes, decorative = false }) {
       height={item.height}
       className={decorative ? "ash-album-ambience" : undefined}
       alt={decorative ? "" : item.alt}
-      loading="lazy"
+      loading={loading}
+      fetchPriority={fetchPriority}
+      decoding="async"
     />
   )
 }

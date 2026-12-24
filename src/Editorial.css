@@ -1525,6 +1525,12 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
     gap: clamp(1.2rem,2.5vw,2rem);
   }
   .site-shell main .portfolio-cases .ed-case-link > img { aspect-ratio: 4 / 3; }
+  .site-shell main .portfolio-cases > .standalone-work-case:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - clamp(1.2rem, 2.5vw, 2rem)) / 2);
+    justify-self: center;
+  }
+
   .site-shell main :is(.ed-portfolio-gallery,.project-detail-gallery) .ash-album-showcase { width: min(100%,52rem); }
   .site-shell main .project-detail-gallery { padding-block: 1.2rem 1.7rem; }
   .site-shell main .project-product-links { padding-block-end: 1.5rem; }
