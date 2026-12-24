@@ -5,22 +5,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Accessibility,
   ArrowLeft,
-  Blinds,
-  BookOpen,
-  ClipboardCheck,
   ChevronLeft,
-  DoorOpen,
-  Factory,
-  FileText,
-  Frame,
-  Layers,
-  ListChecks,
   Mail,
-  PanelTop,
-  ReceiptText,
-  Ruler,
-  SquareSplitHorizontal,
-  Wrench,
   MapPin,
   Menu,
   Phone,
@@ -51,27 +37,6 @@ import './HomeProducts.css'
 
 const { processSteps, solutions } = catalog
 const quoteHref = `${href(routes.contact)}#quote-or-consultation`
-
-const topicIcons = {
-  windows: PanelTop,
-  vitrines: SquareSplitHorizontal,
-  doors: DoorOpen,
-  shading: Blinds,
-  outdoor: Layers,
-  factory: Factory,
-  plans: FileText,
-  quote: ReceiptText,
-  measure: Ruler,
-  glass: Frame,
-  finish: Wrench,
-  checklist: ListChecks,
-  handover: ClipboardCheck,
-}
-
-function TopicIcon({ kind, className = 'topic-icon' }) {
-  const Icon = topicIcons[kind] || BookOpen
-  return <span className={className} aria-hidden="true"><Icon /></span>
-}
 
 const aboutInstallation = {
   image: 'media/site/herzliya-installers-interior.jpg',
@@ -437,8 +402,9 @@ const productThumbnails = {
   windows: 'media/projects/narrow-window-stone.webp',
   vitrines: 'media/projects/standalone/white-sliding-balcony.webp',
   doors: 'media/projects/ribbed-glass-door.webp',
-  shading: 'media/projects/herzliya-pituach/herzliya-pituach-shutter-front-04.jpg',
+  shading: 'media/projects/standalone/roller-shutter-recessed-stone.webp',
   outdoor: 'media/site/laundry-screen-thumbnail.webp',
+  factory: 'media/site/contractor-plan-example.webp',
 }
 
 const homeProductTiles = [
@@ -463,15 +429,17 @@ function HomeProductBands() {
         </a>
       </li>)}
     </ul>
-    <div className="ed-wrap home-product-all"><a href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a></div>
+    <div className="ed-wrap home-product-all home-product-links"><a href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a><a href={href(`${routes.systems}/${catalog.factoryLink.slug}`)}>ייצור וביצוע לקבלנים וליזמים <ArrowLeft aria-hidden="true" /></a></div>
   </section>
 }
 
 function HomePage() {
-  const [selected, setSelected] = useState(0)
-  const project = featuredCases[selected]
-  const featureIndex = project.id === 'petah-tikva' ? 2 : 0
   const hero = sharonPrivateHomeProject.photos.find(photo => photo.image.endsWith('/living-vitrine.webp'))
+  const homeSteps = [
+    { title: 'בדיקת התוכניות והמפרט', text: 'מתאימים את מערכות האלומיניום למידות הפתחים, לסוגי הפתיחה ולשימוש המתוכנן.' },
+    { title: 'תיאום, מדידה וייצור', text: 'מתאמים את ההכנות בשטח, מאמתים מידות ומייצרים לפי המפרט שאושר.' },
+    { title: 'התקנה ומסירה', text: 'מתאמים את העבודה באתר ובודקים את התפעול ואת הגימור במסירה.' },
+  ]
 
   return (
     <>
@@ -483,31 +451,45 @@ function HomePage() {
         </picture>
         <div className="ed-hero-inner">
           <h1><span>מערכות אלומיניום</span>{' '}<span>לבתים פרטיים ולבנייני מגורים</span></h1>
+          <a className="home-hero-next" href="#products">למוצרים <ArrowLeft aria-hidden="true" /></a>
         </div>
       </section>
       <HomeProductBands />
-      <section className="ed-chapter" id="works">
-        <div className="ed-rail">
-          <h2>עבודות לדוגמה</h2>
-          <ol>{featuredCases.map((item, index) => (
-            <li key={item.id}><button type="button" aria-pressed={selected === index} aria-controls="ed-feature" onClick={() => setSelected(index)}>
-              <strong>{item.title}</strong>
-            </button></li>
-          ))}</ol>
-        </div>
-        <div className="ed-feature" id="ed-feature" data-project={project.id}>
-          <ProjectPhoto item={project.photos[featureIndex]} sizes="(max-width: 760px) 100vw, 66vw" />
-          <div className="ed-feature-caption">
-            <span aria-live="polite">{project.title}</span>
-            <a className="ed-feature-link" href={caseHref(project)}>תמונות נוספות <ChevronLeft aria-hidden="true" /></a>
-          </div>
-        </div>
+      <section className="home-journey-section home-projects" id="works" aria-labelledby="home-projects-title">
+        <header className="home-journey-heading">
+          <h2 id="home-projects-title">עבודות לדוגמה</h2>
+          <p>מערכות אלומיניום בסגנונות שונים, כפי שהן משתלבות בבתים.</p>
+        </header>
+        <ul className="home-project-grid">
+          {featuredCases.map(project => <li key={project.id}>
+            <a className="home-project-link" href={caseHref(project)}>
+              <ProjectPhoto item={project.photos[project.id === 'petah-tikva' ? 2 : 0]} sizes="(max-width: 760px) 45vw, (max-width: 1100px) 46vw, 285px" />
+              <span><strong>{project.title}</strong><ChevronLeft aria-hidden="true" /></span>
+            </a>
+          </li>)}
+        </ul>
+        <a className="home-journey-link" href={href(routes.projects)}>לכל העבודות לדוגמה <ArrowLeft aria-hidden="true" /></a>
       </section>
-      <section className="ed-information ed-home-approach" id="about" aria-labelledby="home-approach-title">
-        <div className="ed-info">
+      <section className="home-journey-section home-process" aria-labelledby="home-process-title">
+        <header className="home-journey-heading">
+          <h2 id="home-process-title">איך אנחנו משתלבים בתהליך הבנייה?</h2>
+        </header>
+        <ol className="home-process-steps">
+          {homeSteps.map((step, i) => <li key={step.title}>
+            <span className="home-step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{step.title}</h3><p>{step.text}</p></div>
+          </li>)}
+        </ol>
+        <a className="home-journey-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
+      </section>
+      <section className="home-journey-section home-next-step" id="about" aria-labelledby="home-approach-title">
+        <div className="home-journey-heading">
           <h2 id="home-approach-title">הצעת מחיר או פגישת ייעוץ</h2>
           <p>להצעת מחיר אפשר לשלוח תוכנית או מפרט אלומיניום. בשלב התכנון הראשוני ניתן לתאם פגישת ייעוץ.</p>
-          <a className="ed-line" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
+        </div>
+        <div className="home-next-actions">
+          <WhatsAppLink wide message={whatsappMessages.quote} intent="quote_with_plans" label="שלחו תוכנית או מפרט" />
+          <a className="home-journey-link" href={href(routes.contact)}>לתיאום פגישת ייעוץ <ArrowLeft aria-hidden="true" /></a>
         </div>
       </section>
     </>
@@ -516,15 +498,6 @@ function HomePage() {
 
 function productRoute(solution) {
   return `${routes.systems}/${solution.slug}`
-}
-
-function SectionTitle({ title, text, align = 'center' }) {
-  return (
-    <div className={`section-title align-${align}`}>
-      <h2>{title}</h2>
-      {text ? <p>{text}</p> : null}
-    </div>
-  )
 }
 
 function ProcessSection() {
@@ -566,8 +539,9 @@ const catalogAlt = {
   windows: 'חלון אלומיניום עם מסגרת כהה',
   vitrines: 'ויטרינת הזזה לבנה למרפסת',
   doors: 'דלת מזוגגת במסגרת כהה',
-  shading: 'תריס גלילה עם שלבים אופקיים',
+  shading: 'תריס גלילה במפתח גבוה בחזית אבן',
   outdoor: 'מסתור כביסה עם שלבים אופקיים',
+  factory: 'תוכנית אדריכלית לדוגמה לבדיקת פתחים ומפרט אלומיניום',
 }
 
 function SystemsPage() {
@@ -597,7 +571,7 @@ function SystemsPage() {
               </article>
             })}
             {factory && <article className="catalog-product catalog-factory" id="factory">
-              <span className="catalog-factory-icon"><TopicIcon kind="factory" /></span>
+              <img className="catalog-product-photo" src={asset(productThumbnails.factory)} alt={catalogAlt.factory} width="1048" height="1665" loading="lazy" />
               <div className="catalog-product-text"><h3>{factory.title}</h3><p>{factory.text}</p><a className="catalog-primary" href={href(`${routes.systems}/${factory.slug}`)}>לייצור וביצוע <ArrowLeft aria-hidden="true" /></a></div>
             </article>}
           </div>
@@ -636,6 +610,13 @@ function ProductPage({ solution }) {
   const cover = isVitrinePage ? courtyardHomeProject.photos[0] : null
   const isShadingPage = solution.id === 'shading'
   const isFactoryPage = solution.id === 'factory'
+  const isEnvelopePage = solution.id === 'envelope'
+  const servicePhotos = isFactoryPage ? [
+    { image: 'media/site/aluminum-production-equipment.webp', width: 1402, height: 1071, alt: 'מבלט לעיבוד פרופילי אלומיניום במפעל' },
+    aboutInstallation,
+  ] : isEnvelopePage ? [
+    { image: 'media/site/laundry-screen.webp', mediumImage: 'media/site/laundry-screen-640.webp', width: 1448, height: 1086, alt: 'מסתור כביסה מאלומיניום עם שלבים אופקיים' },
+  ] : []
   const gallery = isVitrinePage
     ? ['window-lower-fixed-panel.webp', 'home-step-04-tilt-window.webp'].map((image) => galleryItems.find((item) => item.image.endsWith('/' + image))).filter(Boolean)
     : sortByOrder(solution.gallery || [])
@@ -681,7 +662,7 @@ function ProductPage({ solution }) {
 
         </>
       ) : (
-        <section className="editorial-intro product-intro product-intro-text">
+        <section className={`editorial-intro product-intro product-intro-text${isFactoryPage ? " factory-intro" : ""}`}>
           <a className="text-link" href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a>
           <h1>{solution.title}</h1><p>{solution.text}</p>
           {isFactoryPage ? <ContractorQuoteLink /> : <WhatsAppLink message={whatsappMessages.plans} />}
@@ -690,22 +671,27 @@ function ProductPage({ solution }) {
       {isFactoryPage && <figure className="factory-project-photo">
         <img src={asset(solution.image)} alt={solution.alt} width="864" height="1152" loading="lazy" />
       </figure>}
-      <section className="section decision-section">
+      <section className={`section decision-section${servicePhotos.length ? " service-decision-section" : ""}`}>
         <h2>{isFactoryPage ? 'מה כולל הביצוע' : isShadingPage ? 'אפשרויות הצללה' : 'התאמת המערכת לפתח'}</h2>
-        <div className="decision-list">
-          {options.map((option) => (
-            <article id={option.id} key={option.id || option.title} className="product-option-row">
-              <div><h3>{option.title}</h3><p>{option.text}</p></div>
-              {option.id === 'modern-windows' && dedupedGallery.length ? (
-                <div className="product-window-examples" aria-label="חלון עם קבוע תחתון וחלון קיפ">
-                  <ProjectCarousel items={dedupedGallery} label="תמונות מהעבודה" captions="titles" />
-                </div>
-              ) : null}
-              {option.image && option.image !== solution.image && !dedupedGallery.some((item) => item.image === option.image) ? (
-                <img src={asset(option.image)} alt={option.alt} width="144" height="104" loading="lazy" />
-              ) : null}
-            </article>
-          ))}
+        <div className={servicePhotos.length ? "service-decision-layout" : undefined}>
+          <div className="decision-list">
+            {options.map((option) => (
+              <article id={option.id} key={option.id || option.title} className="product-option-row">
+                <div><h3>{option.title}</h3><p>{option.text}</p></div>
+                {option.id === 'modern-windows' && dedupedGallery.length ? (
+                  <div className="product-window-examples" aria-label="חלון עם קבוע תחתון וחלון קיפ">
+                    <ProjectCarousel items={dedupedGallery} label="תמונות מהעבודה" captions="titles" />
+                  </div>
+                ) : null}
+                {option.image && option.image !== solution.image && !dedupedGallery.some((item) => item.image === option.image) ? (
+                  <img src={asset(option.image)} alt={option.alt} width="144" height="104" loading="lazy" />
+                ) : null}
+              </article>
+            ))}
+          </div>
+          {servicePhotos.length > 0 && <div className="service-visuals">
+            {servicePhotos.map(photo => <figure key={photo.image}><ProjectPhoto item={photo} sizes="(max-width: 760px) 92vw, 36vw" /></figure>)}
+          </div>}
         </div>
       </section>
       {solution.seriesGuide?.length ? (
@@ -803,7 +789,7 @@ function ProjectCase({ project }) {
   return (
     <article className="portfolio-case ed-project-case" id={project.id}>
       <a className="ed-case-head ed-case-link" href={caseHref(project)}>
-        <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 45vw, 360px" />
+        <ProjectPhoto item={project.photos[0]} sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1200px) 45vw, 520px" />
         <div><h2>{project.title}</h2></div>
         <ChevronLeft aria-hidden="true" />
       </a>
@@ -819,8 +805,7 @@ function ProjectDetailPage({ project }) {
         <h1>{project.title}</h1>
         <p>{project.text}</p>
       </section>
-      <section className="section product-examples" aria-label="תמונות הבית">
-        {project.id === 'belgian-home' ? <SectionTitle title="פתחים ואפשרויות עיצוב וגימור" align="start" /> : null}
+      <section className="section product-examples project-detail-gallery" aria-label="תמונות הבית">
         <ProjectCarousel items={project.photos} label={`גלריה: ${project.title}`} captions="details" />
       </section>
       <div className="section inline-links project-product-links" aria-label="מוצרים שמופיעים בבית">
@@ -848,7 +833,7 @@ function AboutPage() {
           <p>אשבל אלומיניום מייצרת ומתקינה חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים.</p>
           <p>החברה מלווה בעלי בתים, קבלנים ויזמים בייעוץ מקצועי ובתיאום עם אדריכלים ובעלי המקצוע בפרויקט.</p>
         </div>
-        <img className="about-team" src={asset('media/site/about-installers.webp')} width={aboutInstallation.width}
+        <img className="about-team" src={asset(aboutInstallation.image)} width={aboutInstallation.width}
           height={aboutInstallation.height} alt={aboutInstallation.alt} fetchPriority="high" />
       </section>
       <section className="section about-method" aria-labelledby="about-production-title">
