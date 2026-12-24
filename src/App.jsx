@@ -509,9 +509,6 @@ function HomePage() {
           <p>להצעת מחיר אפשר לשלוח תוכנית או מפרט אלומיניום. בשלב התכנון הראשוני ניתן לתאם פגישת ייעוץ.</p>
           <a className="ed-line" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
         </div>
-        <figure>
-          <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 42vw" />
-        </figure>
       </section>
     </>
   )
@@ -836,18 +833,6 @@ function ProjectDetailPage({ project }) {
   )
 }
 
-const aboutWorkPhotos = [
-  {
-    image: 'media/site/aluminum-production-equipment.webp',
-    mediumImage: 'media/site/aluminum-production-equipment-720.webp',
-    width: 1402,
-    height: 1071,
-    title: 'עיבוד אלומיניום',
-    alt: 'מכבש לעיבוד אלומיניום עם מיגון צהוב',
-  },
-  { ...aboutInstallation, title: 'התקנת ויטרינות בהרצליה' },
-]
-
 const aboutSteps = [
   { title: 'בדיקת המפרט והצעת מחיר', text: 'בדיקת התאמת המערכות לתוכניות, למידות ולמפרט, ופירוט היקף העבודה בהצעת המחיר. לפי הצורך מתאמים את הפרטים עם צוות התכנון.' },
   { title: 'מדידה ותיאום', text: 'מאמתים מידות בשטח ומתאמים את ההכנות לפני הייצור.' },
@@ -858,26 +843,34 @@ function AboutPage() {
   return (
     <>
       <section className="editorial-intro about-intro">
-        <h1>אודותינו</h1>
-        <p>אשבל אלומיניום מייצרת ומתקינה חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים.</p>
-        <p>החברה מלווה בעלי בתים, קבלנים ויזמים בייעוץ מקצועי ובתיאום עם אדריכלים ובעלי המקצוע בפרויקט.</p>
+        <div className="about-lead">
+          <h1>אודותינו</h1>
+          <p>אשבל אלומיניום מייצרת ומתקינה חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים.</p>
+        </div>
+        <img className="about-team" src={asset(aboutInstallation.image)} width={aboutInstallation.width}
+          height={aboutInstallation.height} alt={aboutInstallation.alt} fetchPriority="high" />
+        <div className="about-more">
+          <p>החברה מלווה בעלי בתים, קבלנים ויזמים בייעוץ מקצועי ובתיאום עם אדריכלים ובעלי המקצוע בפרויקט.</p>
+          <a className="text-link about-detail-link" href={caseHref(projectCases[2])}>לפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a>
+        </div>
       </section>
       <section className="section about-method" aria-labelledby="about-production-title">
-        <h2 id="about-production-title">מהתוכנית עד המסירה</h2>
-        <ol className="about-method-steps">
-          {aboutSteps.map(({ title, text }, index) => (
-            <li key={title}>
-              <span className="about-step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <div><h3>{title}</h3><p>{text}</p></div>
-            </li>
-          ))}
-        </ol>
-        <a className="text-link about-detail-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
-      </section>
-      <section className="section about-gallery" aria-labelledby="about-gallery-title">
-        <h2 id="about-gallery-title">ייצור והתקנה</h2>
-        <ProjectCarousel items={aboutWorkPhotos} label="ייצור והתקנה" captions="titles" />
-        <a className="text-link about-detail-link" href={caseHref(projectCases[2])}>לפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a>
+        <div>
+          <h2 id="about-production-title">מהתוכנית עד המסירה</h2>
+          <ol className="about-method-steps">
+            {aboutSteps.map(({ title, text }, index) => (
+              <li key={title}>
+                <span className="about-step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <div><h3>{title}</h3><p>{text}</p></div>
+              </li>
+            ))}
+          </ol>
+          <a className="text-link about-detail-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
+        </div>
+        <img className="about-press" src={asset('media/site/aluminum-production-equipment.webp')}
+          srcSet={`${asset('media/site/aluminum-production-equipment-720.webp')} 720w, ${asset('media/site/aluminum-production-equipment.webp')} 1402w`}
+          sizes="(max-width: 760px) 92vw, (max-width: 1200px) 42vw, 500px"
+          width="1402" height="1071" alt="מבלט לעיבוד פרופילי אלומיניום במפעל" loading="lazy" />
       </section>
       <ContactCta />
     </>

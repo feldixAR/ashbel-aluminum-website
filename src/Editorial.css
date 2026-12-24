@@ -321,29 +321,24 @@
 
 /* Home: pair one process explanation with the actual installation. */
 .ed-home-approach {
-  grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
-  column-gap: clamp(24px, 6vw, 96px);
+  display: block;
   align-items: center;
   margin-inline: auto;
   max-width: 94rem;
   padding: clamp(48px, 6vw, 92px) var(--margin);
   background: transparent;
 }
-.ed-home-approach .ed-info { padding: 0; }
+.ed-home-approach .ed-info { padding: 0; text-align: center; }
 .ed-home-approach .ed-info h2 {
   font-size: clamp(1.8rem, 3.1vw, 3.1rem);
   line-height: 1.15;
   margin-bottom: 14px;
 }
-.ed-home-approach .ed-info p { max-width: 43ch; color: var(--copy); font-weight: 400; }
+.ed-home-approach .ed-info p { margin-inline: auto; max-width: 58ch; color: var(--copy); font-weight: 400; }
 .ed-home-approach .ed-line { display: inline-flex; align-items: center; gap: .45rem; margin-block-start: 18px; }
 .ed-home-approach .ed-line svg { width: 1rem; height: 1rem; }
-.ed-home-approach figure { margin: 0; min-width: 0; }
-.ed-home-approach figure img { aspect-ratio: auto; width: min(100%, 340px); max-height: none; height: auto; margin-inline: auto; object-fit: contain; }
-.ed-home-approach figcaption { color: var(--copy); font-size: .86rem; margin-block-start: 8px; }
 @media (max-width: 760px) {
   .ed-home-approach { padding-block: 36px 38px; }
-  .ed-home-approach figure { margin-block-start: 22px; }
 }
 
 
@@ -903,26 +898,29 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 }
 .a11y-strong-contrast .ed-head:not(.ed-overlay) { background: #181818; }
 
-/* About: a compact work sequence and a clickable gallery of actual work. */
-.about-intro.editorial-intro {
-  max-width: 75rem;
-  padding-block: clamp(1.7rem,4vw,3.6rem) clamp(1rem,2.8vw,2.3rem);
-}
-.about-intro p + p { margin-block-start: .5rem; }
-.about-method.section,.about-gallery.section {
+/* Keep both photographs in the reading flow, alongside their own text. */
+.about-intro.editorial-intro, .about-method.section {
   width: min(100%,75rem);
   margin-inline: auto;
-  padding: clamp(1rem,2.8vw,2.5rem) clamp(1rem,4vw,3.5rem);
+  padding-block: clamp(1.5rem,3vw,3rem);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,.88fr);
+  gap: 1rem clamp(2rem,6vw,5rem);
+  align-items: center;
 }
-.about-method > h2,.about-gallery > h2 {
-  margin: 0 0 .85rem;
-  font-size: clamp(1.4rem,1.06rem + 1.35vw,2.25rem);
-  line-height: 1.18;
-}
-.about-method-steps {
-  list-style: none; padding: 0; margin: 0;
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem;
-}
+.about-intro.editorial-intro { grid-template-areas: "lead team" "more team"; }
+.about-lead { grid-area: lead; align-self: end; }
+.about-more { grid-area: more; align-self: start; }
+.about-team { grid-area: team; width: min(100%, 22rem); justify-self: center; }
+.about-team,.about-press { display: block; height: auto; border-radius: 4px; }
+.about-press { width: 100%; grid-area: press; }
+.about-method.section { grid-template-areas: "press steps"; border-top: 1px solid var(--line); }
+.about-method > div { grid-area: steps; }
+.reference-sketch .about-intro.editorial-intro :is(h1,p) { text-align: start; margin-inline: 0; }
+.reference-sketch .about-intro.editorial-intro p { font-size: clamp(1.06rem,1.5vw,1.32rem); }
+.about-more a { margin-block-start: .7rem; }
+#about-production-title { margin: 0 0 .85rem; font-size: clamp(1.4rem,1.06rem + 1.35vw,2.25rem); line-height: 1.18; }
+.about-method-steps { list-style: none; padding: 0; margin: 0; }
 .about-method-steps li {
   display: grid; grid-template-columns: 1.6rem minmax(0,1fr); align-items: start;
   gap: .55rem; border-block-start: 1px solid var(--line); padding-block: .75rem .35rem;
@@ -933,16 +931,9 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 .about-detail-link { display: inline-flex; min-height: 44px; align-items: center; gap: .3rem; color: var(--brand-accent); }
 .about-detail-link:visited { color: var(--brand-accent); }
 .about-detail-link svg { width: 1rem; height: 1rem; }
-.about-gallery-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.65rem,2vw,1.45rem); }
-.about-gallery-grid figure { min-width: 0; margin: 0; }
-.about-gallery-grid .ed-photo-tile { overflow: hidden; border-radius: 4px; background: var(--surface-muted); }
-.about-gallery-grid .ed-photo-tile > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
-.about-gallery-grid figcaption { margin-block-start: .32rem; font-size: .9rem; color: var(--copy); }
-.about-gallery-grid .ed-photo-mark { width: 28px; height: 28px; }
-.about-gallery-grid .ed-photo-mark svg { width: 14px; height: 14px; }
-.about-gallery + .contact-cta { padding-block-start: .8rem; }
 @media (max-width: 760px) {
-  .about-method-steps { grid-template-columns: 1fr; gap: .35rem; }
+  .about-intro.editorial-intro { grid-template-areas: "lead" "team" "more"; grid-template-columns: minmax(0,1fr); }
+  .about-method.section { grid-template-areas: "steps" "press"; grid-template-columns: minmax(0,1fr); }
   .about-method-steps li { padding-block-start: .55rem; }
 }
 
