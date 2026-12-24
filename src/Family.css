@@ -287,3 +287,15 @@
  .af-card-list .af-expanded-row .af-grid{grid-template-areas:"copy" "art" "details";grid-template-rows:auto}
  .af-card-list .af-expanded-row .af-grid--with-renders{grid-template-areas:"copy" "art" "details" "gallery";grid-template-rows:auto}
 }
+
+/* Keep disclosure thumbnails at a consistent height across cards. */
+.af-card-list{align-items:stretch}
+.af-page .af-disclosure>.af-disclosure-summary{min-height:138px}
+.af-disclosure-visual{min-height:0;height:138px;align-self:center}
+.af-disclosure-visual img,.af-disclosure-visual svg{max-height:138px;height:100%}
+@media(min-width:820px){
+ .af-page .af-disclosure>.af-disclosure-summary{min-height:168px}
+ .af-disclosure-visual{height:168px}
+ .af-disclosure-visual img,.af-disclosure-visual svg{max-height:168px}
+ .af-disclosure:not([open])>.af-disclosure-summary{height:100%}
+}
