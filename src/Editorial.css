@@ -1401,10 +1401,10 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 
 /* Neutral smoked glass on internal pages and on scrolling a photo hero. */
 .ed-head:not(.ed-overlay), .ed-head.ed-head-docked {
-  background: rgb(25 25 25 / .64);
-  border-block-end-color: rgb(255 255 255 / .30);
-  -webkit-backdrop-filter: blur(16px) saturate(65%);
-  backdrop-filter: blur(16px) saturate(65%);
+  background: rgb(0 0 0 / .54);
+  border-block-end-color: rgb(255 255 255 / .24);
+  -webkit-backdrop-filter: blur(22px) saturate(50%);
+  backdrop-filter: blur(22px) saturate(50%);
 }
 .a11y-strong-contrast .ed-head:not(.ed-overlay),
 .a11y-strong-contrast .ed-head.ed-head-docked { background: #181818; }
