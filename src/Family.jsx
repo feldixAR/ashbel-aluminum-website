@@ -172,6 +172,14 @@ function WindowVariants4300() {
   </div>
 }
 
+// A single photograph needs no caption when the product heading already identifies it.
+const redundantRenderCaptions = new Set([
+  '1400-windows.webp', '2600-vitrines.webp', '4500-doors.webp', '5400-windows.webp',
+  '5800-doors.webp', '7300-windows-mocha.webp', '7300-vitrines-mocha.webp',
+  '7600-vitrines-terrace.webp', '7800-vitrines.webp', '7800-windows.webp',
+  '9400-vitrines.webp', '9400-windows.webp',
+])
+
 function SeriesCard({ n, alias, kind, level = 2 }) {
   const spec = cardspec(n,kind)
   const Heading = 'h'+level
@@ -197,7 +205,7 @@ function SeriesCard({ n, alias, kind, level = 2 }) {
       {renders.length > 0 && <div className="af-render-stack">
         {renders.length > 1 ? <ProjectCarousel items={renders.map(([file, label, , width, height]) => ({ image: 'media/catalog/' + file, title: label, alt: label, width, height }))} label={`תמונות סדרה ${n}`} captions="titles" /> : renders.map(([file, label, , width, height]) => <figure className="af-render" key={file}>
           <img src={'/media/catalog/'+file} alt={label} width={width} height={height} loading="lazy" decoding="async" />
-          <figcaption>{label}</figcaption>
+          {!redundantRenderCaptions.has(file) && <figcaption>{label}</figcaption>}
         </figure>)}
       </div>}
     </div>

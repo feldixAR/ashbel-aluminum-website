@@ -41,7 +41,7 @@ export function ProjectCarousel({ items, label, captions, showcase = true }) {
           move(event.key === 'ArrowLeft' ? 1 : -1)
         }}>
         {items.map((item) => {
-          const caption = (captions === 'gallery' ? (item.galleryCaption || item.title) : captions === 'details' ? (item.detailCaption || item.title) : captions === 'titles' ? item.title : null) || item.alt || ''
+          const caption = captions === 'gallery' ? (item.galleryCaption ?? item.title ?? '') : captions === 'details' ? (item.detailCaption ?? item.title ?? '') : captions === 'titles' ? (item.title ?? '') : ''
           const photo = <ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" />
           const displayed = item.rotateLeft ? <div className="ash-album-rotated">{photo}</div> : photo
           const colors = item.galleryTone || []
@@ -50,7 +50,7 @@ export function ProjectCarousel({ items, label, captions, showcase = true }) {
               <ProjectPhoto item={item} sizes="(max-width: 760px) 92vw, 850px" decorative />
               {displayed}
             </div> : displayed}
-            <figcaption className="project-opening-caption">{caption}</figcaption>
+            {caption && <figcaption className="project-opening-caption">{caption}</figcaption>}
           </figure>
         })}
       </div>
