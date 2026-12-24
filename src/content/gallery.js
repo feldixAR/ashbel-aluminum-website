@@ -57,8 +57,8 @@ export const herzliyaRenovationProject = {
     ['bathroom-windows', 1100, 1440, 'חלונות צרים בחדר הרחצה', 'שני חלונות צרים עם מסגרות כהות בחדר רחצה במהלך שיפוץ', 'שני חלונות אנכיים בחדר הרחצה'],
     ]),
     {"image": "media/site/herzliya-installers-interior.jpg", "width": 864, "height": 1152, "title": "התקנת ויטרינה", "alt": "שני מתקינים עובדים על משקוף ויטרינה בבית בהרצליה"},
-    {"image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02.jpg", "width": 1800, "height": 1125, "title": "ויטרינה מהחלל המרכזי", "alt": "ויטרינה רחבה לחצר במבט מתוך הבית במהלך השיפוץ"},
-    {"image": "media/projects/herzliya-pituach/herzliya-pituach-horizontal-window-06.jpg", "width": 1600, "height": 1000, "title": "חלונות אופקיים", "alt": "חלון אופקי במסגרות כהות לצד חלון נוסף במהלך השיפוץ", "detailCaption": "חלון אופקי רחב במסגרות כהות"},
+    {"image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02-light.webp", "width": 1586, "height": 992, "title": "ויטרינה מהחלל המרכזי", "alt": "ויטרינה רחבה לחצר במבט מתוך הבית במהלך השיפוץ"},
+    {"image": "media/projects/herzliya-pituach/herzliya-pituach-horizontal-window-06-light.webp", "width": 1586, "height": 992, "title": "חלונות אופקיים", "alt": "חלון אופקי במסגרות כהות לצד חלון נוסף במהלך השיפוץ", "detailCaption": "חלון אופקי רחב במסגרות כהות"},
     {"image": "media/site/herzliya-updated-shutters-room.jpg", "width": 1586, "height": 992, "title": "חלונות ותריסים מתוך הבית", "alt": "חלונות וויטרינה עם תריסים בחדר במהלך השיפוץ"},
     {"image": "media/site/herzliya-frosted-window.jpg", "width": 1079, "height": 1457, "title": "חלון עם זכוכית חלבית", "alt": "חלון פתוח עם זכוכית חלבית בחדר רחצה"},
     {"image": "media/site/herzliya-side-sliding-vitrine.jpg", "width": 1122, "height": 1402, "title": "ויטרינת הזזה", "alt": "ויטרינת הזזה חומה במבט מבחוץ"},
@@ -189,7 +189,7 @@ export const galleryItems = [
     "showOnHome": false
   },
   {
-    "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02.jpg",
+    "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02-light.webp",
     "alt": "ויטרינת אלומיניום כהה בחלל בית פרטי בשיפוץ",
     "title": "ויטרינות בבית פרטי בשיפוץ",
     "category": "מודרני",
@@ -234,7 +234,7 @@ export const galleryItems = [
     "showOnHome": false
   },
   {
-    "image": "media/projects/herzliya-pituach/herzliya-pituach-horizontal-window-06.jpg",
+    "image": "media/projects/herzliya-pituach/herzliya-pituach-horizontal-window-06-light.webp",
     "alt": "חלון אלומיניום אופקי כהה בחדר בבית פרטי בשיפוץ",
     "title": "חלון אופקי לפי מידה",
     "category": "מודרני",

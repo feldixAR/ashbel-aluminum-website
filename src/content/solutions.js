@@ -61,7 +61,7 @@ const catalog = [
     "legacySlugs": [],
     "gallery": [
       {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02.jpg",
+        "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02-light.webp",
         "alt": "ויטרינת אלומיניום כהה בחלל בית פרטי בשיפוץ",
         "title": "ויטרינה רחבה בבית בשיפוץ",
         "order": 1
@@ -73,7 +73,7 @@ const catalog = [
         "order": 2
       },
       {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-horizontal-window-06.jpg",
+        "image": "media/projects/herzliya-pituach/herzliya-pituach-horizontal-window-06-light.webp",
         "alt": "חלון אלומיניום אופקי כהה בחדר בבית פרטי בשיפוץ",
         "title": "חלון אופקי לפי מידה",
         "order": 3
