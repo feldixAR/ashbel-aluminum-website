@@ -833,7 +833,7 @@ function AboutPage() {
           <p>אשבל אלומיניום מייצרת ומתקינה חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים.</p>
           <p>החברה מלווה בעלי בתים, קבלנים ויזמים בייעוץ מקצועי ובתיאום עם אדריכלים ובעלי המקצוע בפרויקט.</p>
         </div>
-        <img className="about-team" src={asset('media/site/about-installers.webp')} width={aboutInstallation.width}
+        <img className="about-team" src={asset(aboutInstallation.image)} width={aboutInstallation.width}
           height={aboutInstallation.height} alt={aboutInstallation.alt} fetchPriority="high" />
       </section>
       <section className="section about-method" aria-labelledby="about-production-title">
