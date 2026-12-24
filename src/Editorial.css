@@ -1399,15 +1399,40 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 .a11y-strong-contrast .ash-album-showcase { border-color: #111; background: #fff; }
 .a11y-strong-contrast .ash-album-showcase .ash-album-controls button { border-color: #111; color: #111; }
 
-/* Neutral smoked glass on internal pages and on scrolling a photo hero. */
+/* Almost clear, neutral frosted glass; keep the original overlay over the unscrolled hero. */
 .ed-head:not(.ed-overlay), .ed-head.ed-head-docked {
-  background: rgb(0 0 0 / .54);
-  border-block-end-color: rgb(255 255 255 / .24);
-  -webkit-backdrop-filter: blur(22px) saturate(50%);
-  backdrop-filter: blur(22px) saturate(50%);
+  color: #262628;
+  background: rgb(45 45 45 / .10);
+  border-block-end-color: rgb(38 38 40 / .12);
+  -webkit-backdrop-filter: blur(18px) saturate(60%);
+  backdrop-filter: blur(18px) saturate(60%);
 }
-.a11y-strong-contrast .ed-head:not(.ed-overlay),
-.a11y-strong-contrast .ed-head.ed-head-docked { background: #181818; }
+:is(.ed-head:not(.ed-overlay), .ed-head.ed-head-docked) > .ed-brand,
+:is(.ed-head:not(.ed-overlay), .ed-head.ed-head-docked) > .ed-desktop-nav a,
+:is(.ed-head:not(.ed-overlay), .ed-head.ed-head-docked) .ed-headcontact {
+  text-shadow: 0 0 2px #fff, 0 0 7px rgb(255 255 255 / .65);
+}
+:is(.ed-head:not(.ed-overlay), .ed-head.ed-head-docked) > .ed-brand img {
+  filter: url(#ashbel-mark-ink) drop-shadow(0 0 1px #fff) !important;
+}
+:is(.ed-head:not(.ed-overlay), .ed-head.ed-head-docked) :is(.ed-menu-btn, .ed-access-button) {
+  color: inherit;
+  border-color: transparent;
+}
+:is(.ed-head:not(.ed-overlay), .ed-head.ed-head-docked) :is(.ed-menu-btn, .ed-access-button, .ed-headcontact) svg {
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px rgb(255 255 255 / .65));
+}
+.ed-head.ed-head-docked::after { border-block-end-color: rgb(38 38 40 / .12); }
+.a11y-strong-contrast :is(.ed-head:not(.ed-overlay), .ed-head.ed-head-docked) {
+  color: #fff;
+  background: #181818;
+}
+.a11y-strong-contrast :is(.ed-head:not(.ed-overlay), .ed-head.ed-head-docked) > .ed-brand img {
+  filter: url(#ashbel-mark-light) !important;
+}
+.a11y-strong-contrast :is(.ed-head:not(.ed-overlay), .ed-head.ed-head-docked) :is(.ed-brand, .ed-desktop-nav a, .ed-headcontact) { text-shadow: none; }
+.a11y-strong-contrast :is(.ed-head:not(.ed-overlay), .ed-head.ed-head-docked) :is(.ed-menu-btn, .ed-access-button, .ed-headcontact) svg { filter: none; }
+.a11y-strong-contrast :is(.ed-head:not(.ed-overlay), .ed-head.ed-head-docked) .ed-access-button { border-color: currentColor; }
 
 .ash-album-showcase:not(:has(.ash-album-controls)) figcaption { padding-inline: .8rem; }
 .af-render-stack > .ash-album-showcase { grid-column: 1 / -1; }
