@@ -18,7 +18,7 @@ function projectPhotos(folder, photos) {
 export const petahTikvaProject = {
   title: 'בית פרטי בפתח תקווה',
   text: 'בית בסגנון מודרני, עם חלונות אלומיניום בגוון כהה ומערכות הצללה המשתלבות בקווים הנקיים של החלל.',
-  photos: projectPhotos('petah-tikva', [
+  photos: projectPhotos('petah-tikva-daylight', [
     ['living-dining', 1184, 848, 'חלונות בסלון ובפינת האוכל', 'סלון, פינת אוכל ומטבח בחלל פתוח עם חלונות בעלי מסגרות כהות'],
     ['kitchen-overview', 1152, 864, 'המטבח מזווית רחבה', 'מטבח עם אי וחלונות במסגרות כהות לאורך משטח העבודה'],
     ['dining', 1152, 884, 'חלונות ליד פינת האוכל', 'פינת אוכל לצד חלון עם מסגרת כהה ופתח רחב מאחורי וילון'],

@@ -319,7 +319,7 @@ export const combinedModern = {
   displayTitle: 'מודרני',
   text: 'סדרות באוהאוס וסדרות מינימליסטיות לחלונות, דלתות וויטרינות אלומיניום. השוו בין שני הסגנונות בדף אחד.',
   seoTitle: 'סגנון מודרני: באוהאוס ומינימליסטי | אשבל אלומיניום',
-  image: 'media/projects/petah-tikva/double-height-living.webp',
+  image: 'media/projects/petah-tikva-daylight/double-height-living.webp',
   alt: 'חלונות גבוהים בפרויקט בית פרטי בפתח תקווה',
   includes: ['סדרות באוהאוס', 'סדרות מינימליסטיות'],
   checks: ['מידות הפתח וסוג הפתיחה', 'חלוקת הכנפיים וסוג הזכוכית'],
