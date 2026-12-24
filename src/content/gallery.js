@@ -56,7 +56,6 @@ export const herzliyaRenovationProject = {
     { image: 'media/projects/herzliya-renovation/graphite-exterior-vitrine.jpg', width: 1216, height: 826, title: 'ויטרינה עם ארגז תריס חיצוני', alt: 'ויטרינה רחבה וארגז תריס חיצוני בגוון גרפיט' },
     { image: 'media/projects/herzliya-renovation/graphite-side-vitrine.jpg', width: 895, height: 1120, title: 'ויטרינת הזזה', alt: 'ויטרינת הזזה בגוון גרפיט במבט מבחוץ' },
     { image: 'media/projects/herzliya-renovation/graphite-shutter.jpg', width: 1222, height: 799, title: 'תריס גלילה בחזית', alt: 'תריס גלילה בגוון גרפיט עם ארגז חיצוני' },
-    { image: 'media/projects/herzliya-renovation/graphite-installers.jpg', width: 864, height: 1152, title: 'התקנת ויטרינה', alt: 'שני מתקינים עובדים על משקוף ויטרינה בבית בהרצליה' },
   ],
 }
 
