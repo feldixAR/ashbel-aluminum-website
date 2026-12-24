@@ -404,7 +404,7 @@ const productThumbnails = {
   doors: 'media/projects/ribbed-glass-door.webp',
   shading: 'media/projects/standalone/roller-shutter-recessed-stone.webp',
   outdoor: 'media/site/laundry-screen-thumbnail.webp',
-  factory: 'media/site/aluminum-production-equipment-720.webp',
+  factory: 'media/site/contractor-plan-example.webp',
 }
 
 const homeProductTiles = [
@@ -541,7 +541,7 @@ const catalogAlt = {
   doors: 'דלת מזוגגת במסגרת כהה',
   shading: 'תריס גלילה במפתח גבוה בחזית אבן',
   outdoor: 'מסתור כביסה עם שלבים אופקיים',
-  factory: 'מבלט לעיבוד פרופילי אלומיניום במפעל',
+  factory: 'תוכנית אדריכלית לדוגמה לבדיקת פתחים ומפרט אלומיניום',
 }
 
 function SystemsPage() {
@@ -571,7 +571,7 @@ function SystemsPage() {
               </article>
             })}
             {factory && <article className="catalog-product catalog-factory" id="factory">
-              <img className="catalog-product-photo" src={asset(productThumbnails.factory)} alt={catalogAlt.factory} width="720" height="550" loading="lazy" />
+              <img className="catalog-product-photo" src={asset(productThumbnails.factory)} alt={catalogAlt.factory} width="1048" height="1665" loading="lazy" />
               <div className="catalog-product-text"><h3>{factory.title}</h3><p>{factory.text}</p><a className="catalog-primary" href={href(`${routes.systems}/${factory.slug}`)}>לייצור וביצוע <ArrowLeft aria-hidden="true" /></a></div>
             </article>}
           </div>
