@@ -766,7 +766,7 @@ function ProjectsPage() {
     'grid-glazing-corner.webp',
     'balcony-door-with-side-window.webp',
     'wide-white-window-garden.webp',
-    'tall-window-balcony.webp',
+    'tall-window-balcony-mocha.webp',
     'window-lower-fixed-panel.webp',
     'home-step-04-tilt-window.webp',
     'geometric-door-frosted.jpg',
