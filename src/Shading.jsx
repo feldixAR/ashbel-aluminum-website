@@ -59,6 +59,7 @@ const systems = [
     sources: [['תריסי רפפה 1200 ו־1300', source.louvers]],
     diagram: '03-louver',
     diagramAlt: 'תריס רפפה בכנפי הזזה ובכנפי ציר וחתך שלבים במצב פתוח וסגור',
+    photo: { image: 'media/projects/herzliya-renovation/graphite-louver.jpg', width: 864, height: 1152, alt: 'תריס רפפה' },
   },
   {
     id: 'external-blinds',
