@@ -789,9 +789,8 @@ function ProjectsPage() {
       <section className="editorial-intro">
         <h1>עבודות לדוגמה</h1>
       </section>
-      <section className="section section-light product-examples" aria-label="גלריית עבודות לדוגמה">
-        <SectionTitle title="חלונות, ויטרינות ודלתות" align="start" />
-        <p className="muted">חלונות, ויטרינות, דלתות ותריסים בסגנונות שונים.</p>
+      <section className="section section-light product-examples ed-portfolio-gallery" aria-labelledby="portfolio-gallery-title">
+        <h2 id="portfolio-gallery-title">חלונות, ויטרינות, דלתות ותריסים</h2>
         <ProjectCarousel items={items} label="כל תמונות העבודות לדוגמה" captions="gallery" showcase />
       </section>
       <div className="section portfolio-cases">

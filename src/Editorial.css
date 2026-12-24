@@ -836,7 +836,7 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
   font-size: clamp(1.32rem, 1.08rem + 1vw, 2.06rem);
   line-height: 1.2;
 }
-.site-shell main :is(.ed-case-head,.catalog-product,.series-record,.ed-standalone-group) :is(h2,h3) {
+.site-shell main :is(.ed-case-head,.catalog-product,.series-record,.ed-standalone-group,.ed-portfolio-gallery) :is(h2,h3) {
   font-size: clamp(1.14rem, 1rem + .62vw, 1.55rem);
   line-height: 1.25;
 }
@@ -1401,7 +1401,7 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 
 /* Neutral smoked glass on internal pages and on scrolling a photo hero. */
 .ed-head:not(.ed-overlay), .ed-head.ed-head-docked {
-  background: rgb(37 37 38 / .76);
+  background: rgb(25 25 25 / .64);
   border-block-end-color: rgb(255 255 255 / .30);
   -webkit-backdrop-filter: blur(16px) saturate(65%);
   backdrop-filter: blur(16px) saturate(65%);
@@ -1429,3 +1429,6 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 @media (max-width: 760px) {
   .factory-project-photo img { aspect-ratio: 4 / 3; }
 }
+
+/* Match the portfolio gallery heading to the house card titles. */
+.ed-portfolio-gallery > h2 { text-align: start; margin: 0 0 .8rem; color: var(--ink); }
