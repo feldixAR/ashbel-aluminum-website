@@ -249,3 +249,8 @@
   .af-intro + .af-category > header .af-group-heading { padding-block-start: 1.1rem; }
 }
 .af-page > .af-more > .af-links:last-child { margin-block-end: 0; }
+
+/* Technical illustrations of shading systems use the same editorial grid. */
+.af-grid .af-shading-diagram{padding:0;background:transparent;width:100%;max-width:none}
+.af-shading-diagram picture,.af-shading-diagram img{display:block;width:100%;height:auto}
+@media(max-width:640px){.af-shading-diagram img{width:100%;height:auto}}
