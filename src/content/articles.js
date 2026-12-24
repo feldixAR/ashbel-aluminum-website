@@ -70,7 +70,7 @@ export const articles = [
     "title": "תריס גלילה ידני או חשמלי",
     "readTime": "2 דקות קריאה",
     "description": "ההבדל באופן ההפעלה וההכנות הנדרשות.",
-    "image": "media/projects/herzliya-renovation/exterior-shutter-box.webp",
+    "image": "media/projects/herzliya-renovation/graphite-exterior-vitrine.jpg",
     "alt": "ויטרינה עם ארגז תריס חיצוני בבית בשיפוץ בהרצליה",
     "related": [
       "בונים-בית-פרטי-כך-תשלבו-את-כל-פתרונות-האלומיניום-בחבילה-אחת-וחסכונית",

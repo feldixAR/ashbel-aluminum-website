@@ -61,14 +61,14 @@ const catalog = [
     "legacySlugs": [],
     "gallery": [
       {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-interior-vitrine-02-light.webp",
+        "image": "media/projects/herzliya-renovation/graphite-interior-vitrine.jpg",
         "alt": "ויטרינת אלומיניום כהה בחלל בית פרטי בשיפוץ",
         "title": "ויטרינה רחבה בבית בשיפוץ",
         "order": 1
       },
       {
-        "image": "media/projects/herzliya-pituach/herzliya-pituach-vitrine-shutters-03.jpg",
-        "alt": "ויטרינת אלומיניום ותריסים חומים בחזית בית פרטי",
+        "image": "media/projects/herzliya-renovation/graphite-exterior-vitrine.jpg",
+        "alt": "ויטרינת אלומיניום ותריסים בגוון גרפיט בחזית בית פרטי",
         "title": "ויטרינה עם תריס חיצוני",
         "order": 2
       },
@@ -411,8 +411,8 @@ export const processSteps = [
   {
     title: 'התקנה ומסירה',
     text: 'לאחר ההתקנה בודקים את פעולת המערכות ואת הגימור. באספקה בלבד, המערכות נמסרות לפי המפרט שאושר.',
-    image: 'media/site/herzliya-installers-interior.jpg',
-    alt: 'התקנת ויטרינות בהרצליה',
+    image: 'media/projects/sharon-private-home/kitchen-window-door.webp',
+    alt: 'חלון מטבח ודלת יציאה בגוון בהיר',
     order: 5,
   },
 ]

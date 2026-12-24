@@ -39,7 +39,7 @@ const { processSteps, solutions } = catalog
 const quoteHref = `${href(routes.contact)}#quote-or-consultation`
 
 const aboutInstallation = {
-  image: 'media/site/herzliya-installers-interior.jpg',
+  image: 'media/projects/herzliya-renovation/graphite-installers.jpg',
   width: 864,
   height: 1152,
   alt: 'צוות אשבל בזמן התקנת ויטרינות אלומיניום בבית בהרצליה',
@@ -512,8 +512,7 @@ function ProcessSection() {
         ))}
       </ol>
       <figure className="process-flow-photo">
-        <ProjectPhoto item={aboutInstallation} sizes="(max-width: 760px) calc(100vw - 2rem), 40vw" />
-        <figcaption><a className="about-detail-link" href={caseHref(projectCases[2])}>לפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a></figcaption>
+        <ProjectPhoto item={sharonPrivateHomeProject.photos[1]} sizes="(max-width: 760px) calc(100vw - 2rem), 40vw" />
       </figure>
     </section>
   )
