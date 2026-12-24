@@ -613,7 +613,6 @@ function ProductPage({ solution }) {
   const isEnvelopePage = solution.id === 'envelope'
   const servicePhotos = isFactoryPage ? [
     { image: 'media/site/aluminum-production-equipment.webp', width: 1402, height: 1071, alt: 'מבלט לעיבוד פרופילי אלומיניום במפעל' },
-    aboutInstallation,
   ] : isEnvelopePage ? [
     { image: 'media/site/laundry-screen.webp', mediumImage: 'media/site/laundry-screen-640.webp', width: 1448, height: 1086, alt: 'מסתור כביסה מאלומיניום עם שלבים אופקיים' },
   ] : []
