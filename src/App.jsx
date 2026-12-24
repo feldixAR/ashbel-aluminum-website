@@ -429,15 +429,17 @@ function HomeProductBands() {
         </a>
       </li>)}
     </ul>
-    <div className="ed-wrap home-product-all"><a href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a></div>
+    <div className="ed-wrap home-product-all home-product-links"><a href={href(routes.systems)}>כל המוצרים <ArrowLeft aria-hidden="true" /></a><a href={href(`${routes.systems}/${catalog.factoryLink.slug}`)}>ייצור וביצוע לקבלנים וליזמים <ArrowLeft aria-hidden="true" /></a></div>
   </section>
 }
 
 function HomePage() {
-  const [selected, setSelected] = useState(0)
-  const project = featuredCases[selected]
-  const featureIndex = project.id === 'petah-tikva' ? 2 : 0
   const hero = sharonPrivateHomeProject.photos.find(photo => photo.image.endsWith('/living-vitrine.webp'))
+  const homeSteps = [
+    { title: 'בדיקת התוכניות והמפרט', text: 'מתאימים את מערכות האלומיניום למידות הפתחים, לסוגי הפתיחה ולשימוש המתוכנן.' },
+    { title: 'תיאום, מדידה וייצור', text: 'מתאמים את ההכנות בשטח, מאמתים מידות ומייצרים לפי המפרט שאושר.' },
+    { title: 'התקנה ומסירה', text: 'מתאמים את העבודה באתר ובודקים את התפעול ואת הגימור במסירה.' },
+  ]
 
   return (
     <>
@@ -449,31 +451,45 @@ function HomePage() {
         </picture>
         <div className="ed-hero-inner">
           <h1><span>מערכות אלומיניום</span>{' '}<span>לבתים פרטיים ולבנייני מגורים</span></h1>
+          <a className="home-hero-next" href="#products">למוצרים <ArrowLeft aria-hidden="true" /></a>
         </div>
       </section>
       <HomeProductBands />
-      <section className="ed-chapter" id="works">
-        <div className="ed-rail">
-          <h2>עבודות לדוגמה</h2>
-          <ol>{featuredCases.map((item, index) => (
-            <li key={item.id}><button type="button" aria-pressed={selected === index} aria-controls="ed-feature" onClick={() => setSelected(index)}>
-              <strong>{item.title}</strong>
-            </button></li>
-          ))}</ol>
-        </div>
-        <div className="ed-feature" id="ed-feature" data-project={project.id}>
-          <ProjectPhoto item={project.photos[featureIndex]} sizes="(max-width: 760px) 100vw, 66vw" />
-          <div className="ed-feature-caption">
-            <span aria-live="polite">{project.title}</span>
-            <a className="ed-feature-link" href={caseHref(project)}>תמונות נוספות <ChevronLeft aria-hidden="true" /></a>
-          </div>
-        </div>
+      <section className="home-journey-section home-projects" id="works" aria-labelledby="home-projects-title">
+        <header className="home-journey-heading">
+          <h2 id="home-projects-title">עבודות לדוגמה</h2>
+          <p>מערכות אלומיניום בסגנונות שונים, כפי שהן משתלבות בבתים.</p>
+        </header>
+        <ul className="home-project-grid">
+          {featuredCases.map(project => <li key={project.id}>
+            <a className="home-project-link" href={caseHref(project)}>
+              <ProjectPhoto item={project.photos[project.id === 'petah-tikva' ? 2 : 0]} sizes="(max-width: 760px) 45vw, (max-width: 1100px) 46vw, 285px" />
+              <span><strong>{project.title}</strong><ChevronLeft aria-hidden="true" /></span>
+            </a>
+          </li>)}
+        </ul>
+        <a className="home-journey-link" href={href(routes.projects)}>לכל העבודות לדוגמה <ArrowLeft aria-hidden="true" /></a>
       </section>
-      <section className="ed-information ed-home-approach" id="about" aria-labelledby="home-approach-title">
-        <div className="ed-info">
+      <section className="home-journey-section home-process" aria-labelledby="home-process-title">
+        <header className="home-journey-heading">
+          <h2 id="home-process-title">איך אנחנו משתלבים בתהליך הבנייה?</h2>
+        </header>
+        <ol className="home-process-steps">
+          {homeSteps.map((step, i) => <li key={step.title}>
+            <span className="home-step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{step.title}</h3><p>{step.text}</p></div>
+          </li>)}
+        </ol>
+        <a className="home-journey-link" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
+      </section>
+      <section className="home-journey-section home-next-step" id="about" aria-labelledby="home-approach-title">
+        <div className="home-journey-heading">
           <h2 id="home-approach-title">הצעת מחיר או פגישת ייעוץ</h2>
           <p>להצעת מחיר אפשר לשלוח תוכנית או מפרט אלומיניום. בשלב התכנון הראשוני ניתן לתאם פגישת ייעוץ.</p>
-          <a className="ed-line" href={href(routes.process)}>לשלבי העבודה <ArrowLeft aria-hidden="true" /></a>
+        </div>
+        <div className="home-next-actions">
+          <WhatsAppLink wide message={whatsappMessages.quote} intent="quote_with_plans" label="שלחו תוכנית או מפרט" />
+          <a className="home-journey-link" href={href(routes.contact)}>לתיאום פגישת ייעוץ <ArrowLeft aria-hidden="true" /></a>
         </div>
       </section>
     </>
