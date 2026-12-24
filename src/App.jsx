@@ -846,13 +846,10 @@ function AboutPage() {
         <div className="about-lead">
           <h1>אודותינו</h1>
           <p>אשבל אלומיניום מייצרת ומתקינה חלונות, ויטרינות, דלתות ותריסים לבתים פרטיים ולבנייני מגורים.</p>
+          <p>החברה מלווה בעלי בתים, קבלנים ויזמים בייעוץ מקצועי ובתיאום עם אדריכלים ובעלי המקצוע בפרויקט.</p>
         </div>
         <img className="about-team" src={asset(aboutInstallation.image)} width={aboutInstallation.width}
           height={aboutInstallation.height} alt={aboutInstallation.alt} fetchPriority="high" />
-        <div className="about-more">
-          <p>החברה מלווה בעלי בתים, קבלנים ויזמים בייעוץ מקצועי ובתיאום עם אדריכלים ובעלי המקצוע בפרויקט.</p>
-          <a className="text-link about-detail-link" href={caseHref(projectCases[2])}>לפרויקט בהרצליה <ArrowLeft aria-hidden="true" /></a>
-        </div>
       </section>
       <section className="section about-method" aria-labelledby="about-production-title">
         <div>
