@@ -1399,12 +1399,12 @@ main :is(.catalog-block,.af-intro,.ed-items,.ed-rail,.article-body,.series-guide
 .a11y-strong-contrast .ash-album-showcase { border-color: #111; background: #fff; }
 .a11y-strong-contrast .ash-album-showcase .ash-album-controls button { border-color: #111; color: #111; }
 
-/* Smoked blue glass on internal pages and on scrolling a photo hero. */
+/* Neutral smoked glass on internal pages and on scrolling a photo hero. */
 .ed-head:not(.ed-overlay), .ed-head.ed-head-docked {
-  background: linear-gradient(110deg, rgb(53 77 89 / .83), rgb(40 59 70 / .86));
-  border-block-end-color: rgb(222 237 241 / .42);
-  -webkit-backdrop-filter: blur(15px) saturate(115%);
-  backdrop-filter: blur(15px) saturate(115%);
+  background: rgb(37 37 38 / .76);
+  border-block-end-color: rgb(255 255 255 / .30);
+  -webkit-backdrop-filter: blur(16px) saturate(65%);
+  backdrop-filter: blur(16px) saturate(65%);
 }
 .a11y-strong-contrast .ed-head:not(.ed-overlay),
 .a11y-strong-contrast .ed-head.ed-head-docked { background: #181818; }
