@@ -450,7 +450,7 @@ const productThumbnails = {
 const homeProductTiles = [
   { title: 'סגנון קלאסי', slug: 'סגנון-מודרני', image: 'media/projects/sage-frame-living-room.webp', width: 1448, height: 1086, position: '50% 43%', presentationTransform: 'perspective(850px) rotateY(-7deg) rotateZ(-2deg) scale(1.09)' },
   { title: 'סגנון כפרי בלגי', slug: 'סגנון-כפרי-בלגי', image: 'media/projects/sharon-private-home/kitchen-window-door.webp', medium: 'media/projects/sharon-private-home/kitchen-window-door-640.webp', width: 1448, height: 1086, position: '50% 34%' },
-  { title: 'סגנון מודרני', slug: catalog.combinedModern.slug, ...stylePhotos['combined-modern'] },
+  { title: 'סגנון מודרני', slug: catalog.combinedModern.slug, image: 'media/site/modern-vitrine-courtyard.jpg', width: 1499, height: 640, position: '78% 50%' },
   { title: 'מערכות הצללה', slug: 'תריסים-ופתרונות-הצללה', image: 'media/projects/petah-tikva-daylight/dining.webp', medium: 'media/projects/petah-tikva-daylight/dining-640.webp', width: 1152, height: 884, position: '46% 50%' },
   { title: 'מסתורי אלומיניום', slug: 'פתרונות-היקפיים-מאלומיניום', image: 'media/site/laundry-screen.webp', medium: 'media/site/laundry-screen-640.webp', width: 1448, height: 1086, position: '50% 48%' },
 ]
