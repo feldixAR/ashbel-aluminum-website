@@ -448,7 +448,7 @@ const productThumbnails = {
 }
 
 const homeProductTiles = [
-  { title: 'סגנון קלאסי', slug: 'סגנון-מודרני', ...stylePhotos.modern },
+  { title: 'סגנון קלאסי', slug: 'סגנון-מודרני', image: 'media/projects/sage-frame-living-room.webp', width: 1448, height: 1086, position: '50% 43%', presentationTransform: 'perspective(850px) rotateY(-7deg) rotateZ(-2deg) scale(1.09)' },
   { title: 'סגנון כפרי בלגי', slug: 'סגנון-כפרי-בלגי', image: 'media/projects/sharon-private-home/kitchen-window-door.webp', medium: 'media/projects/sharon-private-home/kitchen-window-door-640.webp', width: 1448, height: 1086, position: '50% 34%' },
   { title: 'סגנון מודרני', slug: catalog.combinedModern.slug, ...stylePhotos['combined-modern'] },
   { title: 'מערכות הצללה', slug: 'תריסים-ופתרונות-הצללה', image: 'media/projects/petah-tikva-daylight/dining.webp', medium: 'media/projects/petah-tikva-daylight/dining-640.webp', width: 1152, height: 884, position: '46% 50%' },
@@ -462,9 +462,9 @@ function HomeProductBands() {
       <p>חלונות, ויטרינות ודלתות במגוון סגנונות, לצד פתרונות הצללה ומסתורים.</p>
     </header>
     <ul className="home-product-band-list">
-      {homeProductTiles.map(({ title, slug, image, medium, width, height, position }) => <li key={slug}>
+      {homeProductTiles.map(({ title, slug, image, medium, width, height, position, presentationTransform }) => <li key={slug}>
         <a className={'home-product-band' + (image ? '' : ' home-product-band-text')} href={href(routes.systems + '/' + slug)}>
-          {image && <img src={asset(image)} srcSet={medium ? `${asset(medium)} 640w, ${asset(image)} ${width}w` : undefined} sizes={medium ? (slug === 'פתרונות-היקפיים-מאלומיניום' ? '(max-width: 759px) 100vw, (max-width: 1099px) 94vw, min(47vw, 720px)' : '(max-width: 759px) 100vw, (max-width: 1099px) 48vw, min(32vw, 480px)') : undefined} width={width} height={height} style={{ objectPosition: position }} loading="lazy" decoding="async" alt="" />}
+          {image && <img src={asset(image)} srcSet={medium ? `${asset(medium)} 640w, ${asset(image)} ${width}w` : undefined} sizes={medium ? (slug === 'פתרונות-היקפיים-מאלומיניום' ? '(max-width: 759px) 100vw, (max-width: 1099px) 94vw, min(47vw, 720px)' : '(max-width: 759px) 100vw, (max-width: 1099px) 48vw, min(32vw, 480px)') : undefined} width={width} height={height} style={{ objectPosition: position, transform: presentationTransform }} loading="lazy" decoding="async" alt="" />}
           <span className="home-product-band-caption"><strong>{title}</strong><span>לצפייה <ChevronLeft aria-hidden="true" /></span></span>
         </a>
       </li>)}
