@@ -397,7 +397,7 @@ const projectCases = [
   { ...herzliyaRenovationProject, id: 'herzliya', route: `${routes.projects}/בית-בשיפוץ-בהרצליה` },
   { ...sharonPrivateHomeProject, id: 'sharon-private-home', route: `${routes.projects}/בית-פרטי-בשרון` },
 ]
-const featuredCases = [projectCases[1], projectCases[0], projectCases[3], projectCases[2]]
+const featuredCases = [projectCases[3], projectCases[0], projectCases[1], projectCases[2]]
 function standaloneWorkPhotos() {
   const galleryCategories = new Set(['חלונות', 'ויטרינות והזזה', 'דלתות וזכוכית', 'תריסים והצללה'])
   const projectImages = new Set(projectCases.flatMap((project) => project.photos.map((photo) => photo.image)))
