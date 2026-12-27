@@ -512,7 +512,7 @@ function HomePage() {
       </section>
       <section className="home-journey-section home-process" aria-labelledby="home-process-title">
         <header className="home-journey-heading">
-          <h2 id="home-process-title">איך אנחנו משתלבים בתהליך הבנייה?</h2>
+          <h2 id="home-process-title">שלבי העבודה</h2>
         </header>
         <ol className="home-process-steps">
           {homeSteps.map((step, i) => <li key={step.title}>
@@ -886,7 +886,7 @@ function KnowledgePage() {
           <ul>{extraGuides.map(guide => <li key={guide.slug}><a href={href(articleRoute(guide))}>{guide.title}</a></li>)}</ul>
         </details>
         <section className="knowledge-path-service" aria-labelledby="knowledge-path-service-heading">
-          <h2 id="knowledge-path-service-heading">איך אנחנו משתלבים בתהליך הבנייה?</h2>
+          <h2 id="knowledge-path-service-heading">שלבי העבודה</h2>
           <ul>
             <li>התאמת מערכות האלומיניום למידות הפתחים, לסוגי הפתיחה ולשימוש המתוכנן.</li>
             <li>תיאום ההכנות בשטח: משקופים עיוורים, מפלסי גמר והכנות לתריסים.</li>
