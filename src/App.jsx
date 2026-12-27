@@ -450,7 +450,7 @@ const productThumbnails = {
 const homeProductTiles = [
   { title: 'סגנון קלאסי', slug: 'סגנון-מודרני', image: 'media/site/classic-sage-windows.jpg', width: 1152, height: 864, position: '50% 38%' },
   { title: 'סגנון כפרי בלגי', slug: 'סגנון-כפרי-בלגי', image: 'media/projects/sharon-private-home/kitchen-window-door.webp', medium: 'media/projects/sharon-private-home/kitchen-window-door-640.webp', width: 1448, height: 1086, position: '50% 34%' },
-  { title: 'סגנון מודרני', slug: catalog.combinedModern.slug, image: 'media/site/modern-vitrine-courtyard.jpg', width: 1499, height: 640, position: '78% 50%' },
+  { title: 'סגנון מודרני', slug: catalog.combinedModern.slug, image: 'media/site/modern-vitrine-courtyard.jpg', width: 1499, height: 640, position: '76% 50%', presentationTransform: 'perspective(1000px) rotateY(-5deg) rotateZ(-0.8deg) scale(1.05)', presentationFilter: 'brightness(1.06) contrast(0.94) saturate(0.88)' },
   { title: 'מערכות הצללה', slug: 'תריסים-ופתרונות-הצללה', image: 'media/projects/petah-tikva-daylight/dining.webp', medium: 'media/projects/petah-tikva-daylight/dining-640.webp', width: 1152, height: 884, position: '46% 50%' },
   { title: 'מסתורי אלומיניום', slug: 'פתרונות-היקפיים-מאלומיניום', image: 'media/site/laundry-screen.webp', medium: 'media/site/laundry-screen-640.webp', width: 1448, height: 1086, position: '50% 48%' },
 ]
@@ -462,9 +462,9 @@ function HomeProductBands() {
       <p>חלונות, ויטרינות ודלתות במגוון סגנונות, לצד פתרונות הצללה ומסתורים.</p>
     </header>
     <ul className="home-product-band-list">
-      {homeProductTiles.map(({ title, slug, image, medium, width, height, position, presentationTransform }) => <li key={slug}>
+      {homeProductTiles.map(({ title, slug, image, medium, width, height, position, presentationTransform, presentationFilter }) => <li key={slug}>
         <a className={'home-product-band' + (image ? '' : ' home-product-band-text')} href={href(routes.systems + '/' + slug)}>
-          {image && <img src={asset(image)} srcSet={medium ? `${asset(medium)} 640w, ${asset(image)} ${width}w` : undefined} sizes={medium ? (slug === 'פתרונות-היקפיים-מאלומיניום' ? '(max-width: 759px) 100vw, (max-width: 1099px) 94vw, min(47vw, 720px)' : '(max-width: 759px) 100vw, (max-width: 1099px) 48vw, min(32vw, 480px)') : undefined} width={width} height={height} style={{ objectPosition: position, transform: presentationTransform }} loading="lazy" decoding="async" alt="" />}
+          {image && <img src={asset(image)} srcSet={medium ? `${asset(medium)} 640w, ${asset(image)} ${width}w` : undefined} sizes={medium ? (slug === 'פתרונות-היקפיים-מאלומיניום' ? '(max-width: 759px) 100vw, (max-width: 1099px) 94vw, min(47vw, 720px)' : '(max-width: 759px) 100vw, (max-width: 1099px) 48vw, min(32vw, 480px)') : undefined} width={width} height={height} style={{ objectPosition: position, transform: presentationTransform, filter: presentationFilter }} loading="lazy" decoding="async" alt="" />}
           <span className="home-product-band-caption"><strong>{title}</strong><span>לצפייה <ChevronLeft aria-hidden="true" /></span></span>
         </a>
       </li>)}
