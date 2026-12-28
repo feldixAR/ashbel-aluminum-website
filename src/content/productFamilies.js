@@ -1,6 +1,6 @@
 export const productFamilies = [
   {
-    image:'media/projects/standalone/window-lower-fixed-panel.webp', alt:'חלון עם חלק תחתון קבוע',
+    image:'media/projects/standalone/window-lower-fixed-panel.webp', alt:'חלון אלומיניום עם זכוכית קבועה בחלק התחתון',
     includes:['חלונות ציר','חלונות הזזה'], checks:['סוג פתיחה','חלוקת כנפיים','זיגוג'],
     id: 'windows', slug: 'חלונות', title: 'חלונות אלומיניום', nav: 'חלונות',
     text: 'מערכות חלונות אלומיניום במגוון סגנונות, מידות וסוגי פתיחה: ציר, קיפ, דריי קיפ והזזה.',
@@ -11,7 +11,7 @@ export const productFamilies = [
     guides: ['מדריך-מקצועי-לבחירה-מדויקת-של-זכוכית-לכל-חלון-ופתח'],
   },
   {
-    image:'media/projects/standalone/white-sliding-balcony.webp', alt:'ויטרינת הזזה ביציאה למרפסת',
+    image:'media/projects/standalone/white-sliding-balcony.webp', alt:'ויטרינת הזזה מאלומיניום בגוון לבן ביציאה למרפסת',
     includes:['ויטרינות הזזה','ויטרינות הרם והזז'], checks:['מידות הפתח','סף ומסילה','ניקוז'],
     id: 'vitrines', slug: 'ויטרינות-הזזה', title: 'ויטרינות הזזה מאלומיניום', nav: 'ויטרינות הזזה',
     text: 'מערכות הזזה והרם והזז למפתחים בינוניים וגדולים, במגוון סגנונות ואפשרויות זיגוג.',

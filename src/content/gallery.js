@@ -49,9 +49,9 @@ export const courtyardHomeProject = {
 
 export const herzliyaRenovationProject = {
   title: 'בית בשיפוץ בהרצליה',
-  text: 'בית פרטי בשיפוץ, עם מערכות אלומיניום בגוון גרפיט, מפתחים רחבים, תריסי גלילה ורפפה. החזית כוללת הדמיית שדרוג.',
+  text: 'בית פרטי בשיפוץ, עם מערכות אלומיניום בגוון גרפיט, מפתחים רחבים, תריסי גלילה ורפפה. לצד העבודות מוצג תכנון החזית.',
   photos: [
-    { image: 'media/projects/herzliya-renovation/graphite-facade.jpg', width: 1248, height: 831, title: 'חזית הבית — הדמיה', alt: 'הדמיית חזית הבית עם חלונות, ויטרינות, תריסים ומעקה בגוון גרפיט' },
+    { image: 'media/projects/herzliya-renovation/graphite-facade.jpg', width: 1248, height: 831, title: 'תכנון חזית הבית', alt: 'תכנון חזית הבית עם חלונות, ויטרינות ומעקה בגוון גרפיט' },
     { image: 'media/projects/herzliya-renovation/graphite-interior-vitrine.jpg', width: 1280, height: 800, title: 'ויטרינת הזזה למפתח רחב', alt: 'ויטרינת הזזה רחבה בגוון גרפיט מהסלון אל החצר' },
     { image: 'media/projects/herzliya-renovation/graphite-exterior-vitrine.jpg', width: 1216, height: 826, title: 'ויטרינה עם ארגז תריס חיצוני', alt: 'ויטרינה רחבה וארגז תריס חיצוני בגוון גרפיט' },
     { image: 'media/projects/herzliya-renovation/graphite-side-vitrine.jpg', width: 895, height: 1120, title: 'ויטרינת הזזה', alt: 'ויטרינת הזזה בגוון גרפיט במבט מבחוץ' },
@@ -202,8 +202,8 @@ export const galleryItems = [
   },
   {
     "image": "media/projects/herzliya-renovation/graphite-facade.jpg",
-    "alt": "הדמיית חזית בית בשיפוץ עם ויטרינות ותריסים בגוון גרפיט",
-    "title": "ויטרינות ותריסים בבית בשיפוץ",
+    "alt": "תכנון חזית בית בשיפוץ עם ויטרינות ומסגרות בגוון גרפיט",
+    "title": "תכנון חזית הבית בשיפוץ",
     "category": "ביצוע / מפעל",
     "order": 9,
     "featured": true,

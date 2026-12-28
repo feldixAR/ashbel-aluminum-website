@@ -68,7 +68,7 @@ function pageMetadata(route, pages, solutions, articles, articleRoute, siteInfo)
   const article = articles.find((item) => articleRoute(item) === route)
   if (article) {
     return {
-      title: `${article.title} | אשבל אלומיניום`,
+      title: article.seoTitle || `${article.title} | אשבל אלומיניום`,
       description: article.description,
       image: article.image,
       imageAlt: article.alt,
@@ -80,13 +80,13 @@ function pageMetadata(route, pages, solutions, articles, articleRoute, siteInfo)
 
 function applyPageMetadata(template, route, metadata, siteInfo, asset) {
   const canonical = canonicalFor(route)
-  const image = metadata.image ? new URL(asset(metadata.image), siteUrl).href : ''
+  const image = new URL(asset(metadata.image || 'media/projects/sharon-private-home/living-vitrine.webp'), siteUrl).href
   let html = updateTitle(template, metadata.title)
   html = updateMeta(html, 'name', 'description', metadata.description)
   html = updateMeta(html, 'name', 'robots', 'index, follow, max-image-preview:large')
   html = updateMeta(html, 'property', 'og:type', 'website')
   html = updateMeta(html, 'property', 'og:locale', 'he_IL')
-  html = updateMeta(html, 'property', 'og:site_name', siteInfo.name)
+  html = updateMeta(html, 'property', 'og:site_name', siteInfo.shortName)
   html = updateMeta(html, 'property', 'og:title', metadata.title)
   html = updateMeta(html, 'property', 'og:description', metadata.description)
   html = updateMeta(html, 'property', 'og:url', canonical)
@@ -95,7 +95,7 @@ function applyPageMetadata(template, route, metadata, siteInfo, asset) {
   html = updateMeta(html, 'name', 'twitter:description', metadata.description)
   if (image) {
     html = updateMeta(html, 'property', 'og:image', image)
-    html = updateMeta(html, 'property', 'og:image:alt', metadata.imageAlt || metadata.title)
+    html = updateMeta(html, 'property', 'og:image:alt', metadata.imageAlt || 'ויטרינה בגוון בהיר בסלון בית פרטי בשרון הפונה לחצר')
     html = updateMeta(html, 'name', 'twitter:image', image)
   }
   const business = siteUrl + '/#business'
@@ -105,9 +105,9 @@ function applyPageMetadata(template, route, metadata, siteInfo, asset) {
   const article = parts.length === 2 && route.startsWith(siteInfo.routes.knowledge + '/')
   const graph = [
     {
-      '@type': 'Organization', '@id': business, name: siteInfo.name, alternateName: siteInfo.shortName,
+      '@type': 'Organization', '@id': business, name: siteInfo.shortName, alternateName: siteInfo.name,
       url: siteUrl + '/', telephone: siteInfo.phone, email: siteInfo.email,
-      logo: new URL(asset(siteInfo.searchLogo || siteInfo.logo), siteUrl).href, areaServed: siteInfo.serviceArea,
+      logo: new URL(asset(siteInfo.searchLogo || siteInfo.logo), siteUrl).href, areaServed: ['ראש העין', 'פתח תקווה', 'השרון', 'מרכז הארץ', 'השומרון'].map(name => ({ '@type': 'Place', name })),
       location: { '@type': 'Place', name: siteInfo.location }, description: siteInfo.description,
     },
     { '@type': 'WebSite', '@id': site, url: siteUrl + '/', name: siteInfo.shortName, alternateName: siteInfo.name, inLanguage: 'he-IL', publisher: { '@id': business } },
@@ -119,8 +119,9 @@ function applyPageMetadata(template, route, metadata, siteInfo, asset) {
     },
   ]
   if (parts.length) {
-    const trail = ['ראשי', ...parts]
-    trail[trail.length - 1] = metadata.title.split(' | ')[0]
+    const labels = { 'מוצרים': 'מוצרים', 'פרויקטים': 'עבודות לדוגמה', 'מהשטח': 'מרכז ידע' }
+    const trail = ['ראשי', ...parts.map(part => labels[part] || part.replaceAll('-', ' '))]
+    trail[trail.length - 1] = metadata.title.startsWith(siteInfo.shortName + ' | ') ? metadata.title.split(' | ')[1] : metadata.title.split(' | ')[0]
     graph.push({
       '@type': 'BreadcrumbList', '@id': canonical + '#breadcrumbs',
       itemListElement: trail.map((name, i) => ({

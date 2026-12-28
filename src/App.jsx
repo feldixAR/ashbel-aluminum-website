@@ -1,5 +1,4 @@
 import { ProjectCarousel, ProjectPhoto } from './ProjectCarousel'
-import { stylePhotos } from './content/families'
 import { FamilyPage, FamilyMenu, CombinedModernPage, ProductFamilyPage, ProductTechnicalRows, SeriesStyleLabel } from './Family'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -123,13 +122,15 @@ function setMeta(page) {
   const description = page.description || defaultSeo.description
   const routePath = page.route || routes.home
   const canonicalUrl = new URL(routePath === '/' ? '/' : `${routePath.replace(/\/+$/, '')}/`, siteInfo.url).href
-  const imagePath = typeof page.image === "string" ? page.image : page.hero?.image || page.image?.src
+  const imagePath = (typeof page.image === "string" ? page.image : page.hero?.image || page.image?.src) || pages[routes.home].hero.image
   const imageUrl = imagePath ? new URL(asset(imagePath), siteInfo.url).href : undefined
   document.title = title
 
   const updates = [
     ['meta[name="description"]', 'content', description],
     ['meta[property="og:title"]', 'content', title],
+    ['meta[property="og:site_name"]', 'content', siteInfo.shortName],
+    ['meta[property="og:type"]', 'content', routePath.startsWith(routes.knowledge + '/') ? 'article' : 'website'],
     ['meta[property="og:description"]', 'content', description],
     ['meta[property="og:url"]', 'content', canonicalUrl],
     ['link[rel="canonical"]', 'href', canonicalUrl],
@@ -138,7 +139,7 @@ function setMeta(page) {
   ]
   if (imageUrl) {
     updates.push(['meta[property="og:image"]', 'content', imageUrl])
-    updates.push(['meta[property="og:image:alt"]', 'content', page.imageAlt || page.hero?.alt || title])
+    updates.push(['meta[property="og:image:alt"]', 'content', page.imageAlt || page.hero?.alt || page.image?.alt || pages[routes.home].hero.alt])
     updates.push(['meta[name="twitter:image"]', 'content', imageUrl])
   }
 
@@ -211,7 +212,7 @@ function resolvePage(route) {
       return {
         meta: {
           route: articleRoute(article),
-          seoTitle: `${article.title} | אשבל אלומיניום`,
+          seoTitle: article.seoTitle || `${article.title} | אשבל אלומיניום`,
           description: article.description,
           image: article.image,
           imageAlt: article.alt,
@@ -448,23 +449,23 @@ const productThumbnails = {
 }
 
 const homeProductTiles = [
-  { title: 'סגנון קלאסי', slug: 'סגנון-מודרני', image: 'media/site/classic-sage-windows.jpg', width: 1152, height: 864, position: '50% 38%' },
-  { title: 'סגנון כפרי בלגי', slug: 'סגנון-כפרי-בלגי', image: 'media/projects/sharon-private-home/kitchen-window-door.webp', medium: 'media/projects/sharon-private-home/kitchen-window-door-640.webp', width: 1448, height: 1086, position: '50% 34%' },
-  { title: 'סגנון מודרני', slug: catalog.combinedModern.slug, image: 'media/site/modern-vitrine-courtyard.jpg', width: 1499, height: 640, position: '76% 50%', presentationTransform: 'perspective(1000px) rotateY(-5deg) rotateZ(-0.8deg) scale(1.05)', presentationFilter: 'brightness(1.06) contrast(0.94) saturate(0.88)' },
-  { title: 'מערכות הצללה', slug: 'תריסים-ופתרונות-הצללה', image: 'media/projects/petah-tikva-daylight/dining.webp', medium: 'media/projects/petah-tikva-daylight/dining-640.webp', width: 1152, height: 884, position: '46% 50%' },
-  { title: 'מסתורי אלומיניום', slug: 'פתרונות-היקפיים-מאלומיניום', image: 'media/site/laundry-screen.webp', medium: 'media/site/laundry-screen-640.webp', width: 1448, height: 1086, position: '50% 48%' },
+  { title: 'סגנון קלאסי', slug: 'סגנון-מודרני', image: 'media/site/classic-sage-windows.jpg', alt: 'חלונות ודלת יציאה בגוון ירוק מרווה עם תריסי גלילה', width: 1152, height: 864, position: '50% 38%' },
+  { title: 'סגנון כפרי בלגי', slug: 'סגנון-כפרי-בלגי', image: 'media/projects/sharon-private-home/kitchen-window-door.webp', alt: 'חלון מטבח ודלת אלומיניום בחלוקה בלגית בגוון בהיר', medium: 'media/projects/sharon-private-home/kitchen-window-door-640.webp', width: 1448, height: 1086, position: '50% 34%' },
+  { title: 'סגנון מודרני', slug: catalog.combinedModern.slug, image: 'media/site/modern-vitrine-courtyard.jpg', alt: 'ויטרינת הזזה רחבה בפרופיל כהה הפונה לחצר', width: 1499, height: 640, position: '76% 50%', presentationTransform: 'perspective(1000px) rotateY(-5deg) rotateZ(-0.8deg) scale(1.05)', presentationFilter: 'brightness(1.06) contrast(0.94) saturate(0.88)' },
+  { title: 'מערכות הצללה', slug: 'תריסים-ופתרונות-הצללה', image: 'media/projects/petah-tikva-daylight/dining.webp', alt: 'ויטרינה עם צלונים ליד פינת האוכל', medium: 'media/projects/petah-tikva-daylight/dining-640.webp', width: 1152, height: 884, position: '46% 50%' },
+  { title: 'מסתורי אלומיניום', slug: 'פתרונות-היקפיים-מאלומיניום', image: 'media/site/laundry-screen.webp', alt: 'מסתור אלומיניום עם שלבים אופקיים בגוון אפור', medium: 'media/site/laundry-screen-640.webp', width: 1448, height: 1086, position: '50% 48%' },
 ]
 
 function HomeProductBands() {
   return <section className="home-product-bands" id="products" aria-labelledby="home-product-heading">
     <header className="ed-wrap home-product-heading">
       <h2 id="home-product-heading">מערכות אלומיניום לבית</h2>
-      <p>חלונות, ויטרינות ודלתות במגוון סגנונות, לצד פתרונות הצללה ומסתורים.</p>
+      <p>אשבל אלומיניום מייצרת ומתקינה חלונות, ויטרינות ודלתות במגוון סגנונות, לצד פתרונות הצללה ומסתורים.</p>
     </header>
     <ul className="home-product-band-list">
-      {homeProductTiles.map(({ title, slug, image, medium, width, height, position, presentationTransform, presentationFilter }) => <li key={slug}>
+      {homeProductTiles.map(({ title, slug, image, alt, medium, width, height, position, presentationTransform, presentationFilter }) => <li key={slug}>
         <a className={'home-product-band' + (image ? '' : ' home-product-band-text')} href={href(routes.systems + '/' + slug)}>
-          {image && <img src={asset(image)} srcSet={medium ? `${asset(medium)} 640w, ${asset(image)} ${width}w` : undefined} sizes={medium ? (slug === 'פתרונות-היקפיים-מאלומיניום' ? '(max-width: 759px) 100vw, (max-width: 1099px) 94vw, min(47vw, 720px)' : '(max-width: 759px) 100vw, (max-width: 1099px) 48vw, min(32vw, 480px)') : undefined} width={width} height={height} style={{ objectPosition: position, transform: presentationTransform, filter: presentationFilter }} loading="lazy" decoding="async" alt="" />}
+          {image && <img src={asset(image)} srcSet={medium ? `${asset(medium)} 640w, ${asset(image)} ${width}w` : undefined} sizes={medium ? (slug === 'פתרונות-היקפיים-מאלומיניום' ? '(max-width: 759px) 100vw, (max-width: 1099px) 94vw, min(47vw, 720px)' : '(max-width: 759px) 100vw, (max-width: 1099px) 48vw, min(32vw, 480px)') : undefined} width={width} height={height} style={{ objectPosition: position, transform: presentationTransform, filter: presentationFilter }} loading="lazy" decoding="async" alt={alt} />}
           <span className="home-product-band-caption"><strong>{title}</strong><span>לצפייה <ChevronLeft aria-hidden="true" /></span></span>
         </a>
       </li>)}
@@ -928,13 +929,18 @@ function ArticleLinks({ items, title = 'מדריכים קשורים', products =
       <h2>{title}</h2>
       <ul>
         {items.map((article) => <li key={article.slug}><a href={href(articleRoute(article))}>{article.title}<ArrowLeft aria-hidden="true" /></a></li>)}
-        {products.map((product) => <li key={product.slug}><a href={href(productRoute(product))}>{product.title}<ArrowLeft aria-hidden="true" /></a></li>)}
+        {products.map((product) => <li key={product.slug}><a href={href(productRoute(product))}>{{ "סגנון-מודרני": "מערכות אלומיניום בסגנון קלאסי", "סגנון-כפרי-בלגי": "חלונות וויטרינות בסגנון בלגי" }[product.slug] || product.title}<ArrowLeft aria-hidden="true" /></a></li>)}
       </ul>
     </section>
   )
 }
 
 function ArticlePage({ article }) {
+  const relatedProducts = {
+    [guideSlugs.finish]: ['סגנון-מודרני', 'סגנון-כפרי-בלגי'],
+    [guideSlugs.trades]: ['חלונות', 'ויטרינות-הזזה'],
+  }[article.slug] || article.productSlugs || []
+  const productLinks = relatedProducts.map(slug => solutions.find(item => item.slug === slug)).filter(Boolean).slice(0, 2)
   const sources = article.sources?.filter(({href: source}) => !/(^|\.)klil\.co\.il$/i.test(new URL(source).hostname))
   if (article.seriesGroups?.length) return <SeriesGuide article={article} />
   return (
@@ -968,6 +974,7 @@ function ArticlePage({ article }) {
         </section>
       ) : null}
       <KnowledgeNext article={article} />
+      <ArticleLinks items={[]} products={productLinks} title="מערכות אלומיניום רלוונטיות" />
       <ArticleCta />
     </>
   )
